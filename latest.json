@@ -1,15 +1,15 @@
 {
   "app": "moetify",
-  "version": "1.3.3",
-  "versionCode": 10303,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.3.3.apk",
+  "version": "1.3.4",
+  "versionCode": 10304,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.3.4.apk",
   "notes": [
-    "Fixed the old placeholder update feed (moetify/moetify-releases, HTTP 404) saved by v1.3.0 so it can no longer override the live feed.",
-    "Automatic recovery to the working release feed after upgrading.",
-    "Includes all v1.3.2 update UI fixes (latest-version message, notes, progress, installer states)."
+    "Fixed music video unavailable for every song: video resolver now uses the adaptive MP4 video tracks returned by YouTube, plays the video muted in sync with the song audio, and adds video playback controls and seeking.",
+    "Home now-playing hero can play the song video with artwork fallback.",
+    "Includes all v1.3.2 update UI fixes and v1.3.3 old-feed recovery."
   ],
   "published": "2026-12-23",
-  "size": 589778,
-  "sha256": "517217cd6b55470f7f3d0a5f7dff760ebfb1dec18a1a25debb195b24d65600b8",
+  "size": 593874,
+  "sha256": "045000ba945f10c324cfb2c45ad463b46ed0efc4f0f6eaf1a445bd725268781e",
   "min_version": "1.3.0"
 }
