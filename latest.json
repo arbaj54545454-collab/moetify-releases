@@ -1,13 +1,13 @@
 {
   "app": "moetify",
-  "version": "1.3.6",
-  "versionCode": 10306,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.3.6.apk",
+  "version": "1.3.7",
+  "versionCode": 10307,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.3.7.apk",
   "notes": [
-    "Video plays the real official music video in place of the album art (finds the actual MV instead of the static art track), muted and synced with the song controls, full aspect ratio, no popup. Home now-playing card shows the video with a smaller title and artist docked lower."
+    "Scroll shine on every song row; mini player stays visible and music never stops on back (no power-off prompt). Search now shows real viral Bollywood and Hollywood songs with a fixed layout, plus longer See All lists (30-80 songs). Library upgrades: + button, playlist cover upload, name and description, long-press to edit, Liked Songs and Downloaded Songs, saved albums and artists. World Explorer gets station pictures, full text and left/right swipe between stations. New Settings: Touch effect, Data saver, Bass Boost, and Made by Mohit. Listening time counts real listened seconds; offline downloads play from the local saved file without internet."
   ],
   "published": "2026-12-23",
-  "size": 606162,
-  "sha256": "c1f091271c0487588c246de1c39627cfbf542cd7fbee72755048904a06633cf5",
+  "size": 622546,
+  "sha256": "f903f95b3591b18cb22dad4afbc80ea811a7e384a704d0c52ff89793c0f52893",
   "min_version": "1.3.0"
 }
