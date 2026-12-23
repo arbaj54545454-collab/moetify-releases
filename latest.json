@@ -1,0 +1,9 @@
+{
+  "version": "1.3.0",
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.3.0.apk",
+  "notes": "Bootstrap build: fixed the Check for updates button in Settings, wired Spotify import from Settings, and points updates at the public MOETIFY release feed.",
+  "published": "2026-12-23",
+  "size": 589778,
+  "sha256": "edbced9c4f81df6b2a0a707e8f4efc7d15455d2b9002d1d17b4a590ca0f372ef",
+  "min_version": "1.3.0"
+}
