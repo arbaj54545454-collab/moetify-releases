@@ -1,13 +1,13 @@
 {
   "app": "moetify",
-  "version": "1.3.7",
-  "versionCode": 10307,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.3.7.apk",
+  "version": "1.3.8",
+  "versionCode": 10308,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.3.8.apk",
   "notes": [
-    "Scroll shine on every song row; mini player stays visible and music never stops on back (no power-off prompt). Search now shows real viral Bollywood and Hollywood songs with a fixed layout, plus longer See All lists (30-80 songs). Library upgrades: + button, playlist cover upload, name and description, long-press to edit, Liked Songs and Downloaded Songs, saved albums and artists. World Explorer gets station pictures, full text and left/right swipe between stations. New Settings: Touch effect, Data saver, Bass Boost, and Made by Mohit. Listening time counts real listened seconds; offline downloads play from the local saved file without internet."
+    "Library: Spotify import moved to a small header icon; Liked Songs and Downloaded Songs now live in Your playlists. Mini player: draggable seek rail directly on Home. Now Playing: fixed music video layout and header overlap/zoom. Music video: Android WebView now resolves a direct MP4 stream (fixes Vailiyaan de Sardaar unavailable fallback). Back: returns to the exact previous screen, keeping playlist detail beneath Now Playing. Detail pages: mini player and dock stay visible."
   ],
   "published": "2026-12-23",
-  "size": 622546,
-  "sha256": "f903f95b3591b18cb22dad4afbc80ea811a7e384a704d0c52ff89793c0f52893",
+  "size": 626642,
+  "sha256": "14ec249d831485765d62711b677396c0c0339917e9be0ed871f321c64f81e35d",
   "min_version": "1.3.0"
 }
