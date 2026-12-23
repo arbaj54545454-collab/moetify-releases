@@ -1,9 +1,9 @@
 {
-  "version": "1.3.0",
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.3.0.apk",
-  "notes": "Bootstrap build: fixed the Check for updates button in Settings, wired Spotify import from Settings, and points updates at the public MOETIFY release feed.",
+  "version": "1.3.1",
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.3.1.apk",
+  "notes": "MOETIFY v1.3.1: in-app updates now use the live MOETIFY release feed. Includes the Check for updates fix, Spotify import from Settings, playlists play/menu/download, smooth scrolling, lock-screen MediaSession controls, in-player Video, Home video resume hero with Glow Mix at bottom, 72-station World Explorer, Bollywood/Hollywood search suggestions, Spotify missing-song resolver, and black launcher icon border.",
   "published": "2026-12-23",
   "size": 589778,
-  "sha256": "edbced9c4f81df6b2a0a707e8f4efc7d15455d2b9002d1d17b4a590ca0f372ef",
+  "sha256": "637dcc7edf6597771dc5d62f01ecd6f7730651a45d7b19074d6576087bc5ee5c",
   "min_version": "1.3.0"
 }
