@@ -1,15 +1,13 @@
 {
   "app": "moetify",
-  "version": "1.3.4",
-  "versionCode": 10304,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.3.4.apk",
+  "version": "1.3.5",
+  "versionCode": 10305,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.3.5.apk",
   "notes": [
-    "Fixed music video unavailable for every song: video resolver now uses the adaptive MP4 video tracks returned by YouTube, plays the video muted in sync with the song audio, and adds video playback controls and seeking.",
-    "Home now-playing hero can play the song video with artwork fallback.",
-    "Includes all v1.3.2 update UI fixes and v1.3.3 old-feed recovery."
+    "Fixed music videos stuck on 'Finding the music video': video now streams as native HLS (up to 720p) inside the WebView, with an MP4 fallback that is relayed as one continuous stream.\\nFixed the local audio relay: googlevideo refuses large requests, so video tracks are now stitched from 2 MB slices instead of cutting off.\\nAdded a 12-second watchdog: if a video pipeline stalls, the song picture is shown with a clear message instead of an endless spinner.\\nIncludes v1.3.4 adaptive video resolver, v1.3.3 old-feed recovery, and v1.3.2 update UI fixes."
   ],
   "published": "2026-12-23",
-  "size": 593874,
-  "sha256": "045000ba945f10c324cfb2c45ad463b46ed0efc4f0f6eaf1a445bd725268781e",
+  "size": 597970,
+  "sha256": "5d4629557e68cdfba53f1dd219f52595944961b313e2817be5e0d475d93c11ab",
   "min_version": "1.3.0"
 }
