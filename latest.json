@@ -1,17 +1,17 @@
 {
   "app": "moetify",
-  "version": "1.5.0",
-  "versionCode": 10500,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.5.0.apk",
+  "version": "1.5.1",
+  "versionCode": 10501,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.5.1.apk",
   "notes": [
-    "v1.4.0 fixes: player-to-mini now morphs back smoothly, swipe gestures work on song rows and the mini player, and Continue Listening plays video straight from Home.",
-    "Headphones and Bluetooth disconnect auto-pause (optional auto-resume), Hum/voice-to-search mic button, battery saver, and a black screen-off gesture mode (swipe skip, double-tap pause, hold to exit).",
-    "Ask Music natural-language playlists, live Mood/Vibe mixer that reshapes the queue, crossfade, synced lyrics with tap-a-line seek, and Song Stories notes.",
-    "Smart playlists (Most Played, Never Played, Added This Month, Downloaded Only), Your Year recap with monthly stats, sort by length or file size, Clean View, and 15-30s ringtone trim with set as ringtone.",
-    "Hi-Res / external DAC lossless toggle prefers FLAC/WAV/PCM and bypasses EQ and normalisation when available."
+    "Fixed stale saved downloads blocking playback and auto-fallback to streaming.",
+    "Home Continue Listening opens Now Playing with the official music video playing automatically.",
+    "Mini-player bounce removed; smoother Now Playing transitions.",
+    "Library now puts Your playlists first, with On this device and Smart Playlists below.",
+    "Top-bar Command Palette replaced by Ask Music AI chat."
   ],
   "published": "2026-12-24",
   "size": 696414,
-  "sha256": "50679f5e8aa324f8e8b4eb6bdbfd1a72dab88e90c567e25a7c3fa13c698a4df7",
+  "sha256": "7ec902d4d2240482278dec107db688e3d45e8e705cabd76efb2c767ed4fa795e",
   "min_version": "1.3.0"
 }
