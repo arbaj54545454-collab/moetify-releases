@@ -1,13 +1,13 @@
 {
   "app": "moetify",
-  "version": "1.3.9",
-  "versionCode": 10309,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.3.9.apk",
+  "version": "1.4.0",
+  "versionCode": 10400,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.4.0.apk",
   "notes": [
-    "Back navigation fixed (NP -> playlist/detail -> Home); smooth pull-down NP animation; Audio/Video pill; swipe-up Up Next; flicker-free persistent video mode; Library highlight shelf + list/grid + arrange playlists; glowier artwork."
+    "Volume slider now stays at your chosen level across every song; Home Continue Listening opens straight in video mode; Audio/Video switch moved under the stage as a large labeled switch; smooth deterministic scroll shine; lighter glass and static Home hero for smoother scrolling and faster lists; Back at Home now asks Press Back again to exit."
   ],
   "published": "2026-12-24",
   "size": 634834,
-  "sha256": "8a91633d466c0bd5f02a9d426952df292ffab221d65a217ad03287d4ce05b1aa",
+  "sha256": "c49973e8f8c30148b2e4a320478bd07155f1fa02e813e157281156ad750601ea",
   "min_version": "1.3.0"
 }
