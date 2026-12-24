@@ -1,17 +1,15 @@
 {
   "app": "moetify",
-  "version": "1.5.1",
-  "versionCode": 10501,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.5.1.apk",
+  "version": "1.5.2",
+  "versionCode": 10502,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.5.2.apk",
   "notes": [
-    "Fixed stale saved downloads blocking playback and auto-fallback to streaming.",
-    "Home Continue Listening opens Now Playing with the official music video playing automatically.",
-    "Mini-player bounce removed; smoother Now Playing transitions.",
-    "Library now puts Your playlists first, with On this device and Smart Playlists below.",
-    "Top-bar Command Palette replaced by Ask Music AI chat."
+    "Restored the Home Continue Listening banner: the official music video now plays automatically inside the banner card, muted and in sync with the song, with artwork fallback.",
+    "The banner video pauses while Now Playing, sheets, other tabs or battery/data saver are active and resumes on return.",
+    "Keeps all v1.5.1 fixes: streaming fallback for stale downloads, smooth mini-player/Now Playing transitions, new Library order, and top-bar Ask Music AI chat."
   ],
   "published": "2026-12-24",
   "size": 696414,
-  "sha256": "7ec902d4d2240482278dec107db688e3d45e8e705cabd76efb2c767ed4fa795e",
+  "sha256": "165f7fbb45b8e39e3cd325e53eafe90233f8986ddcd417fae62bb2f49e2bb5a5",
   "min_version": "1.3.0"
 }
