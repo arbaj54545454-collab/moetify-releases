@@ -1,18 +1,13 @@
 {
   "app": "moetify",
-  "version": "1.5.7",
-  "versionCode": 10507,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.5.7.apk",
+  "version": "1.5.8",
+  "versionCode": 10508,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.5.8.apk",
   "notes": [
-    "Rebuilt player motion: Now Playing arrives with one composited slide and a prebuilt hidden layer - no shared-element flyer, no layout reads and no black-frame flicker on open or Back",
-    "Removed runtime blurs, backdrop filters, full-screen cover blur and halo effects: static graphite gradients and one crisp cover replace the heavy layers",
-    "Home resume card is static artwork now; the background video preview no longer decodes a second stream under the feed",
-    "Cleaner scrolling: retired per-row scroll sheen observers, content-visibility churn, hover/entrance animations and skeleton shimmer",
-    "Mini-player progress now moves on transform only, and Now Playing DOM lookups are cached so progress and visualizer ticks stop re-querying the page",
-    "Lighter startup and tab switches: cheaper page slides, no ambient orbs or grain, no duplicate touch ripples, quiet hidden animations"
+    "v1.5.8 - restored Home Now Playing hero video with instant 360p start, parked/reused Now Playing video across mini-player open/close (no reload/restart, no duplicate fetches), cached tab pages for instant switching, lighter World/Library/Discover first paint, no page-level animation jank, faster Now Playing open/close"
   ],
   "published": "2026-12-24",
   "size": 22733730,
-  "sha256": "34160020f9c5b6521aefe79747eb7189f82b177b97782d038efe8df27d357a80",
+  "sha256": "930a476d23fdb0c4e2050513aae172cef5c0a5d4c8b6c71f0af31a84507ef2ac",
   "min_version": "1.3.0"
 }
