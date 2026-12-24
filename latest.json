@@ -4,10 +4,10 @@
   "versionCode": 10601,
   "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.6.1.apk",
   "notes": [
-    "MOETIFY v1.6.1: Hinglish lyrics, real mood artwork, owner dashboard, instant video switch, art light background, phonk waveform, lock-screen fixes, first-launch name permission, smarter AI assistant, launch film with sound, no auto-optimise popup, search stays tabbed."
+    "MOETIFY v1.6.1: Hinglish lyrics, real mood artwork, owner dashboard, instant video switch, art light background, phonk waveform, lock-screen fixes, first-launch name permission, smarter AI assistant, launch film with sound, no auto-optimise popup, search stays tabbed. Owner unlock now lands directly on the dashboard."
   ],
   "published": "2026-12-24",
   "size": 22820384,
-  "sha256": "bcb0438111433cbd3f228cdb5fbc11fb0e6e9d8f5f39041db042ab1d3a2ec798",
+  "sha256": "a09e06ee4cb8a3956dcc80c4fcb3559f7939b6b570f69d8f163e091142969dde",
   "min_version": "1.3.0"
 }
