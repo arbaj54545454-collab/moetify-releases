@@ -1,13 +1,13 @@
 {
   "app": "moetify",
-  "version": "1.6",
-  "versionCode": 10600,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.6.apk",
+  "version": "1.6.1",
+  "versionCode": 10601,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.6.1.apk",
   "notes": [
-    "MOETIFY 1.6 (final polish) - First-run optimising prompt is now a clean one-time popup. Discover paints instantly then fills Viral, Trending and Releases; mood/genre tiles are vivid, aligned and searchable with All moods. World stations are full-colour artwork with theme tint. Search wording fixed; Stats now counts real listened seconds; listening-time display fixed. Audio-to-Video picker sits right beside the Video toggle. Like popup matches the toast (graphite circle, white ring, black heart). 3-line hero lyrics and compact Queue card with expand/edit/remove. AI assistant answers general and artist facts, controls Settings, plays songs, scrolls/navigates, exports backup/ratings codes, returns APK links for any version. Smooth and Extreme Bhikhari phone modes. Launch film muted fullscreen 9:16 with Skip. Baby pink, dark crimson glass, violet, emerald, light rainbow themes. Android v1.6 (code 24): notification/lock-screen play-pause fixed, background playback on Back, home-screen widget with lyric and controls, immersive fullscreen. Defaults: glow soft, scroll shine off, motion on, haptics off, touch effects off, data saver off, always-on video on."
+    "MOETIFY v1.6.1: Hinglish lyrics, real mood artwork, owner dashboard, instant video switch, art light background, phonk waveform, lock-screen fixes, first-launch name permission, smarter AI assistant, launch film with sound, no auto-optimise popup, search stays tabbed."
   ],
   "published": "2026-12-24",
-  "size": 22795672,
-  "sha256": "60d305c989ee98cbfdcd40f927e9cad6a1398ddac6aaa10cf08fd05eb785a236",
+  "size": 22820384,
+  "sha256": "bcb0438111433cbd3f228cdb5fbc11fb0e6e9d8f5f39041db042ab1d3a2ec798",
   "min_version": "1.3.0"
 }
