@@ -1,13 +1,13 @@
 {
   "app": "moetify",
-  "version": "1.5.8",
-  "versionCode": 10508,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.5.8.apk",
+  "version": "1.5.9",
+  "versionCode": 10509,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.5.9.apk",
   "notes": [
-    "v1.5.8 - restored Home Now Playing hero video with instant 360p start, parked/reused Now Playing video across mini-player open/close (no reload/restart, no duplicate fetches), cached tab pages for instant switching, lighter World/Library/Discover first paint, no page-level animation jank, faster Now Playing open/close"
+    "Home hero lyrics strip below the video (glowing, synced, hidden when a song has no lyrics); keep-screen-on so auto-lock never pauses playback; Settings > Scroll shine toggle with working silver sweep; colourful World Explorer and Glow Mix cards built from real song artwork; Discover artwork fixed on moods, playlists and releases, dots removed, more fresh releases and viral playlists loaded with full song lists; MOETIFY AI assistant next to Settings with song search that plays in the mini player; bigger animated mini-player seek bar; startup update popup."
   ],
   "published": "2026-12-24",
-  "size": 22733730,
-  "sha256": "930a476d23fdb0c4e2050513aae172cef5c0a5d4c8b6c71f0af31a84507ef2ac",
+  "size": 22750248,
+  "sha256": "de8ca25b9a122670367a47779ae92df0a4cf75c19321f0fdbf428f3e02b78843",
   "min_version": "1.3.0"
 }
