@@ -1,22 +1,23 @@
 {
   "app": "moetify",
-  "version": "1.5.4",
-  "versionCode": 10504,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.5.4.apk",
+  "version": "1.5.5",
+  "versionCode": 10505,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.5.5.apk",
   "notes": [
-    "Update popup now appears automatically every time MOETIFY opens (and when you return to it from recents): shows latest release notes, or one-tap Update now when a newer version is published",
-    "Shared cover-art animation: the album cover lifts out of the mini-player and expands into Now Playing, and flies back into the mini-player on close",
-    "Background playback keeps running with the screen off via wake + Wi-Fi locks that release on pause",
-    "Swipe down anywhere on Now Playing (blank areas, controls padding, stage, lyrics top) to drop into the mini-player; buttons and scrubber never misfire",
-    "Hardware Back now arms once and the second press plays the closing curtain and truly finishes the app",
-    "Adaptive HD music video: 1080p on fast Wi-Fi/4G, 720p on mid connections, 480p on slow links and data saver (video stays off when data saver is on)",
-    "Rich notification / lock-screen controls with real artwork, title, live progress, transport actions and seek",
-    "Animated like feedback: silver heart fill swap with ring pulse and spring pop",
-    "Smooth 120 Hz animations and a graphite-on-silver press response on every control",
-    "Keeps v1.5.2 fixes: Home Continue Listening auto-video banner, streaming fallback, smooth transitions, Library order, Ask Music AI chat"
+    "Smoother YouTube Music-style motion: fluid artwork open/close, interruptible sheets with flick-to-dismiss and spring-back, directional tab transitions and tactile press feedback",
+    "Video mode is now fast: starts in 360p almost instantly, loads quietly behind the cover, then silently upgrades to the best quality your live connection supports",
+    "Song artwork morphs smoothly into the 16:9 video frame only after the first frame is ready — no YouTube logo, no \"finding video\" pill, no blank flash",
+    "Video mode now survives closing the player: press Back and reopen, and the music video picks up where it left off",
+    "Fixed \"No music video found\" dead-ends: songs without an official music video now fall back to their own stream instead of showing only artwork",
+    "Animated artwork frame: a slow ring and soft ambient glow built from the colours along each cover image's border",
+    "Update popup now shows only when a genuinely newer version is published, once per version — no repeated update popup after installing",
+    "Ask Music AI removed completely from Home, Library and Settings",
+    "Faster startup and screen loading: shorter splash, deferred background work and delayed loading indicators instead of spinners",
+    "Playback self-heals automatically — stale stream links and failed resolutions retry fresh without restarting the app",
+    "Kept from earlier releases: shared cover-art morph, screen-off playback, swipe-down dismissal, two-press Back exit, rich notification controls, adaptive HD video and Home Continue Listening video banner"
   ],
   "published": "2026-12-24",
-  "size": 712798,
-  "sha256": "afc98ac1fc5cfea27994f3a6caf3adc091809e63e6abf8f7e4fb35864319f81b",
+  "size": 725086,
+  "sha256": "8b1e61b22257ce396ae5588e10fd5de83145196521eb58c1dd51595f63dd74d5",
   "min_version": "1.3.0"
 }
