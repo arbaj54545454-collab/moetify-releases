@@ -4,6 +4,7 @@
   "versionCode": 10503,
   "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.5.3.apk",
   "notes": [
+    "Shared cover-art animation: the album cover lifts out of the mini-player and expands into Now Playing, and flies back into the mini-player on close",
     "Background playback keeps running with the screen off via wake + Wi-Fi locks that release on pause",
     "Swipe down anywhere on Now Playing (blank areas, controls padding, stage, lyrics top) to drop into the mini-player; buttons and scrubber never misfire",
     "Hardware Back now arms once and the second press plays the closing curtain and truly finishes the app",
@@ -16,6 +17,6 @@
   ],
   "published": "2026-12-24",
   "size": 712798,
-  "sha256": "6576ccff95ed08353802cfef7d8747baece6c8707e4c4655c25a4f9e072894d9",
+  "sha256": "051f9e20fbb848f5d71006453a12c0362c3ecf2aa6c41ba28f2659bd36c80bdb",
   "min_version": "1.3.0"
 }
