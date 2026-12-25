@@ -1,13 +1,13 @@
 {
   "app": "moetify",
-  "version": "2.1",
-  "versionCode": 20100,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.1.apk",
+  "version": "2.2",
+  "versionCode": 20200,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.2.apk",
   "notes": [
-    "v2.1 — whole-app Google sign-in gate (Continue with Google, no server/client config, native Google account picker on Android), Instagram-style social layer: feed with photo/song posts, likes, comments, saves, follows, Explore, profiles with full editor (photo/avatar colour, cover, name, username, bio, location, pronouns, link, privacy toggles), activity, and local-first chats. All v2.0 features kept."
+    "MOETIFY 2.2: dedicated full-window Social & Chat layer with Instagram-style Explore, profiles + playlists, posts with photo/video/song, full chat (ticks sent/delivered/seen, reactions, edit, delete, reply, forward), emoji picker with animated Noto emoji, media uploads, and music sharing. Keeps all v2.0/v2.1 features."
   ],
   "published": "2026-12-25",
-  "size": 22902936,
-  "sha256": "fb5dad382ea3bc38b5dab8f2a7c7560ca0b836bd6fc8cafed797becca86821a4",
+  "size": 22976880,
+  "sha256": "5b7f1169498d29771816bf5139aa0519c457735ed74c4acd3c629a055a99e415",
   "min_version": "1.3.0"
 }
