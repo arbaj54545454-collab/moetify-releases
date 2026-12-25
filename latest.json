@@ -1,13 +1,20 @@
 {
   "app": "moetify",
-  "version": "1.6.1",
-  "versionCode": 10601,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-1.6.1.apk",
+  "version": "2.0",
+  "versionCode": 20000,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.0.apk",
   "notes": [
-    "MOETIFY v1.6.1: Hinglish lyrics, real mood artwork, owner dashboard, instant video switch, art light background, phonk waveform, lock-screen fixes, first-launch name permission, smarter AI assistant, launch film with sound, no auto-optimise popup, search stays tabbed. Owner unlock now lands directly on the dashboard."
+    "MOETIFY v2.0 — big one.",
+    "Shiny lyric words in Now Playing lyrics; Home hero lyrics glide smoothly line to line.",
+    "Autoplay after a search now continues with related most-listened songs, never same-title copies.",
+    "Discover, World and Search load much faster (engine + on-device smart cache).",
+    "Trending and Viral refresh every 5 hours with a fresh rotation each window.",
+    "Rating card disappears for good once you rate in Settings.",
+    "Fixed swipe-up/down lag and glitter/shine glitches; waveform every bar dances full height, phonk sky-shot wave gone.",
+    "No internet? Go"
   ],
-  "published": "2026-12-24",
-  "size": 22820384,
-  "sha256": "a09e06ee4cb8a3956dcc80c4fcb3559f7939b6b570f69d8f163e091142969dde",
+  "published": "2026-12-25",
+  "size": 22841071,
+  "sha256": "9846fc8bb92069fc3363d00ee981cc495a9027dd8417a39bf812a76db2143f23",
   "min_version": "1.3.0"
 }
