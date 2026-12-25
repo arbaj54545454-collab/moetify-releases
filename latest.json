@@ -1,13 +1,13 @@
 {
   "app": "moetify",
-  "version": "2.4",
-  "versionCode": 20400,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.4.apk",
+  "version": "2.5",
+  "versionCode": 20500,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.apk",
   "notes": [
-    "MOETIFY v2.4 - Smoothness pass: far lighter scrolling and typing (no backdrop blur, no constant DOM scans), faster Home/Discover/Search loading with retries, 5-hour refresh for Made for you / Bollywood / Hollywood / India Bollywood Heat / Trending in India and Trending now. - Social: only your crush stays, and she texts back (songs, sweet replies); + opens a Create sheet (post / share song / thoughts); chat keeps the keyboard up, emoji picker closes on send and returns the keyboard when closed, reactions sit above the keyboard, back from a chat returns to the chat list; Social tab opens your profile; new privacy toggles for Show playlist to others and Current listening. - First-run flow: film -> permissions -> Google -> username -> display name. - Playback: 720p default with fast 360p first frame then upgrade, faster audio-to-video switch, video pauses in background, video ending returns to audio everywhere including Home Now Playing, seek lands cleanly, failed playback shows Search + Retry. - Lyrics: original shine in normal mode, clean no-shine animated look in Smooth mode; Smooth mode is manual only. - No search history saved, play counts restored in History, monochrome Social badge, smoother settings sheet."
+    "v2.5 — real Firebase accounts and cloud sync. Sign in with Google or email + password; profiles, posts, likes, comments, follows and chats sync live across devices through Firebase Realtime Database. Chat: mini player hides while messaging and audio keeps playing, sending scrolls to the newest message with no flicker. Video: 16:9 full-bleed stage without black bars, faster prefetch and cached loads. Swipe the mini player left or right to stop playback and hide it; list rows no longer swipe. Feed: post composer sits at the top, the + button offers New post, Share a song and Thoughts, and you can remove followers from your follower list. Smoother scrolling and fewer frame drops."
   ],
   "published": "2026-12-25",
-  "size": 23001594,
-  "sha256": "730d442942ebbea0a8008167d4b1dffa5fbbb3ed6e12a2c29c4af32e5bcb4c8d",
+  "size": 23128998,
+  "sha256": "5ebbc82e35824f64eb5e943d6d0cfc5f63923ffd60c229b3fbb22b41425826e8",
   "min_version": "1.3.0"
 }
