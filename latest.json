@@ -1,18 +1,18 @@
 {
   "app": "moetify",
-  "version": "2.5.7",
-  "versionCode": 20507,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.7.apk",
+  "version": "2.5.8",
+  "versionCode": 20508,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.8.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.7.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.7.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.7.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.8.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.8.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.8.apk"
   ],
   "notes": [
-    "Fixed: posts and chat photos/videos were invisible to every other user - picked media was saved as a phone-local file:// path and synced as-is, which no other device can open. Now picked photos are compressed and shared inline as data (visible to everyone), small videos/gifs too, the sender's old local-file posts/messages are auto-converted to shareable form, and anything still unreadable shows a clear placeholder instead of a broken image. Includes the 2.5.6 update-check mirror fix, crush portrait, avatar/cover grids, chat borders, smooth scroll, Social Back stack and seekable chat songs."
+    "Smoothness pass + calmer opening: the heavy launch animation (pulsing beams, rings, glint, 3D letters, full-screen shine sweep and clip-path iris) is replaced by a clean static splash that fades out in ~0.22s; idle decorative animations (Now Playing art drift, AI halo, brand shimmer) no longer run forever; scroll-sheen row animations removed; long chats render the newest 60 messages with a Show earlier button; lighter scroll containment. Keeps 2.5.7 shareable photo/video fix and 2.5.6 update check."
   ],
   "published": "2026-12-25",
-  "size": 23735662,
-  "sha256": "ca4d304c5c6e3ae750cfb0a14fb86b2b1dee312f10462830dc4f9125428e8c54",
+  "size": 23739827,
+  "sha256": "271458a5adcabdaad6f40957d097a0eba4523aa51e1dcc2e02d2e05c2d9ceb62",
   "min_version": "1.3.0"
 }
