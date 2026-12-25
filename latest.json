@@ -1,20 +1,13 @@
 {
   "app": "moetify",
-  "version": "2.0",
-  "versionCode": 20000,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.0.apk",
+  "version": "2.1",
+  "versionCode": 20100,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.1.apk",
   "notes": [
-    "MOETIFY v2.0 — big one.",
-    "Shiny lyric words in Now Playing lyrics; Home hero lyrics glide smoothly line to line.",
-    "Autoplay after a search now continues with related most-listened songs, never same-title copies.",
-    "Discover, World and Search load much faster (engine + on-device smart cache).",
-    "Trending and Viral refresh every 5 hours with a fresh rotation each window.",
-    "Rating card disappears for good once you rate in Settings.",
-    "Fixed swipe-up/down lag and glitter/shine glitches; waveform every bar dances full height, phonk sky-shot wave gone.",
-    "No internet? Go"
+    "v2.1 — whole-app Google sign-in gate (Continue with Google, no server/client config, native Google account picker on Android), Instagram-style social layer: feed with photo/song posts, likes, comments, saves, follows, Explore, profiles with full editor (photo/avatar colour, cover, name, username, bio, location, pronouns, link, privacy toggles), activity, and local-first chats. All v2.0 features kept."
   ],
   "published": "2026-12-25",
-  "size": 22841071,
-  "sha256": "9846fc8bb92069fc3363d00ee981cc495a9027dd8417a39bf812a76db2143f23",
+  "size": 22902936,
+  "sha256": "fb5dad382ea3bc38b5dab8f2a7c7560ca0b836bd6fc8cafed797becca86821a4",
   "min_version": "1.3.0"
 }
