@@ -1,22 +1,18 @@
 {
   "app": "moetify",
-  "version": "2.5.3",
-  "versionCode": 20503,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.3.apk",
+  "version": "2.5.4",
+  "versionCode": 20504,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.4.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.3.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.3.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.3.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.4.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.4.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.4.apk"
   ],
   "notes": [
-    "Fixed avatar styles all showing as flat grey (16 distinct styles now render correctly)",
-    "Crush removal now also purges her comments and likes from other posts",
-    "Video starts faster — official music-video lookup wait is capped so the song's own stream paints right away",
-    "Video failure falls back to artwork in 9s instead of leaving a grey loading stage",
-    "Includes every v2.5.2 fix: verified/owner/developer badges, secret codes, chat song seek, clean double ticks, Back navigation stack, live listening, greeting fit, distinct covers"
+    "Fixed: crush now shows her real Indian portrait (bundled, survives reload; permanent remove still purges her for good). Profile/Edit profile: all 16 distinct avatar styles and 9 distinct cover styles (new g9) in wrapping grids; no more horizontal strip hiding most styles. Chat/Social: person rows have a visible border, double-tick read receipts use clean separated ticks, scroll containment removes profile/chat/edit jank; Send/typing no longer lags chat. Back now unwinds Social routes and replaced sheets correctly so it lands on the previous Social screen. Chat song cards can seek/drag, emoji button removed from composer, live Now Listening updates. Video pipeline: 360p-first start, silent quality upgrade, quick fallback instead of grey stage. Chat lag reduced by caching seek rows/mini progress. Google in-app sign-in, secret badge codes (OWNER/DEV/CREATOR/VERIFIED), Home greeting fit all included."
   ],
   "published": "2026-12-25",
-  "size": 23137259,
-  "sha256": "de1c791049ae7d636c8fd033cfd1eaf3f49f71d36ac96e413409f129d7f17ed5",
+  "size": 23731566,
+  "sha256": "7fe98364bd3ba93000313019dcc5dcb59c3b564534ce77a959a3182d0257dc7f",
   "min_version": "1.3.0"
 }
