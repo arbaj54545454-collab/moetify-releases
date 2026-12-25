@@ -1,13 +1,18 @@
 {
   "app": "moetify",
-  "version": "2.5",
-  "versionCode": 20500,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.apk",
+  "version": "2.5.1",
+  "versionCode": 20501,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.1.apk",
+  "apkMirrors": [
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.1.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.1.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.1.apk"
+  ],
   "notes": [
-    "v2.5 — real Firebase accounts and cloud sync. Sign in with Google or email + password; profiles, posts, likes, comments, follows and chats sync live across devices through Firebase Realtime Database. Chat: mini player hides while messaging and audio keeps playing, sending scrolls to the newest message with no flicker. Video: 16:9 full-bleed stage without black bars, faster prefetch and cached loads. Swipe the mini player left or right to stop playback and hide it; list rows no longer swipe. Feed: post composer sits at the top, the + button offers New post, Share a song and Thoughts, and you can remove followers from your follower list. Smoother scrolling and fewer frame drops."
+    "Fixed: Check for updates said Update feed unreachable. The update feed now races several independent CDN mirrors and falls back automatically, so a blocked or slow host no longer breaks the check. Update downloads also switch to a working mirror automatically if one fails. Same real Firebase login, cloud sync and chat from v2.5."
   ],
   "published": "2026-12-25",
   "size": 23128998,
-  "sha256": "5ebbc82e35824f64eb5e943d6d0cfc5f63923ffd60c229b3fbb22b41425826e8",
+  "sha256": "1f8302baff5c34b4725115c13b797fc28a6f8a37d65db3471b365cde33fcde54",
   "min_version": "1.3.0"
 }
