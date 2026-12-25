@@ -1,18 +1,18 @@
 {
   "app": "moetify",
-  "version": "2.5.8",
-  "versionCode": 20508,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.8.apk",
+  "version": "2.5.9",
+  "versionCode": 20509,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.9.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.8.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.8.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.8.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.9.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.9.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.9.apk"
   ],
   "notes": [
-    "Smoothness pass + calmer opening: the heavy launch animation (pulsing beams, rings, glint, 3D letters, full-screen shine sweep and clip-path iris) is replaced by a clean static splash that fades out in ~0.22s; idle decorative animations (Now Playing art drift, AI halo, brand shimmer) no longer run forever; scroll-sheen row animations removed; long chats render the newest 60 messages with a Show earlier button; lighter scroll containment. Keeps 2.5.7 shareable photo/video fix and 2.5.6 update check."
+    "v2.5.9: video starts faster and plays smoother (parallel stream resolve, raw player cache, shorter reveal, HD upgrade waits for buffer, 16MB relay slices with prefetch); Block any user from their profile or chat options, unblock in profile settings; Private account is now actually hidden from Explore, search, feeds, lists and locked for everyone else; smoother chat/feed paints; Social sheets match the Home app sheet frame."
   ],
   "published": "2026-12-25",
-  "size": 23739827,
-  "sha256": "271458a5adcabdaad6f40957d097a0eba4523aa51e1dcc2e02d2e05c2d9ceb62",
+  "size": 23743923,
+  "sha256": "ae17ae98e8893641352d994a4bf08cb2d0a1ebefa6b7222721e06b4f4833e859",
   "min_version": "1.3.0"
 }
