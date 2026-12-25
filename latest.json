@@ -1,18 +1,18 @@
 {
   "app": "moetify",
-  "version": "2.5.6",
-  "versionCode": 20506,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.6.apk",
+  "version": "2.5.7",
+  "versionCode": 20507,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.7.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.6.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.6.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.6.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.7.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.7.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.7.apk"
   ],
   "notes": [
-    "Fixed update check for good: feed race now waits 1.5s for the freshest mirror answer (prefers the newest version across all mirrors), adds ghproxy.net + fastly/gcore jsDelivr + GitHub contents API fallbacks, continues to official feeds when a custom feed URL is stale/dead, and gives each mirror a longer timeout for slow carrier links. Includes all v2.5.5 and v2.5.4 fixes (crush portrait, 16 avatars/9 covers grids, chat borders, smooth scroll, Social Back stack, seekable chat songs, fast 360p-first video, badges, auth)."
+    "Fixed: posts and chat photos/videos were invisible to every other user - picked media was saved as a phone-local file:// path and synced as-is, which no other device can open. Now picked photos are compressed and shared inline as data (visible to everyone), small videos/gifs too, the sender's old local-file posts/messages are auto-converted to shareable form, and anything still unreadable shows a clear placeholder instead of a broken image. Includes the 2.5.6 update-check mirror fix, crush portrait, avatar/cover grids, chat borders, smooth scroll, Social Back stack and seekable chat songs."
   ],
   "published": "2026-12-25",
   "size": 23735662,
-  "sha256": "4cc558b58e17b7b3562e91f6455b42168b4173fd1295186511e29a5e47ca4bb7",
+  "sha256": "ca4d304c5c6e3ae750cfb0a14fb86b2b1dee312f10462830dc4f9125428e8c54",
   "min_version": "1.3.0"
 }
