@@ -1,29 +1,22 @@
 {
   "app": "moetify",
-  "version": "2.5.2",
-  "versionCode": 20502,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.2.apk",
+  "version": "2.5.3",
+  "versionCode": 20503,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.3.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.2.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.2.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.2.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.3.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.3.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.3.apk"
   ],
   "notes": [
-    "Offline screen no longer fires on temporary song or video request failures - only when the device is really offline.",
-    "Video starts faster at standard quality, avoids very-high quality on start and no longer shows a grey YouTube loading screen on failure.",
-    "Mini-player and Home video resume are instant after switching screens.",
-    "Chat: song cards have a seek/length slider, emoji-picker button removed while keyboard emojis still animate, double-tick receipts redrawn without overlapping strokes.",
-    "Social: Back returns to the previous Social screen instead of jumping Home.",
-    "Your crush can be removed permanently with a long-press; she never returns.",
-    "Secret code in Social settings unlocks Verified, Owner and Developer badges visible to everyone, synced to the cloud profile.",
-    "Google sign-in opens the in-app account picker instead of a web redirect, then asks for username and display name.",
-    "Removed the Contacts/accounts permission prompt on app open.",
-    "Home greeting shows the full name without clipping.",
-    "16 distinct avatar styles and 8 distinct cover styles, duplicates removed; covers visible to all users.",
-    "'You are listening to' updates live when the song changes."
+    "Fixed avatar styles all showing as flat grey (16 distinct styles now render correctly)",
+    "Crush removal now also purges her comments and likes from other posts",
+    "Video starts faster — official music-video lookup wait is capped so the song's own stream paints right away",
+    "Video failure falls back to artwork in 9s instead of leaving a grey loading stage",
+    "Includes every v2.5.2 fix: verified/owner/developer badges, secret codes, chat song seek, clean double ticks, Back navigation stack, live listening, greeting fit, distinct covers"
   ],
   "published": "2026-12-25",
   "size": 23137259,
-  "sha256": "77eb5f6e1be7a762b4da3ab3f8f692178120d496c2a2074985a4c0d0b2eb2543",
+  "sha256": "de1c791049ae7d636c8fd033cfd1eaf3f49f71d36ac96e413409f129d7f17ed5",
   "min_version": "1.3.0"
 }
