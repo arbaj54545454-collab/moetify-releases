@@ -1,13 +1,13 @@
 {
   "app": "moetify",
-  "version": "2.2",
-  "versionCode": 20200,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.2.apk",
+  "version": "2.3",
+  "versionCode": 20300,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.3.apk",
   "notes": [
-    "MOETIFY 2.2: dedicated full-window Social & Chat layer with Instagram-style Explore, profiles + playlists, posts with photo/video/song, full chat (ticks sent/delivered/seen, reactions, edit, delete, reply, forward), emoji picker with animated Noto emoji, media uploads, and music sharing. Keeps all v2.0/v2.1 features."
+    "MOETIFY 2.3 — monochrome graphite/silver retheme across Social/Chat/Home/Explore/Profile; smooth iOS-glass motion (auto-off in saver/perf/reduced-motion); bottom-sheet emoji picker replacing keyboard; send bubble animation; persistent in-Social mini player that opens Now Playing; song share sheet (Copy link + People I follow instant send); '+' composer shortcut; compact/grid playlist toggle saved; custom cover upload; first-login onboarding (username then display name); listening-only avatar rings; one-step Back to Social Home; chat clear/delete/view-profile and sign-out fixed; same-email account continuity."
   ],
   "published": "2026-12-25",
-  "size": 22976880,
-  "sha256": "5b7f1169498d29771816bf5139aa0519c457735ed74c4acd3c629a055a99e415",
+  "size": 22989237,
+  "sha256": "e7dbbeb63924ed3cca53b31b33c792dde5171ae135e68bfcc37646dd2c0966b9",
   "min_version": "1.3.0"
 }
