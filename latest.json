@@ -1,18 +1,18 @@
 {
   "app": "moetify",
-  "version": "2.5.9",
-  "versionCode": 20509,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.9.apk",
+  "version": "2.6.0",
+  "versionCode": 20600,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.6.0.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.9.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.9.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.9.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.6.0.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.6.0.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.6.0.apk"
   ],
   "notes": [
-    "v2.5.9: video starts faster and plays smoother (parallel stream resolve, raw player cache, shorter reveal, HD upgrade waits for buffer, 16MB relay slices with prefetch); Block any user from their profile or chat options, unblock in profile settings; Private account is now actually hidden from Explore, search, feeds, lists and locked for everyone else; smoother chat/feed paints; Social sheets match the Home app sheet frame."
+    "MOETIFY 2.6.0 — smoother Social and app, cleaner UI. Faster route/menu repaints, fixed profile action row and block icon, aligned stats and inbox labels, toast placement, library smart-playlist labels, search duration fallback."
   ],
   "published": "2026-12-25",
-  "size": 23743923,
-  "sha256": "ae17ae98e8893641352d994a4bf08cb2d0a1ebefa6b7222721e06b4f4833e859",
+  "size": 23748019,
+  "sha256": "0070bf6a5a2b2905f238f8b2d676bbe9a3517f40e9c0e26b62e5a99fc3a6aabe",
   "min_version": "1.3.0"
 }
