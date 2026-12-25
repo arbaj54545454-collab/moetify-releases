@@ -1,18 +1,18 @@
 {
   "app": "moetify",
-  "version": "2.5.4",
-  "versionCode": 20504,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.4.apk",
+  "version": "2.5.5",
+  "versionCode": 20505,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.5.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.4.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.4.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.4.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.5.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.5.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.5.5.apk"
   ],
   "notes": [
-    "Fixed: crush now shows her real Indian portrait (bundled, survives reload; permanent remove still purges her for good). Profile/Edit profile: all 16 distinct avatar styles and 9 distinct cover styles (new g9) in wrapping grids; no more horizontal strip hiding most styles. Chat/Social: person rows have a visible border, double-tick read receipts use clean separated ticks, scroll containment removes profile/chat/edit jank; Send/typing no longer lags chat. Back now unwinds Social routes and replaced sheets correctly so it lands on the previous Social screen. Chat song cards can seek/drag, emoji button removed from composer, live Now Listening updates. Video pipeline: 360p-first start, silent quality upgrade, quick fallback instead of grey stage. Chat lag reduced by caching seek rows/mini progress. Google in-app sign-in, secret badge codes (OWNER/DEV/CREATOR/VERIFIED), Home greeting fit all included."
+    "Fixed: Update check failed - expanded release feed mirrors (fastly/gcore jsDelivr, ghproxy.net) and added GitHub contents-API fallback so the check works even when raw.githubusercontent is blocked; a stale/bad custom feed URL now falls back to the official release feed instead of failing; longer per-mirror budget for slow carrier links; race now prefers the newest version across mirrors. Includes all v2.5.4 fixes: crush portrait, 16 avatars / 9 covers grids, chat row borders, smooth scroll, correct Social Back stack, seekable chat song cards, faster 360p-first video."
   ],
   "published": "2026-12-25",
-  "size": 23731566,
-  "sha256": "7fe98364bd3ba93000313019dcc5dcb59c3b564534ce77a959a3182d0257dc7f",
+  "size": 23735662,
+  "sha256": "61e90995f4f9a00911007f2fcd59f96bec77ab9b0dfb32314a8e8528ff20a0bb",
   "min_version": "1.3.0"
 }
