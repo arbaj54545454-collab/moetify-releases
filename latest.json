@@ -1,21 +1,26 @@
 {
   "app": "moetify",
-  "version": "2.7.4",
-  "versionCode": 20704,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.7.4.apk",
+  "version": "2.8.0",
+  "versionCode": 20800,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.0.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.7.4.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.7.4.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.7.4.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.0.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.0.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.0.apk"
   ],
   "notes": [
-    "Chat typing indicator: smooth, instant dots in the thread and chat list with zero composer repaints or input lag",
-    "Live chat presence: green dot = in this chat, grey + Active = online elsewhere, red + Offline = offline (auto-clears when the app closes)",
-    "Presence and typing run on small realtime rows with heartbeat timeouts, so stale states clear themselves",
-    "Keeps all v2.7.3 fixes: smarter autoplay lanes, batched queue refill, settings preset, AI playlist fill, official MV preference, pink admin badge"
+    "v2.8.0 final release",
+    "- Social now follows every theme in Settings (all 6 themes)",
+    "- Profiles: baby-pink tick only (no blue Verified pill), aligned name, glass border",
+    "- Last played song now shows on every profile and survives pause/close",
+    "- No Active/Offline text on profiles or inbox - red/green dots only",
+    "- Smooth mode runs every animation/effect; only Extreme turns motion off",
+    "- Social lag + Back flicker fixed: cached views, DOM-only presence/playback updates",
+    "- Play/pause in Moetify and Social responds on the same tap",
+    "- No posts yet card matches the glassy border"
   ],
   "published": "2026-12-26",
-  "size": 23851266,
-  "sha256": "26d3534f2d5f0bfa5efa00a2e1611207d50ad2991b2d3673e447fea7daedd36c",
+  "size": 23863623,
+  "sha256": "7356f66c82b6d000c5b5f7247df830180ec7ed9bea66b7c279113736be77649e",
   "min_version": "1.3.0"
 }
