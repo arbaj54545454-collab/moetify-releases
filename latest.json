@@ -1,20 +1,21 @@
 {
   "app": "moetify",
-  "version": "2.7.3",
-  "versionCode": 20703,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.7.3.apk",
+  "version": "2.7.4",
+  "versionCode": 20704,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.7.4.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.7.3.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.7.3.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.7.3.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.7.4.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.7.4.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.7.4.apk"
   ],
   "notes": [
-    "v2.7.3 fixes: smarter autoplay lane detection (no more English songs tagged Bollywood/K-pop, Gangnam Style and PSY now K-pop, Srivalli now Telugu)",
-    "Queue refill now appends the whole related/viral batch in one update instead of rebuilding the queue per song",
-    "Keeps all v2.7.2 features: settings preset, AI playlist fill, viral mixing, official MV preference, pink admin verified badge"
+    "Chat typing indicator: smooth, instant dots in the thread and chat list with zero composer repaints or input lag",
+    "Live chat presence: green dot = in this chat, grey + Active = online elsewhere, red + Offline = offline (auto-clears when the app closes)",
+    "Presence and typing run on small realtime rows with heartbeat timeouts, so stale states clear themselves",
+    "Keeps all v2.7.3 fixes: smarter autoplay lanes, batched queue refill, settings preset, AI playlist fill, official MV preference, pink admin badge"
   ],
   "published": "2026-12-26",
-  "size": 23847101,
-  "sha256": "ae19b30f6782767aced598c8e291f0c4d4732d9f82022b0503981b125d9c8f47",
+  "size": 23851266,
+  "sha256": "26d3534f2d5f0bfa5efa00a2e1611207d50ad2991b2d3673e447fea7daedd36c",
   "min_version": "1.3.0"
 }
