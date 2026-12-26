@@ -1,24 +1,25 @@
 {
   "app": "moetify",
-  "version": "2.8.6",
-  "versionCode": 20806,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.6.apk",
+  "version": "2.8.8",
+  "versionCode": 20808,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.8.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.6.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.6.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.6.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.8.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.8.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.8.apk"
   ],
   "notes": [
-    "v2.8.6 — smooth + speed pass. One-time recommended settings preset for every user (soft glow, scroll shine off, motion on, haptics off, data saver off, always-on video off, 720p ceiling, smooth mode on); Smooth mode now calms Social animations; Social repaints coalesce per frame; play/pause while a stream is resolving no longer stalls; device audio resolution runs producer and IOS clients in parallel; video resolve has a hard timeout with automatic fresh retry and artwork fallback so videos never hang; fixed duplicate Trending heading, duplicate search results, Home greeting with empty name, World count mismatch; text alignment and ellipsis cleanup.",
-    "Admin Panel - single Owner locked to creator mohit4625b@gmail.com (any other owner flag auto-cleared on refresh/sync).",
-    "Admin deletes are permanent - users, posts, comments, chats, playlists, popups and inbox items stay gone after refresh/update/sync.",
-    "Admin-awarded badges (VIP, Staff, Pink Verified, Creator, custom) show on profiles; Verified/Developer/Creator survive update and re-login; Pink Verified never replaces the blue tick.",
-    "Settings > Contact creator of MOETIFY opens the creator profile; popups get a Send only ONE time to each user toggle tracked on the server.",
-    "Admin Users: profile pictures, app version chip, App version row, Send update popup button; user inspector lists ALL playlists (public + private).",
-    "Admin Content: author pictures, song artwork, post photo, new Chats tab with delete; Rate MOETIFY popup closes on Done with aligned button; admin refreshes silently on swipe up."
+    "v2.8.8 — smoother Social + fixes",
+    "Typing indicator is now just three bouncing dots, and the keyboard stays open while sending messages and emojis",
+    "No notifications or unread dots for chats you are reading; unread counts clear correctly after leaving chat",
+    "Chat 3-dot menu adds Block user and Delete chat",
+    "Public playlists get Add to your playlist; profile scrolls through Your playlist",
+    "Explore sections have grid/list toggles (list default); Home People to follow defaults to four square cards",
+    "Verified, owner, developer and pink ticks keep their colours in People to follow",
+    "Smoother sheets, menus, pickers and chat, plus a sustained-performance fix so Social stays smooth after interactions"
   ],
   "published": "2026-12-26",
-  "size": 24007866,
-  "sha256": "9cd65d40844a46675cf1c6ae7f1fe71dff7c4bbdf741abc2c992f8169392db87",
+  "size": 24016196,
+  "sha256": "a4a5468aa6c2a31cb3515bf8d987e2048e902a93eaca3918944f68bee6fdaac8",
   "min_version": "1.3.0"
 }
