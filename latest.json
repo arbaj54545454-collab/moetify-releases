@@ -1,18 +1,23 @@
 {
   "app": "moetify",
-  "version": "2.9.1",
-  "versionCode": 20901,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.9.1.apk",
+  "version": "2.9.2",
+  "versionCode": 20902,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.9.2.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.9.1.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.9.1.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.9.1.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.9.2.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.9.2.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.9.2.apk"
   ],
   "notes": [
-    "MOETIFY 2.9.1\\n- Admin god mode: Login as <user> swaps the real session (profile edit, full chats, shared media, private playlists); red bar with Admin / Exit returns to the inspector\\n- Admin user inspector: chats, shared media, songs, and playlist cards only; tapping a card opens the real playlist with Play, Shuffle, track remove and Delete\\n- Owner premium profile effects: animated cover sheen, snowfall / aurora / gold / neon whole-profile ambience and Premium pill, visible to everyone even in Smooth mode (static under reduce-motion); Owner-only\\n- Edit profile: avatar styles, cover styles and premium effects are compact horizontal swipe rows\\n- Save profile: targeted single-user cloud push, echo skip, shallow compare and no-op save skip (no more lag)\\n- Fixes for the admin panel boot on 2.9.0 and incoming chat typing indicator polish"
+    "MOETIFY 2.9.2",
+    "- Chat: removed the three-dot button beside bubbles; hold any message for the icon-only action sheet (reply, forward, copy, edit, delete, save image)",
+    "- Chat: send GIFs and stickers from Gboard (commitContent bridge), paste, or attach; transparent uncropped stickers, size caps enforced",
+    "- MOETIFY wordmark no longer shimmers inside Social or in chat; smooth mode no longer runs the looping shimmer",
+    "- Performance: media data URLs decoded once to blob URLs, full DB / user-store writes coalesced on big stores, thread row patching by fingerprint, avatar/cover picks downscaled",
+    "- Screenshot fixes: exactly 3 People to follow cards in one row, centered initials, larger aligned dock plus"
   ],
   "published": "2026-12-26",
-  "size": 24069858,
-  "sha256": "ce2f6c3460a9e35a8c5cc7999b16f8862515f1ecc8463acf0fa38be494bc7e3e",
+  "size": 24078050,
+  "sha256": "2a55359f314b72df0424a57508e3fa530ec9fcc7b859ac04cf0ba8a968676bbc",
   "min_version": "1.3.0"
 }
