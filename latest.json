@@ -9,7 +9,13 @@
     "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.6.apk"
   ],
   "notes": [
-    "v2.8.6 — smooth + speed pass. One-time recommended settings preset for every user (soft glow, scroll shine off, motion on, haptics off, data saver off, always-on video off, 720p ceiling, smooth mode on); Smooth mode now calms Social animations; Social repaints coalesce per frame; play/pause while a stream is resolving no longer stalls; device audio resolution runs producer and IOS clients in parallel; video resolve has a hard timeout with automatic fresh retry and artwork fallback so videos never hang; fixed duplicate Trending heading, duplicate search results, Home greeting with empty name, World count mismatch; text alignment and ellipsis cleanup."
+    "v2.8.6 — smooth + speed pass. One-time recommended settings preset for every user (soft glow, scroll shine off, motion on, haptics off, data saver off, always-on video off, 720p ceiling, smooth mode on); Smooth mode now calms Social animations; Social repaints coalesce per frame; play/pause while a stream is resolving no longer stalls; device audio resolution runs producer and IOS clients in parallel; video resolve has a hard timeout with automatic fresh retry and artwork fallback so videos never hang; fixed duplicate Trending heading, duplicate search results, Home greeting with empty name, World count mismatch; text alignment and ellipsis cleanup.",
+    "Admin Panel - single Owner locked to creator mohit4625b@gmail.com (any other owner flag auto-cleared on refresh/sync).",
+    "Admin deletes are permanent - users, posts, comments, chats, playlists, popups and inbox items stay gone after refresh/update/sync.",
+    "Admin-awarded badges (VIP, Staff, Pink Verified, Creator, custom) show on profiles; Verified/Developer/Creator survive update and re-login; Pink Verified never replaces the blue tick.",
+    "Settings > Contact creator of MOETIFY opens the creator profile; popups get a Send only ONE time to each user toggle tracked on the server.",
+    "Admin Users: profile pictures, app version chip, App version row, Send update popup button; user inspector lists ALL playlists (public + private).",
+    "Admin Content: author pictures, song artwork, post photo, new Chats tab with delete; Rate MOETIFY popup closes on Done with aligned button; admin refreshes silently on swipe up."
   ],
   "published": "2026-12-26",
   "size": 24007866,
