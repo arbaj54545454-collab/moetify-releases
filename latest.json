@@ -9,8 +9,18 @@
     "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.7.1.apk"
   ],
   "notes": [
-    "MOETIFY v2.7.1 — polish + fixes on top of 2.7.0",
-    "• Rating sheet: 5-star Thank"
+    "MOETIFY v2.7.1 - polish and fixes on top of 2.7.0",
+    "Rating sheet: 5-star Thank you message now fits; shows your name, Visible to owner tag, reviewer name reaches owner inbox",
+    "Artist page: new bordered animated Subscribe button (Subscribe / Subscribed, saved to library)",
+    "Playing rows: bright accent ring + live waves while playing; soft ring when paused",
+    "AI / music sheet: no auto keyboard, smooth full-screen slide",
+    "Playlist editor, guest name and song story fields no longer pop the keyboard by themselves",
+    "Home and Social Home: pull-to-refresh",
+    "Explore: People to follow as compact horizontal cards",
+    "Followers / Following: compact horizontal searchable cards",
+    "Chat: wider search on focus, bigger avatar/name/@username + live line in header, Message button + 3-dot menu (Mute, Edit name)",
+    "Own profile: Listening now sheet with visibility toggle, Open player, Edit profile",
+    "Notifications: top-bar bell + unread badge, in-app centre, OS notification bridge"
   ],
   "published": "2026-12-26",
   "size": 23830581,
