@@ -1,18 +1,18 @@
 {
   "app": "moetify",
-  "version": "2.8.11",
-  "versionCode": 20811,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.11.apk",
+  "version": "2.8.12",
+  "versionCode": 20812,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.12.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.11.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.11.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.11.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.12.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.12.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.12.apk"
   ],
   "notes": [
-    "v2.8.11 - profile playlist grid/list toggle, all users in Explore, smooth Social setting switches, swipe-right to reply in chat, strict private accounts, admin Make private/public control"
+    "v2.8.12 - premium AI orb logo, one shared seekable mini player, dock morphs into Social tabs with border, People to follow card clip fix, profile playlists default to list, Owner-only visibility for private accounts, blue seen ticks, one-shot emoji animation, Clear chat in chat options, Social-only brand shine pause in Smooth mode, follows reset fix, playlist cover + deleted-playlist persistence fixes, smoother Social"
   ],
   "published": "2026-12-26",
-  "size": 24032719,
-  "sha256": "0ecf7f014625716338b6530770d2470b18a5bdc1ed1ec93d6fa32359abf83f03",
+  "size": 24040981,
+  "sha256": "eae09557eacbd057dbedf2d72dc78b9426eb528b81147be71eac5dbeec657809",
   "min_version": "1.3.0"
 }
