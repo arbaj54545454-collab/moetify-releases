@@ -10,16 +10,11 @@
   ],
   "notes": [
     "MOETIFY 2.9.3",
-    "- Version bump: Settings now shows v2.9.3, update feed reports 2.9.3 (versionCode 63)",
-    "- Cold start: bottom dock/menu paints immediately on open",
-    "- Home mini player: taller 3-line layout, theme-matched progress rail, wave indicator moved beside the controls",
-    "- Chat: hold a message for the icon-only action sheet (no three-dot), GIF/sticker sending via Gboard, paste or attach",
-    "- Social: Create + aligned in the dock, 3 People-to-follow cards in one row, centered two-letter avatars",
-    "- Performance: blob-decoded media, coalesced large DB/user writes, row-patch thread updates, downscaled avatar/cover picks",
-    "- Wordmark shimmer removed inside Social/chat"
+    "- Version 2.9.3 (versionCode 63): Settings now shows v2.9.3",
+    "- Fixed Check"
   ],
   "published": "2026-12-26",
-  "size": 24078050,
-  "sha256": "5109f4b9f5084064bb26601dd2f7c450909562d134f9c9ba5d2c8d0eacfb2cd0",
+  "size": 24082146,
+  "sha256": "1e8c901b35f10b8b770f45b57a8208d173aea76284296e7c50a34665c091ca9b",
   "min_version": "1.3.0"
 }
