@@ -1,18 +1,18 @@
 {
   "app": "moetify",
-  "version": "2.8.1",
-  "versionCode": 20801,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.1.apk",
+  "version": "2.8.2",
+  "versionCode": 20802,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.2.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.1.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.1.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.1.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.2.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.2.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.2.apk"
   ],
   "notes": [
-    "Playlists now save to your account in the cloud - log out, reinstall or switch phones and they come back with every song. Every playlist has a Public / Private toggle: public ones show on your Social profile for everyone, private ones stay yours only. Chats-first messages: incoming texts no longer clutter the notification center - they land in Chats, and on your device the alert shows the sender's name and profile picture; tapping it opens the chat. Your own profile now leads the People to follow strip on Social home. Extra Social smoothness and faster taps."
+    "v2.8.2: Home hero + lyrics always match current song, video warm-up, faster song switching, chat pin, green double-tick seen receipts, Social smoothness, Explore + connections grids, Home playlist rail above Trending in India, app-open flicker fix, 5 new premium themes, settings persistent across updates, touch effect/swipe/Account section removed."
   ],
   "published": "2026-12-26",
-  "size": 23884306,
-  "sha256": "558159ff6f350939aaad340987840aaf3b81a6ef6533ea8ce8ec329e46d93e1c",
+  "size": 23892567,
+  "sha256": "2b05bea9a4a858408c8fa67d30e5ccb7c460c266668d12409865d2e12ea68562",
   "min_version": "1.3.0"
 }
