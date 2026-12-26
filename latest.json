@@ -1,25 +1,18 @@
 {
   "app": "moetify",
-  "version": "2.9.0",
-  "versionCode": 20900,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.9.0.apk",
+  "version": "2.9.1",
+  "versionCode": 20901,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.9.1.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.9.0.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.9.0.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.9.0.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.9.1.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.9.1.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.9.1.apk"
   ],
   "notes": [
-    "MOETIFY 2.9.0",
-    "- Left-lane incoming-style typing indicator: pinned in place, blends out when typing stops or a new message lands; inbox typing preview sits under the name, never over it",
-    "- Chat menu / inbox / thread header: listening badge and names stay aligned, no overlaps",
-    "- Message actions restored without text labels: icon-only menu on every bubble with reactions, reply, forward, copy, edit, delete, and save image + save button in the image viewer",
-    "- Share any post to any chat as a rich post card that opens the original post",
-    "- Speed pass: instant Home from persistent cache, background Discover prewarm, palette cache, streamed big playlists, singleflight catalogue calls",
-    "- Profile save lag fixed: deep-diff without full stringify, deferred backup write, leaner feed cache persistence, lighter sync",
-    "- Native saveImage bridge writes to Pictures/MOETIFY"
+    "MOETIFY 2.9.1\\n- Admin god mode: Login as <user> swaps the real session (profile edit, full chats, shared media, private playlists); red bar with Admin / Exit returns to the inspector\\n- Admin user inspector: chats, shared media, songs, and playlist cards only; tapping a card opens the real playlist with Play, Shuffle, track remove and Delete\\n- Owner premium profile effects: animated cover sheen, snowfall / aurora / gold / neon whole-profile ambience and Premium pill, visible to everyone even in Smooth mode (static under reduce-motion); Owner-only\\n- Edit profile: avatar styles, cover styles and premium effects are compact horizontal swipe rows\\n- Save profile: targeted single-user cloud push, echo skip, shallow compare and no-op save skip (no more lag)\\n- Fixes for the admin panel boot on 2.9.0 and incoming chat typing indicator polish"
   ],
   "published": "2026-12-26",
-  "size": 24049243,
-  "sha256": "322e2d8a0af70b0275817c9c71580ffe31a510707458a6200a67bacf3dcf25c2",
+  "size": 24069858,
+  "sha256": "ce2f6c3460a9e35a8c5cc7999b16f8862515f1ecc8463acf0fa38be494bc7e3e",
   "min_version": "1.3.0"
 }
