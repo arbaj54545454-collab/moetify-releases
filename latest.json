@@ -1,18 +1,18 @@
 {
   "app": "moetify",
-  "version": "2.8.4",
-  "versionCode": 20804,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.4.apk",
+  "version": "2.8.5",
+  "versionCode": 20805,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.5.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.4.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.4.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.4.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.5.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.5.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.5.apk"
   ],
   "notes": [
-    "Spotify import now matches the exact song: same artist, same full length - no more 1-minute Shorts, slowed/reverb or sped-up versions; when no song row matches it falls back to a full-length official video; missing songs show thumbnails in manual add and can be previewed before adding; smoother rows, sheets and taps"
+    "v2.8.5: Check for updates now finds and installs the new build; mini player swipes left/right to stop and dismiss; the Couldn't play card always clears on tap/retry/back/navigation and never sticks; People to follow shows 3 cards with a grid/list toggle and View more; verified ticks, follow-back state and follower counts fixed for private accounts (private profiles are followable and visible to followers); videos start much faster after tapping a song."
   ],
   "published": "2026-12-26",
-  "size": 23991277,
-  "sha256": "f215767b1bc5dcaffb7de536d6d6a00bac438cebf10ae0512d7b5dd27ca75fc2",
+  "size": 23995509,
+  "sha256": "ddd481c25e7752195b1924ad13af42760e88d9af33119b38afba6fe7d8902c24",
   "min_version": "1.3.0"
 }
