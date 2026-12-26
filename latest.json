@@ -10,14 +10,15 @@
   ],
   "notes": [
     "MOETIFY 2.9.2",
-    "- Chat: removed the three-dot button beside bubbles; hold any message for the icon-only action sheet (reply, forward, copy, edit, delete, save image)",
-    "- Chat: send GIFs and stickers from Gboard (commitContent bridge), paste, or attach; transparent uncropped stickers, size caps enforced",
-    "- MOETIFY wordmark no longer shimmers inside Social or in chat; smooth mode no longer runs the looping shimmer",
-    "- Performance: media data URLs decoded once to blob URLs, full DB / user-store writes coalesced on big stores, thread row patching by fingerprint, avatar/cover picks downscaled",
-    "- Screenshot fixes: exactly 3 People to follow cards in one row, centered initials, larger aligned dock plus"
+    "- Cold start: bottom menu/dock now paints immediately on app open (it was staying blank until Social was toggled)",
+    "- Home mini player: taller with room for all three lines, theme-matched progress rail (no fixed lavender line), wave indicator moved out of the artwork to its Social spot between text and controls",
+    "- Social: Create + icon sized and aligned with the dock row; People-to-follow shows 3 cards in one row with centered two-letter avatars",
+    "- Chat: no three-dot button; hold a message for the icon-only action sheet; GIF/sticker sending via Gboard commitContent, paste or attach; transparent uncropped stickers; size caps enforced",
+    "- MOETIFY wordmark shimmer removed inside Social/chat; app header keeps it",
+    "- Performance: blob-decoded media, coalesced large DB/user writes, row-patch thread updates, downscaled avatar/cover picks"
   ],
   "published": "2026-12-26",
   "size": 24078050,
-  "sha256": "2a55359f314b72df0424a57508e3fa530ec9fcc7b859ac04cf0ba8a968676bbc",
+  "sha256": "aea353766024bb4b4fbfef343fc78761e0fdeb218d092040be44ff9f3f0df540",
   "min_version": "1.3.0"
 }
