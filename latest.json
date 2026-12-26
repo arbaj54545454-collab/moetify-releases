@@ -1,18 +1,18 @@
 {
   "app": "moetify",
-  "version": "2.8.2",
-  "versionCode": 20802,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.2.apk",
+  "version": "2.8.3",
+  "versionCode": 20803,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.3.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.2.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.2.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.2.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.3.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.3.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.3.apk"
   ],
   "notes": [
-    "v2.8.2 polish pass: faster Social (cached JSON auth reads, single brand/badge refresh per paint), hardened like/save toggles, all 2.8.2 fixes re-verified (Home order, settings, themes, explore grids, inbox ticks, chat pin, AI sheet above keyboard, persistence)."
+    "Playlist song search in Library, YouTube and Social playlists; Profile details survive sign-out, re-sign-in and cloud sync; Seamless audio-to-video quality switch with no black/grey placeholder flash; Songs with no video auto-search and play the best matching YouTube video; Seen ticks only after the other person actually reads, plus smooth peer-side typing bubble; Home avatar opens Profile, MOETIFY wordmark opens Home; snappier Home taps, Social tabs, buttons and open animation"
   ],
   "published": "2026-12-26",
-  "size": 23974621,
-  "sha256": "996a257eaab2001e10072c5b8213427465b0c0bac27c440e56f6f10f95b8070c",
+  "size": 23982949,
+  "sha256": "ae59884621645bc9446f54f55b71eeb96eaf682d3fbe7ea33e760de35650db59",
   "min_version": "1.3.0"
 }
