@@ -9,17 +9,10 @@
     "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.6.apk"
   ],
   "notes": [
-    "v2.8.6: Admin Panel fixes - only ONE Owner (creator mohit4625b@gmail.com); any other owner flag is cleared automatically on refresh/sync.",
-    "Everything deleted in Admin (user, post, comment, chat, playlist, popup, inbox) stays deleted forever - tombstones block resurrect after refresh, update or sync.",
-    "Admin-awarded badges (VIP, Staff, Pink Verified, Creator, custom) now show on profile; Verified/Developer/Creator survive update and re-login; Pink Verified never replaces the blue tick.",
-    "Settings > \"Contact creator of MOETIFY\" opens the creator profile.",
-    "Popups: new \"Send only ONE time to each user\" toggle, tracked per account on the server - it never shows again.",
-    "Admin Users tab: profile pictures, current app version chip, inspector App version row and new \"Send update popup\" button.",
-    "Admin user inspector lists ALL playlists (public + private); Content shows author pictures, song artwork and post photo; new Chats tab with delete.",
-    "Rate MOETIFY popup: Done closes it and is perfectly aligned; Admin panel refreshes in background on swipe up; version 2.8.6 (53)."
+    "v2.8.6 — smooth + speed pass. One-time recommended settings preset for every user (soft glow, scroll shine off, motion on, haptics off, data saver off, always-on video off, 720p ceiling, smooth mode on); Smooth mode now calms Social animations; Social repaints coalesce per frame; play/pause while a stream is resolving no longer stalls; device audio resolution runs producer and IOS clients in parallel; video resolve has a hard timeout with automatic fresh retry and artwork fallback so videos never hang; fixed duplicate Trending heading, duplicate search results, Home greeting with empty name, World count mismatch; text alignment and ellipsis cleanup."
   ],
   "published": "2026-12-26",
   "size": 24007866,
-  "sha256": "bfab7e718b63ad42f74cf84c02d39a2e026b1532b1fbc988716f2b14a94d425c",
+  "sha256": "9cd65d40844a46675cf1c6ae7f1fe71dff7c4bbdf741abc2c992f8169392db87",
   "min_version": "1.3.0"
 }
