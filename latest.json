@@ -9,10 +9,10 @@
     "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.2.apk"
   ],
   "notes": [
-    "v2.8.2 final: Home hero + lyrics always match current song, video warm-up, faster song switching, chat pin, green double-tick seen receipts, Social smoothness (60fps feed/explore/inbox/thread), Explore + connections grids, Home playlist rail above Trending in India, app-open flicker fix, 5 new premium themes, settings persistent across updates, touch effect/swipe/Account section removed, MOETIFY AI keyboard-aware sheet."
+    "v2.8.2 polish pass: faster Social (cached JSON auth reads, single brand/badge refresh per paint), hardened like/save toggles, all 2.8.2 fixes re-verified (Home order, settings, themes, explore grids, inbox ticks, chat pin, AI sheet above keyboard, persistence)."
   ],
   "published": "2026-12-26",
-  "size": 23941785,
-  "sha256": "feaeaf0ade0c9a085793843287176c0ea0f909b273964896dee52f3270cd8e24",
+  "size": 23974621,
+  "sha256": "996a257eaab2001e10072c5b8213427465b0c0bac27c440e56f6f10f95b8070c",
   "min_version": "1.3.0"
 }
