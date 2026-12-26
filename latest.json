@@ -1,18 +1,18 @@
 {
   "app": "moetify",
-  "version": "2.8.9",
-  "versionCode": 20809,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.9.apk",
+  "version": "2.8.10",
+  "versionCode": 20810,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.10.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.9.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.9.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.9.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.10.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.10.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.8.10.apk"
   ],
   "notes": [
-    "v2.8.9 - smoother Social, Home cold-start auto-retry, instant profile saves, relogin restore window, playlist covers kept after relogin"
+    "v2.8.10 - update popup now appears on every app launch for older builds (foreground re-check asks again too); session-only Later dismissal"
   ],
   "published": "2026-12-26",
   "size": 24028553,
-  "sha256": "c0a0049690b8757e276394604b764eadca67da6d325e4d7e0684b844950b536d",
+  "sha256": "b0b9d780ef50e341f14b656fcc6f149f11cdaddb90816c61de097d4b811ebd5a",
   "min_version": "1.3.0"
 }
