@@ -1,18 +1,18 @@
 {
   "app": "moetify",
-  "version": "2.6.0",
-  "versionCode": 20600,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.6.0.apk",
+  "version": "2.7.0",
+  "versionCode": 20700,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.7.0.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.6.0.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.6.0.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.6.0.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.7.0.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.7.0.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-2.7.0.apk"
   ],
   "notes": [
-    "MOETIFY 2.6.0 — smoother Social and app, cleaner UI. Faster route/menu repaints, fixed profile action row and block icon, aligned stats and inbox labels, toast placement, library smart-playlist labels, search duration fallback."
+    "MOETIFY 2.7.0 - guest listening with Skip + name step, real notifications bell + OS alerts, live listening presence, public playlists on profiles, World Discover card, restored v1.6 animated splash, smoother chat options and search, 720p video cap, and a brighter glass UI."
   ],
-  "published": "2026-12-25",
-  "size": 23748019,
-  "sha256": "0070bf6a5a2b2905f238f8b2d676bbe9a3517f40e9c0e26b62e5a99fc3a6aabe",
+  "published": "2026-12-26",
+  "size": 23826485,
+  "sha256": "0cc8fbee1c19649aa058a34843fd2cfa5c2620904f335d2b37d19f77b65b0070",
   "min_version": "1.3.0"
 }
