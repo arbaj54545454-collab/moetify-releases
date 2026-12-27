@@ -1,19 +1,21 @@
 {
   "app": "moetify",
-  "version": "3.2.2",
-  "versionCode": 30202,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.2.apk",
+  "version": "3.2.3",
+  "versionCode": 30203,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.3.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.2.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.2.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.2.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.3.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.3.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.3.apk"
   ],
   "notes": [
-    "- v3.2.2: fixed share button overlapping the track count/text on your own profile playlist rows (compact rows now reserve room for the button; grid cards keep it on the artwork corner)",
-    "- Includes v3.2.1 header gap trim on Home, World, Search, Library and all v3.2.0 features (fast real artist photos, playlist share to chat, launch film before sign-in, smooth playback, stable chat typing)"
+    "- v3.2.3: fixed artist photos not loading in Explore > All Artists (batch queue rejected its own queued names because they were pre-marked seen; also replaced idle-callback prefetch that Android WebView can starve)",
+    "- Artist photos now load ~3x faster: cards supply their channel id so the engine skips the search round trip and verifies the channel title before trusting it (no wrong-artist photos)",
+    "- Fixed yt3 /ytc/ profile photo URLs being rejected, and card channel ids now update to the verified channel",
+    "- Includes v3.2.2 playlist share button overlap fix, v3.2.1 header gap trim and all v3.2.0 features"
   ],
   "published": "2026-12-27",
   "size": 24278555,
-  "sha256": "97f441d02e9ee84c1d916b54f591ea97f1df5763272d80fdcad2450787ba2dbe",
+  "sha256": "43b020e241fafad98bc3cf6b5be0e1e4f2e6bff32c122bc1b0b64170d965274b",
   "min_version": "1.3.0"
 }
