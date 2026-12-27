@@ -1,27 +1,25 @@
 {
   "app": "moetify",
-  "version": "3.1.6",
-  "versionCode": 30106,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.6.apk",
+  "version": "3.1.7",
+  "versionCode": 30107,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.7.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.6.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.6.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.6.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.7.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.7.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.7.apk"
   ],
   "notes": [
-    "MOETIFY 3.1.6",
-    "Contextual permissions only: notification when opening chat, mic + notification when tapping hum search.",
-    "Skip now runs the same What's your sound + artist picker; artist photos load on the picker.",
-    "Faster Home: onboarding picks preload instantly, personal rails fill immediately, playlists start as a playable Made for you mix.",
-    "Home cards fixed: aligned artwork + single-line titles with ellipsis, no huge Top Picks text, every song card plays (Made for you, Because you picked, Top picks).",
-    "Artist section: three overlapping real artist circle photos, full artist directory with photos, artist page hero photo.",
-    "Charts moved below New Releases; Your playlists now a 2-column grid.",
-    "Notifications: seen-time remembered per account across re-login, no old-notification flood.",
-    "Profile avatar shows instantly in the topbar; profile banner slimmer and pinned while scrolling.",
-    "MOETIFY AI: hi/general replies fixed (no [object Object]), chat scrolls to newest message, Back closes AI only, AI logo matches Home, welcome text shows."
+    "v3.1.7 - chat, artists, lyrics and Home header fixes",
+    "- Direct chat: composer now sits flush on the bottom edge; removed the tall empty strip under the thread and stopped the panel from lifting when the keyboard is not up",
+    "- Viral Playlists: hero now shows a real cover image instead of the blank square",
+    "- All Artists: hero cover, live search box, curated real-artist roster (no random YouTube channels) and official channel photos loaded lazily per card",
+    "- Now Playing lyrics: real-time sync against the audio clock (no more 4Hz lag), active line scaled bigger with stable layout and zero clipping, glow switches off during instrumental breaks and resumes exactly with the next sung line",
+    "- Home: header is now fixed to the top with no gap or upward drift on scroll",
+    "- MOETIFY AI: legacy reply objects keep their extra fields so suggestion/action flows stay intact",
+    "- Performance: lighter topbar observer, offscreen artist cards skipped, lyric lines layout-isolated, extra chat/lyric CSS guards"
   ],
   "published": "2026-12-27",
-  "size": 24297787,
-  "sha256": "ace21671e1ca8d4778adeffe774c63cf6bbc10aaf851a215d6fed5ce52db66fc",
+  "size": 24301951,
+  "sha256": "46485953d64d693d3f25731ecad3deedd11ab086d1227ab52fc139e990d0de43",
   "min_version": "1.3.0"
 }
