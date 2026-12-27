@@ -1,20 +1,21 @@
 {
   "app": "moetify",
-  "version": "3.2.4",
-  "versionCode": 30204,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.4.apk",
+  "version": "3.2.5",
+  "versionCode": 30205,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.5.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.4.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.4.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.4.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.5.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.5.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.5.apk"
   ],
   "notes": [
-    "- v3.2.4: fixed artist photos on phones - the on-device resolver now uses YouTube InnerTube browse JSON (small, reliable) instead of scraping the full channel HTML page, which phones were getting as consent/different markup so every artist stayed a letter avatar",
-    "- Channel title is verified before trusting an id; avatar failures are retried instead of cached forever; yt3 /ytc/ profile photos accepted on device too",
-    "- Includes v3.2.3 Explore artist photo queue fix, v3.2.2 playlist share overlap fix, v3.2.1 header gap trim and all v3.2.0 features"
+    "- v3.2.5: Social Explore > All Artists now opens the exact same artist window as Home > All Artists: real channel photos, live search, and tapping any artist opens the full artist info page (bio, followers, releases, top songs)",
+    "- Fixed the Home All Artists / onboarding artist photo lookup to use real YouTube channel profile photos instead of album/header art",
+    "- Artist cards now open the artist info by verified channel id, so info loads instead of failing on stale ids",
+    "- Includes v3.2.4 on-device InnerTube avatar resolver, v3.2.3 Explore photo queue fix, v3.2.2 share overlap fix, v3.2.1 header gap trim and all v3.2.0 features"
   ],
   "published": "2026-12-27",
   "size": 24278555,
-  "sha256": "70f89f01dbe83e45c9cf1b3a307023b09e591d815d3d1ed6749f55d08348f729",
+  "sha256": "9491a675e2ffa45103530757ed00554752bbcbaa5331d4c1f17edd2774439d38",
   "min_version": "1.3.0"
 }
