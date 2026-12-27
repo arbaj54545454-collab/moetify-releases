@@ -1,26 +1,18 @@
 {
   "app": "moetify",
-  "version": "3.1.3",
-  "versionCode": 30103,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.3.apk",
+  "version": "3.1.4",
+  "versionCode": 30104,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.4.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.3.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.3.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.3.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.4.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.4.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.4.apk"
   ],
   "notes": [
-    "MOETIFY v3.1.3",
-    "- Moetify AI: real Gemini assistant with 16 in-app tools (play/queue, playback control, playlists, settings incl. dark/light mode, song DMs, memes & images, confirm-gated social posts, stats). Music Taste AI: profile, suggestions, 70/30 smart queue, feedback â€” never interrupts playback.",
-    "- New 3-screen post-login onboarding (Genre & Vibe, Artist Picker, Personalizing) with personalised Home rails + Change My Taste in Settings.",
-    "- Home/library fixes: Spotify add card removed, New Releases 148px aligned, Hollywood shelf strictly Western, Made For Your Taste + Viral Playlists 148px mosaic card, Library-style rise motion on every tab, smooth search, centred avatars, theme-matched All Artists tile with 400 artists, Uber-style shimmer, removed Clean view, fixed durations/totals, Spotify import up to 5000.",
-    "- Mini player: artist name no longer opens artist page; GPU-only progress bar/knob, no per-tick layout â€” super smooth.",
-    "- Extreme Bhikhari mode: zero animations/transitions anywhere, audio-only Now Playing (video switch, video picker and video playback disabled), hero video paused.",
-    "- Fixed glowing MOETIFY banner across Home, Discover, World, Search (above search bar) and Library (above Your Library title) with the same calm brand pill.",
-    "- Home hero lyrics: removed stray glowing caret/l artifact, new vertical conveyor (current rises, previous rises and fades).",
-    "- Now Playing lyrics: smooth karaoke glide â€” upcoming line rises over the current one, current line rises and fades away; pure transform/opacity 60fps."
+    "Chats and notes now only show people you follow; @listener ghost accounts removed"
   ],
   "published": "2026-12-27",
-  "size": 24285430,
-  "sha256": "9da107ef2974e326d5feb3671bba38a0d6e5e7bbaa61190416febb8c42f9fa34",
+  "size": 24293691,
+  "sha256": "dd1f80f277fed58c692f17f4e2c3aef3b5eaa886d159888148db4f896e4a990a",
   "min_version": "1.3.0"
 }
