@@ -1,21 +1,21 @@
 {
   "app": "moetify",
-  "version": "3.2.6",
-  "versionCode": 30206,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.6.apk",
+  "version": "3.2.7",
+  "versionCode": 30207,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.7.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.6.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.6.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.6.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.7.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.7.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.7.apk"
   ],
   "notes": [
-    "- v3.2.6: added small top-right Skip buttons to onboarding: display name (keeps a valid fallback name), What's Your Sound (jumps to artists without saving empty genres), Pick Your Artists (Build My Vibe always enabled, no artist required)",
-    "- Pick Your Artists screen now shows real artist channel photos for every artist (batched 12 at a time, visible cards first, cached locally) and the long genre paragraph is removed",
-    "- Skipping onboarding steps never saves empty or fake preferences; recommendation system handles empty picks safely",
-    "- Includes v3.2.5 Explore All Artists window, v3.2.4 device avatar resolver, v3.2.3 photo queue fix, v3.2.2 share overlap fix, v3.2.1 header gap trim and all v3.2.0 features"
+    "- v3.2.7: removed New Releases rail from Home (the New Releases page still reachable from its own entry point); Home now loads fewer network requests",
+    "- Your playlists, Made For You, Because you picked and Top picks now persist on device between app opens: cached rails paint instantly on first frame and refresh quietly in the background",
+    "- Playback fix: an expired/403 stream URL that failed during initial loading was ignored and left the song silent - it now heals immediately with a fresh stream resolve",
+    "- Includes v3.2.6 onboarding Skip buttons and real artist photos, v3.2.5 All Artists window, v3.2.4 device avatar resolver and all earlier fixes\""
   ],
   "published": "2026-12-27",
   "size": 24278555,
-  "sha256": "10a024a5568ace318108bd7da193dc0ebb2d2d913c537c9610b879dbe0509d42",
+  "sha256": "edbd8cd05a738d3efef316f2b42c5ea4403e1941e993353f91ee8e1465c502e3",
   "min_version": "1.3.0"
 }
