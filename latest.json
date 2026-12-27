@@ -1,17 +1,18 @@
 {
   "app": "moetify",
-  "version": "3.3.0",
-  "versionCode": 30300,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.0.apk",
+  "version": "3.2.8",
+  "versionCode": 30208,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.8.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.0.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.0.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.0.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.8.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.8.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.8.apk"
   ],
   "notes": [
-    "- v3.3.0: fixed Spotify playlist import for big playlists (e.g. 290 songs). Real bug: titles were lowercased AFTER stripping characters, so every Capitalised word lost its first letter (Shape of You became hape of ou) and normal songs never matched - now fixed. Matching also got a relaxed second pass and unknown-duration songs are accepted on strong title+artist match",
-    "- Spotify import is ~4x faster: 4 songs matched in parallel (290-song playlist verified in ~4.7s with a simulated API, 280 matched / 10 expected misses) with one automatic retry per song",
-    "- Carries v3.2.9 official music video priority, v3.2.8 Now Playing layout fixes (smaller audio artwork, lifted menu, flush edge-to-edge Queue, smooth scroll), v3.2.7 Home cleanup + playback heal and all earlier fixes"
+    "- v3.2.8: audio Now Playing artwork is smaller (180px square instead of 258px, tighter shadows/reflection) so the whole player fits like the video view",
+    "- LYRICS / QUEUE / SOUND / SAVE / MORE bar is lifted clear of curved phone corners and gesture inset (26px above bottom safe area)",
+    "- Up Next (Queue) panel is now edge-to-edge with its top border flush against the player window bottom and rounded top corners; rows use content-visibility for smooth scrolling",
+    "- Includes v3.2.7 Home cleanup and playback heal fix, v3.2.6 onboarding Skip + real artist photos and all earlier fixes\""
   ],
   "published": "2026-12-27",
   "size": 24278555,
