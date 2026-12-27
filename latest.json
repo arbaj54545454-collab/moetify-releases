@@ -1,25 +1,21 @@
 {
   "app": "moetify",
-  "version": "3.1.14",
-  "versionCode": 30114,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.14.apk",
+  "version": "3.1.17",
+  "versionCode": 30117,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.17.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.14.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.14.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.14.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.17.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.17.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.17.apk"
   ],
   "notes": [
-    "v3.1.14 - real artist photos in Social, artist pages open from lists, queue slides down inside player, unified switch animation",
-    "- Artist photos: all-artist cards now hydrate the REAL channel photo on-device (cached in localStorage) instead of showing video thumbnails or mic/initials; both grid and list views",
-    "- Tapping an artist in Explore, All Artists, Following and connection lists opens the full artist introduction page on top of Social; Back returns to Social",
-    "- Following pages can show another user's followed artists when their profile carries them",
-    "- App menu switch now uses the same v317PageSwitch slide+fade as Social's root switch; removed per-card stagger conflicts",
-    "- Now Playing queue: tapping Queue in the top menu opens the in-player queue that slides DOWN from just below Lyrics/Queue/Sound/Save/More; swiping UP anywhere on the player (header, controls, artwork area) pulls the queue down with the finger; swipe down on queue closes it",
-    "- Pull-to-refresh popup suppressed: overscroll-behavior none on shell and player",
-    "- Smoothness: single composited page animation, contain on pages, no forced reflow, scoped observers"
+    "v3.1.17 - built on v3.1.15 (v3.1.16 removed: chat keyboard change reverted, viewport meta restored to resizes-content)",
+    "- Player / Queue rebuilt as a single vertical scroll surface: album art, audio/video toggle, title, scrub, volume, playback controls and the LYRICS|QUEUE|SOUND|SAVE|MORE bar stay in their normal layout, never replaced or dimmed. The Playing next queue is a real section BELOW that bar in the player's own scroll container (off-screen below on open). Tapping QUEUE (top icon or bottom bar) smooth-scrolls the player up to the queue; swiping up anywhere scrolls/snaps it open; swiping/scrolling down returns to the controls; swiping down at the top collapses the player to the mini-player, no pull-to-refresh (overscroll contained). Verified: scrollTop 0 -> 625 on open, queue top 219 below extras bottom 207, art opacity 1, no modal/sheet, close returns to 0, synthetic swipe up/down toggles cleanly, zero errors.",
+    "- Artists Directory and Following: artist cards only ever draw real channel profile photos (googleusercontent), album/video covers are never used as artist pictures; cached photos hydrate lazily as cards scroll in (2 requests in flight, one retry) and fan out to every card with the same name; letter avatar shown until the real photo lands. All 400 directory cards remain clickable to the artist page, in All Artists and Following.",
+    "- Other users' Following: followed artists now travel with the profile (cloud user normalize + push, saveUser patch, boot merge into the local followed list) so another listener's Following page shows their followed artists with real photos and clickable artist cards, alongside the users they follow. Own Following unchanged. Verified peer Following with 1 followed artist -> 1 artist card, real yt3 photo, clickable; own Following still 1 card; Explore artists still at bottom before Followed; no dots under releases; no Bhojpuri releases; 15 search rows; APK bundle boots (1 css, 55 defer scripts, zero errors)."
   ],
   "published": "2026-12-27",
-  "size": 24310143,
-  "sha256": "f186aba4df48d562f0d64ea5d3ce3f41bfce67b44849ec9e6bd707b01f38f6ac",
+  "size": 24270363,
+  "sha256": "983eddac8f2426b9c52ba15a2bbab086e489e2824a4be403ab6b7b139ee933c3",
   "min_version": "1.3.0"
 }
