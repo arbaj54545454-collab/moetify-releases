@@ -1,21 +1,21 @@
 {
   "app": "moetify",
-  "version": "3.2.7",
-  "versionCode": 30207,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.7.apk",
+  "version": "3.2.8",
+  "versionCode": 30208,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.8.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.7.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.7.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.7.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.8.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.8.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.8.apk"
   ],
   "notes": [
-    "- v3.2.7: removed New Releases rail from Home (the New Releases page still reachable from its own entry point); Home now loads fewer network requests",
-    "- Your playlists, Made For You, Because you picked and Top picks now persist on device between app opens: cached rails paint instantly on first frame and refresh quietly in the background",
-    "- Playback fix: an expired/403 stream URL that failed during initial loading was ignored and left the song silent - it now heals immediately with a fresh stream resolve",
-    "- Includes v3.2.6 onboarding Skip buttons and real artist photos, v3.2.5 All Artists window, v3.2.4 device avatar resolver and all earlier fixes\""
+    "- v3.2.8: audio Now Playing artwork is smaller (180px square instead of 258px, tighter shadows/reflection) so the whole player fits like the video view",
+    "- LYRICS / QUEUE / SOUND / SAVE / MORE bar is lifted clear of curved phone corners and gesture inset (26px above bottom safe area)",
+    "- Up Next (Queue) panel is now edge-to-edge with its top border flush against the player window bottom and rounded top corners; rows use content-visibility for smooth scrolling",
+    "- Includes v3.2.7 Home cleanup and playback heal fix, v3.2.6 onboarding Skip + real artist photos and all earlier fixes\""
   ],
   "published": "2026-12-27",
   "size": 24278555,
-  "sha256": "edbd8cd05a738d3efef316f2b42c5ea4403e1941e993353f91ee8e1465c502e3",
+  "sha256": "d02b2b8313d9b9274a6c4d4fb11d9fdb1d5076b7127a412c66f2360230f7f5e7",
   "min_version": "1.3.0"
 }
