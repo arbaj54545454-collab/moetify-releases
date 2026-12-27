@@ -1,23 +1,27 @@
 {
   "app": "moetify",
-  "version": "3.1.5",
-  "versionCode": 30105,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.5.apk",
+  "version": "3.1.6",
+  "versionCode": 30106,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.6.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.5.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.5.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.5.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.6.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.6.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.6.apk"
   ],
   "notes": [
-    "MOETIFY 3.1.5",
-    "No startup permission popup - notifications asked when you open chat, microphone when you tap hum search.",
-    "First launch: film -> sign in or skip -> plain name prompt (no logo, name optional) -> same What's your sound + artist picker for skip too.",
-    "Onboarding personalizing screen restyled to mono-glass; artist photos now load on the picker.",
-    "Comment bar now sits above the mini player and social menu bar.",
-    "Home feed rebuilds from your onboarding taste, playlist cards play, faster Home load and splash."
+    "MOETIFY 3.1.6",
+    "Contextual permissions only: notification when opening chat, mic + notification when tapping hum search.",
+    "Skip now runs the same What's your sound + artist picker; artist photos load on the picker.",
+    "Faster Home: onboarding picks preload instantly, personal rails fill immediately, playlists start as a playable Made for you mix.",
+    "Home cards fixed: aligned artwork + single-line titles with ellipsis, no huge Top Picks text, every song card plays (Made for you, Because you picked, Top picks).",
+    "Artist section: three overlapping real artist circle photos, full artist directory with photos, artist page hero photo.",
+    "Charts moved below New Releases; Your playlists now a 2-column grid.",
+    "Notifications: seen-time remembered per account across re-login, no old-notification flood.",
+    "Profile avatar shows instantly in the topbar; profile banner slimmer and pinned while scrolling.",
+    "MOETIFY AI: hi/general replies fixed (no [object Object]), chat scrolls to newest message, Back closes AI only, AI logo matches Home, welcome text shows."
   ],
   "published": "2026-12-27",
-  "size": 24293691,
-  "sha256": "2dc127a3168d5152bef8460f7a8d521fa20fd464757dd32211e745b2ac9ccb03",
+  "size": 24297787,
+  "sha256": "ace21671e1ca8d4778adeffe774c63cf6bbc10aaf851a215d6fed5ce52db66fc",
   "min_version": "1.3.0"
 }
