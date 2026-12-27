@@ -1,22 +1,22 @@
 {
   "app": "moetify",
-  "version": "3.1.11",
-  "versionCode": 30111,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.11.apk",
+  "version": "3.1.12",
+  "versionCode": 30112,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.12.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.11.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.11.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.11.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.12.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.12.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.12.apk"
   ],
   "notes": [
-    "v3.1.11 - Social fixes: artist avatars, following list privacy, artist page Back",
-    "- Artist cards in Explore / All Artists / Following and connections no longer show a mic glyph: the mic icon is gone, real photos show cleanly, and a clean initial letter is the only fallback when a photo can't load",
-    "- Fixed: your followed artists (device-local) were leaking onto EVERY other user's Following page and inflating their count; the Artists section and country filters now appear only on your own Following page, other users show only real listener follows",
-    "- Private accounts already hide both follower/following lists; Following counts on other users no longer include your local artists",
-    "- Opening an artist from Social now opens the artist page ON TOP of Social (z-index 205) and keeps Social underneath: Back closes the artist page and returns to Social, not the MOETIFY menu"
+    "v3.1.12 - daily fresh shelves, Bhojpuri removed from releases, Explore artists at bottom, clean release subtitles",
+    "- Explore: 'Artists you follow' moved to the very bottom of the For You feed, below People to follow, keeping the grid/list toggle (grid default)",
+    "- New Releases: year dots removed from the subtitle under the title; every Bhojpuri release (titles, artists, known Bhojpuri singers) filtered out; Bhojpuri tracks also excluded from every Home shelf/list",
+    "- Daily refresh: saved Home feed now expires every calendar day and rebuilds; Home/viral shelf rotation switched from 5-hour buckets to DAY buckets, so New Releases, Made for You, Your Artists, Top Picks, Fresh This Week, Charts, Global 100 Music Videos, Bollywood, Hollywood, Trending in India, India Bollywood Heat, Glow Mix etc. all rotate to new songs daily",
+    "- Smoothness: previous pass retained (single composited switch animation, no topbar motion, no forced reflow on card tap, scoped video observer, removed row sheen sweeps)"
   ],
   "published": "2026-12-27",
-  "size": 24306047,
-  "sha256": "9aa46c8e32086bd739981f91cb2fed4a9dfee466f399508917bd6e812e3c936d",
+  "size": 24310143,
+  "sha256": "e37e1cf573200e223f07f07e99f9f24f2dbb63feaf3364299461662f7178798a",
   "min_version": "1.3.0"
 }
