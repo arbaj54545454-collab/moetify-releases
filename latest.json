@@ -1,23 +1,24 @@
 {
   "app": "moetify",
-  "version": "3.1.18",
-  "versionCode": 30118,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.18.apk",
+  "version": "3.2.0",
+  "versionCode": 30200,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.0.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.18.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.18.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.18.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.0.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.0.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.0.apk"
   ],
   "notes": [
-    "v3.1.18 - brand pill parity with Social, pinned top bar on every tab, player touch scroll + aligned queue",
-    "- MOETIFY brand pill on Home, World, Search and Library now matches the Social header pill exactly: 40px pill, 3px 11px 3px 3px padding, 32px avatar, 8px gap, 13.5px Unbounded silver wordmark with the same letter-spacing and glow. Previously a v3.1.14 override had shrunk the main-tab pill to 36px with a 30px avatar.",
-    "- Top bar is truly fixed again on every main tab: the v3.1.15 'contain: layout paint style' on .page turned the page into the containing block for the fixed topbar, so the brand scrolled away with content. Containment dropped; topbar stays at top:0 while the page scrolls (verified: scrollTop 400 -> topbar top 0). Page keeps its 58px top padding.",
-    "- Player: swiping up anywhere now slides the queue in on touch devices too - added a direct touch drag handler on the player container (touchstart/touchmove with preventDefault while dragging, velocity-aware snap to queue or back to controls) on top of native scroll. Swiping down inside the queue returns to the controls; swiping down at the top still collapses to mini-player with no pull-to-refresh.",
-    "- Queue borders aligned with the player menu bar: the Playing next box now shares the exact 24px side inset and 26px radius of LYRICS | QUEUE | SOUND | SAVE | MORE (queue box 24..366, bar 24..366), inner padding evened out; menu buttons aligned to the same rail; queue rows rounded to 16px to match.",
-    "- Verified: brand 40px/32px/13.5px on all four tabs = Social; topbar top 0 after scrolling; synthetic touch swipe up on player -> scrollTop 635, queue open, box 24..366; swipe down -> scrollTop 0, queue closed; tap Queue, close button, ART_FOLLOW probes unchanged; build 3.1.18/30118, APK bundle boots (1 css, 55 defer scripts, zero errors)."
+    "- v3.2.0: artist cards now use real YouTube channel profile photos (yt3 avatars) instead of album/header art, in Explore All Artists and Following",
+    "- Artist photo lookup is now a fast batch call (up to 12 artists per request) with background prefetch at app open, so photos are ready fast for new users and re-login",
+    "- Every artist card opens the artist profile with its channel id resolved on demand; following list and profile connections stay in sync",
+    "- First launch: the launch film now plays before the sign-in popup; new users and re-login see the gate only after the film finishes or is skipped",
+    "- Profile playlists can be shared to any chat (share button on playlist cards + playlist page; chat shows a tappable playlist card)",
+    "- Playback: faster stream resolution (first playable InnerTube answer wins, engine uses fast guest resolver before yt-dlp) and audio relay now stitches full tracks natively",
+    "- Chat typing stability: composer grows without collapsing, no per-keystroke smooth-scroll, keyboard viewport inset is hysteresis-stable - no vertical shake while typing"
   ],
   "published": "2026-12-27",
-  "size": 24270363,
-  "sha256": "b8c713508cfba898addadde27dbbcca8fb4dc96e7a12b60133fc23b2cc07be39",
+  "size": 24278555,
+  "sha256": "ce274d9a7f872a3d03ebbe78ba88e19e71b9d436530f27a7cb5156c576c9056e",
   "min_version": "1.3.0"
 }
