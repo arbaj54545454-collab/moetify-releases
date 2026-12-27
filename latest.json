@@ -1,23 +1,22 @@
 {
   "app": "moetify",
-  "version": "3.1.10",
-  "versionCode": 30110,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.10.apk",
+  "version": "3.1.11",
+  "versionCode": 30111,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.11.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.10.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.10.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.10.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.11.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.11.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.11.apk"
   ],
   "notes": [
-    "v3.1.10 - locked topbar on switch, real menu-switch animation, playlist-to-menu dock, NP swipe gestures, smoothness pass",
-    "- Topbar no longer slides down/up on menu switch: the page shell is static, the fixed topbar has zero animation/transform, only content blocks animate (same slide+fade as Social's switch)",
-    "- Menu switching animation restored on the app side (slide+fade on the content area, staggered by nothing, topbar locked)",
-    "- Dock now works from inside playlist/album/artist pages: tapping a menu closes the detail layer and shows the tapped tab (also when opening Social)",
-    "- Now Playing: touch-action fixed so vertical swipes aren't stolen by the browser; swipe DOWN anywhere on the player returns to the mini player; swipe UP pulls the queue sheet up with your finger and springs open; swiping up further keeps it open; swipe down on queue closes it (more forgiving thresholds)",
-    "- Smoothness: killed v283 synchronous forced reflow on every card tap; scoped the video MutationObserver from document.body to Social root only (no more querySelectorAll on every menu mount); row scroll-sheen sweep disabled; touch-action manipulation + no tap highlight on controls; queue pull uses compositor transforms only"
+    "v3.1.11 - Social fixes: artist avatars, following list privacy, artist page Back",
+    "- Artist cards in Explore / All Artists / Following and connections no longer show a mic glyph: the mic icon is gone, real photos show cleanly, and a clean initial letter is the only fallback when a photo can't load",
+    "- Fixed: your followed artists (device-local) were leaking onto EVERY other user's Following page and inflating their count; the Artists section and country filters now appear only on your own Following page, other users show only real listener follows",
+    "- Private accounts already hide both follower/following lists; Following counts on other users no longer include your local artists",
+    "- Opening an artist from Social now opens the artist page ON TOP of Social (z-index 205) and keeps Social underneath: Back closes the artist page and returns to Social, not the MOETIFY menu"
   ],
   "published": "2026-12-27",
   "size": 24306047,
-  "sha256": "6e969e1091705ae98871ddabb24efc1c823460f5a47e76191811348151cc7473",
+  "sha256": "9aa46c8e32086bd739981f91cb2fed4a9dfee466f399508917bd6e812e3c936d",
   "min_version": "1.3.0"
 }
