@@ -1,18 +1,18 @@
 {
   "app": "moetify",
-  "version": "3.1.1",
-  "versionCode": 30101,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.1.apk",
+  "version": "3.1.2",
+  "versionCode": 30102,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.2.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.1.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.1.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.1.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.2.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.2.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.2.apk"
   ],
   "notes": [
-    "MOETIFY 3.1.1 - pinned Home header; Daily Top & Global Top 100 chart rails and New Releases shelf on Home; Viral card + Artist banner; Library multi-link Spotify import; circular 3-col Artists grid; Following with country filters; profile stats tappable; Create + sheet and Settings animation fixed; notes strip alignment; native Upload video picker."
+    "MOETIFY 3.1.2 - private chat live typing ticks fixed (no lag/flicker); full profile banner aligned edge-to-edge with black + classic shine themes and 4 new shiny covers; spinning avatar ellipse removed; VIP/Owner shine visible to everyone; smoother chat scroll/send/typing; zoomable chat photos; eyes-logo X tap animation; haptics only on option taps; one consistent menu-switch animation."
   ],
   "published": "2026-12-27",
-  "size": 24206912,
-  "sha256": "07463562df7a01a47d0a778dde5c0099226dc4db1b990f9322e22501424e8441",
+  "size": 24211008,
+  "sha256": "49c6e2e4c33ef58d24bca026d3e68fbc4cf534871252a4e3466416f99cd561c8",
   "min_version": "1.3.0"
 }
