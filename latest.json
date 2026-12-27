@@ -1,23 +1,23 @@
 {
   "app": "moetify",
-  "version": "3.1.9",
-  "versionCode": 30109,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.9.apk",
+  "version": "3.1.10",
+  "versionCode": 30110,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.10.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.9.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.9.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.9.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.10.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.10.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.10.apk"
   ],
   "notes": [
-    "v3.1.9 - official music videos, smooth mini scrubbing, artist follow sync",
-    "- Video: official-music-video picker now prefers official label/artist channels (Sony Music, T-Series, Zee, Saregama, VEVO, etc.) and rejects vocals-only cuts, covers, edits, slowed/synthwave edits and lyric-farm re-uploads; faster with 2 parallel searches + 5 parallel checks",
-    "- Mini player: drag-to-seek is now rAF-coalesced transform-only and only commits the audio seek on release (no more laggy per-move seeks); the stray circle knob only shows while holding the rail; music glyph overlay removed when artwork exists",
-    "- Social: mic glyph no longer overlays artist photos; Follow on the artist info page now syncs to Social's followed artists (shows under Followed)",
-    "- Perf: removed the app-wide MutationObserver that queried the DOM on every mutation; topbar brand refreshes on tab mount instead",
-    "- Keeps v3.1.8: swipe-to-switch menus removed (app + Social), search trending fallback, fixed topbar on World/Search/Library/Discover/Home, single composited page transition"
+    "v3.1.10 - locked topbar on switch, real menu-switch animation, playlist-to-menu dock, NP swipe gestures, smoothness pass",
+    "- Topbar no longer slides down/up on menu switch: the page shell is static, the fixed topbar has zero animation/transform, only content blocks animate (same slide+fade as Social's switch)",
+    "- Menu switching animation restored on the app side (slide+fade on the content area, staggered by nothing, topbar locked)",
+    "- Dock now works from inside playlist/album/artist pages: tapping a menu closes the detail layer and shows the tapped tab (also when opening Social)",
+    "- Now Playing: touch-action fixed so vertical swipes aren't stolen by the browser; swipe DOWN anywhere on the player returns to the mini player; swipe UP pulls the queue sheet up with your finger and springs open; swiping up further keeps it open; swipe down on queue closes it (more forgiving thresholds)",
+    "- Smoothness: killed v283 synchronous forced reflow on every card tap; scoped the video MutationObserver from document.body to Social root only (no more querySelectorAll on every menu mount); row scroll-sheen sweep disabled; touch-action manipulation + no tap highlight on controls; queue pull uses compositor transforms only"
   ],
   "published": "2026-12-27",
   "size": 24306047,
-  "sha256": "0a2d0e8b6f115bf20f67969563a8d9eef9d239bb9801775ae478ee9df8617050",
+  "sha256": "6e969e1091705ae98871ddabb24efc1c823460f5a47e76191811348151cc7473",
   "min_version": "1.3.0"
 }
