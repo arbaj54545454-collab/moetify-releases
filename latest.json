@@ -1,23 +1,23 @@
 {
   "app": "moetify",
-  "version": "3.1.8",
-  "versionCode": 30108,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.8.apk",
+  "version": "3.1.9",
+  "versionCode": 30109,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.9.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.8.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.8.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.8.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.9.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.9.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.9.apk"
   ],
   "notes": [
-    "v3.1.8 - swipe off, trending fallback, smoother menus, locked topbar",
-    "- Removed horizontal swipe between menus entirely (touch drags no longer switch tabs or hijack scrolls); dock tap animations kept",
-    "- Search: 'Could not load trending' fixed with per-endpoint fallback + retry (one failing feed can no longer blank the menu)",
-    "- Menu switching: one composited page slide+fade instead of dozens of staggered child layers; removed blur/glitter on switch",
-    "- Social: prewarms the profile tree the dock actually opens, dock icon animations kept, panel paint-contained",
-    "- Topbar locked on World, Search, Library, Discover and Home; wordmark sheen animation removed so the MOETIFY border never glitters or drifts on scroll"
+    "v3.1.9 - official music videos, smooth mini scrubbing, artist follow sync",
+    "- Video: official-music-video picker now prefers official label/artist channels (Sony Music, T-Series, Zee, Saregama, VEVO, etc.) and rejects vocals-only cuts, covers, edits, slowed/synthwave edits and lyric-farm re-uploads; faster with 2 parallel searches + 5 parallel checks",
+    "- Mini player: drag-to-seek is now rAF-coalesced transform-only and only commits the audio seek on release (no more laggy per-move seeks); the stray circle knob only shows while holding the rail; music glyph overlay removed when artwork exists",
+    "- Social: mic glyph no longer overlays artist photos; Follow on the artist info page now syncs to Social's followed artists (shows under Followed)",
+    "- Perf: removed the app-wide MutationObserver that queried the DOM on every mutation; topbar brand refreshes on tab mount instead",
+    "- Keeps v3.1.8: swipe-to-switch menus removed (app + Social), search trending fallback, fixed topbar on World/Search/Library/Discover/Home, single composited page transition"
   ],
   "published": "2026-12-27",
-  "size": 24301951,
-  "sha256": "f50bd33a53ef781710124cdebe4debd727b004780ea8d091a222a374fab287a0",
+  "size": 24306047,
+  "sha256": "0a2d0e8b6f115bf20f67969563a8d9eef9d239bb9801775ae478ee9df8617050",
   "min_version": "1.3.0"
 }
