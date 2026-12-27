@@ -1,21 +1,21 @@
 {
   "app": "moetify",
-  "version": "3.2.5",
-  "versionCode": 30205,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.5.apk",
+  "version": "3.2.6",
+  "versionCode": 30206,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.6.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.5.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.5.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.5.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.6.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.6.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.2.6.apk"
   ],
   "notes": [
-    "- v3.2.5: Social Explore > All Artists now opens the exact same artist window as Home > All Artists: real channel photos, live search, and tapping any artist opens the full artist info page (bio, followers, releases, top songs)",
-    "- Fixed the Home All Artists / onboarding artist photo lookup to use real YouTube channel profile photos instead of album/header art",
-    "- Artist cards now open the artist info by verified channel id, so info loads instead of failing on stale ids",
-    "- Includes v3.2.4 on-device InnerTube avatar resolver, v3.2.3 Explore photo queue fix, v3.2.2 share overlap fix, v3.2.1 header gap trim and all v3.2.0 features"
+    "- v3.2.6: added small top-right Skip buttons to onboarding: display name (keeps a valid fallback name), What's Your Sound (jumps to artists without saving empty genres), Pick Your Artists (Build My Vibe always enabled, no artist required)",
+    "- Pick Your Artists screen now shows real artist channel photos for every artist (batched 12 at a time, visible cards first, cached locally) and the long genre paragraph is removed",
+    "- Skipping onboarding steps never saves empty or fake preferences; recommendation system handles empty picks safely",
+    "- Includes v3.2.5 Explore All Artists window, v3.2.4 device avatar resolver, v3.2.3 photo queue fix, v3.2.2 share overlap fix, v3.2.1 header gap trim and all v3.2.0 features"
   ],
   "published": "2026-12-27",
   "size": 24278555,
-  "sha256": "9491a675e2ffa45103530757ed00554752bbcbaa5331d4c1f17edd2774439d38",
+  "sha256": "10a024a5568ace318108bd7da193dc0ebb2d2d913c537c9610b879dbe0509d42",
   "min_version": "1.3.0"
 }
