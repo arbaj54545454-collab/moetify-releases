@@ -1,21 +1,23 @@
 {
   "app": "moetify",
-  "version": "3.1.17",
-  "versionCode": 30117,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.17.apk",
+  "version": "3.1.18",
+  "versionCode": 30118,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.18.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.17.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.17.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.17.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.18.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.18.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.18.apk"
   ],
   "notes": [
-    "v3.1.17 - built on v3.1.15 (v3.1.16 removed: chat keyboard change reverted, viewport meta restored to resizes-content)",
-    "- Player / Queue rebuilt as a single vertical scroll surface: album art, audio/video toggle, title, scrub, volume, playback controls and the LYRICS|QUEUE|SOUND|SAVE|MORE bar stay in their normal layout, never replaced or dimmed. The Playing next queue is a real section BELOW that bar in the player's own scroll container (off-screen below on open). Tapping QUEUE (top icon or bottom bar) smooth-scrolls the player up to the queue; swiping up anywhere scrolls/snaps it open; swiping/scrolling down returns to the controls; swiping down at the top collapses the player to the mini-player, no pull-to-refresh (overscroll contained). Verified: scrollTop 0 -> 625 on open, queue top 219 below extras bottom 207, art opacity 1, no modal/sheet, close returns to 0, synthetic swipe up/down toggles cleanly, zero errors.",
-    "- Artists Directory and Following: artist cards only ever draw real channel profile photos (googleusercontent), album/video covers are never used as artist pictures; cached photos hydrate lazily as cards scroll in (2 requests in flight, one retry) and fan out to every card with the same name; letter avatar shown until the real photo lands. All 400 directory cards remain clickable to the artist page, in All Artists and Following.",
-    "- Other users' Following: followed artists now travel with the profile (cloud user normalize + push, saveUser patch, boot merge into the local followed list) so another listener's Following page shows their followed artists with real photos and clickable artist cards, alongside the users they follow. Own Following unchanged. Verified peer Following with 1 followed artist -> 1 artist card, real yt3 photo, clickable; own Following still 1 card; Explore artists still at bottom before Followed; no dots under releases; no Bhojpuri releases; 15 search rows; APK bundle boots (1 css, 55 defer scripts, zero errors)."
+    "v3.1.18 - brand pill parity with Social, pinned top bar on every tab, player touch scroll + aligned queue",
+    "- MOETIFY brand pill on Home, World, Search and Library now matches the Social header pill exactly: 40px pill, 3px 11px 3px 3px padding, 32px avatar, 8px gap, 13.5px Unbounded silver wordmark with the same letter-spacing and glow. Previously a v3.1.14 override had shrunk the main-tab pill to 36px with a 30px avatar.",
+    "- Top bar is truly fixed again on every main tab: the v3.1.15 'contain: layout paint style' on .page turned the page into the containing block for the fixed topbar, so the brand scrolled away with content. Containment dropped; topbar stays at top:0 while the page scrolls (verified: scrollTop 400 -> topbar top 0). Page keeps its 58px top padding.",
+    "- Player: swiping up anywhere now slides the queue in on touch devices too - added a direct touch drag handler on the player container (touchstart/touchmove with preventDefault while dragging, velocity-aware snap to queue or back to controls) on top of native scroll. Swiping down inside the queue returns to the controls; swiping down at the top still collapses to mini-player with no pull-to-refresh.",
+    "- Queue borders aligned with the player menu bar: the Playing next box now shares the exact 24px side inset and 26px radius of LYRICS | QUEUE | SOUND | SAVE | MORE (queue box 24..366, bar 24..366), inner padding evened out; menu buttons aligned to the same rail; queue rows rounded to 16px to match.",
+    "- Verified: brand 40px/32px/13.5px on all four tabs = Social; topbar top 0 after scrolling; synthetic touch swipe up on player -> scrollTop 635, queue open, box 24..366; swipe down -> scrollTop 0, queue closed; tap Queue, close button, ART_FOLLOW probes unchanged; build 3.1.18/30118, APK bundle boots (1 css, 55 defer scripts, zero errors)."
   ],
   "published": "2026-12-27",
   "size": 24270363,
-  "sha256": "983eddac8f2426b9c52ba15a2bbab086e489e2824a4be403ab6b7b139ee933c3",
+  "sha256": "b8c713508cfba898addadde27dbbcca8fb4dc96e7a12b60133fc23b2cc07be39",
   "min_version": "1.3.0"
 }
