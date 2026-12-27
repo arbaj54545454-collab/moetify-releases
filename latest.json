@@ -1,29 +1,18 @@
 {
   "app": "moetify",
-  "version": "3.1.0",
-  "versionCode": 30100,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.0.apk",
+  "version": "3.1.1",
+  "versionCode": 30101,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.1.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.0.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.0.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.0.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.1.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.1.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.1.1.apk"
   ],
   "notes": [
-    "MOETIFY 3.1.0 (versionCode 30001)",
-    "• Social → All Artists directory: browse every artist and follow your favourites; followed artists persist on your profile.",
-    "• Following opened from any profile now shows two columns: MOETIFY listeners you follow and the artists you follow, with shared search and one-tap unfollow.",
-    "• Fixed MOETIFY brand pill + animated wordmark + fixed AI and settings buttons in the main app header — same size and glass style as Social.",
-    "• Home header stays pinned while scrolling; wordmark shine fixed and border cleaned up.",
-    "• Player: whole window now carries a softly blurred, colour-rich background of the current song's artwork.",
-    "• Themes: 35 themes (24 new premium dark + light palettes) — compact square swipeable theme tiles, palette now reaches every surface including Social, light themes fully repaint header, dock, inputs and overlays.",
-    "• 16 animated full-profile cover banner themes in Edit profile (below the cover) for every listener.",
-    "• 20+ premium full-profile effects and whole-window profile theming for Owner + VIP.",
-    "• Spotify import simplified to one Connect flow: Open Spotify, Paste link, Import.",
-    "• Bigger video picks are auto-compressed on-device to fit the post/chat cap (up to 48 MB source clips).",
-    "• Update prompt now re-offers every newer published version on each launch and on returning to the app."
+    "MOETIFY 3.1.1 - pinned Home header; Daily Top & Global Top 100 chart rails and New Releases shelf on Home; Viral card + Artist banner; Library multi-link Spotify import; circular 3-col Artists grid; Following with country filters; profile stats tappable; Create + sheet and Settings animation fixed; notes strip alignment; native Upload video picker."
   ],
   "published": "2026-12-27",
-  "size": 24198720,
-  "sha256": "ca2388d0c262d350af80a27315b3d834b6f8073d910a0f19b7a08b1a33cacd53",
+  "size": 24206912,
+  "sha256": "07463562df7a01a47d0a778dde5c0099226dc4db1b990f9322e22501424e8441",
   "min_version": "1.3.0"
 }
