@@ -1,0 +1,1049 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   MOETIFY v3.1.4 · social polish batch
+   1. Share-thoughts composer alignment
+   2. Notes with a song: animated border + wave in Smooth mode, every viewer
+   3. Grid/list toggles (grid default) for Explore, Artists, Followers/Following
+   4. Music sheet alignment in feed composer mode
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* 1 · Share-thoughts composer: one left rail for avatar, input, attachment */
+#social-root .s2-composer.kind-thought { padding: 12px 12px 10px; }
+#social-root .s2-composer.kind-thought .s2-comp-top { align-items: flex-start; gap: 10px; }
+#social-root .s2-composer.kind-thought .s2-comp-av { padding-top: 2px; }
+#social-root .s2-composer.kind-thought .s2-comp-inp {
+  min-height: 42px; padding: 6px 6px 6px 0;
+  text-align: left; line-height: 1.45;
+}
+#social-root .s2-composer.kind-thought .s2-attached { margin-top: 10px; }
+#social-root .s2-composer.kind-thought .s2-comp-row { margin-top: 8px; }
+#social-root .s2-composer .s2-comp-row .s2-tool { flex: none; }
+#social-root .s2-composer .s2-comp-send { margin-left: auto; }
+
+/* 2 · Notes with a song attached: rotating border + equalizer wave */
+#social-root .s2-note .s2-note-ring { position: relative; }
+#social-root .s2-note .s2-note-ring > * { position: relative; z-index: 1; }
+/* v3.1.4 bugfix: with a live wrapper the avatar used to shrink to 0 inside
+   the 62px ring (width:100% of an auto-width flex box). Pin the wrapper and
+   the avatar to the ring's content box. */
+#social-root .s2-note-ring > .av-live {
+  width: 100%; height: 100%; padding: 0;
+  display: grid; place-items: center; border-radius: 50%;
+}
+#social-root .s2-note-ring > .av-live > .u-av {
+  width: 100% !important; height: 100% !important;
+  box-sizing: border-box !important; border: 0 !important;
+}
+#social-root .s2-note-ring > .av-live::before,
+#social-root .s2-note-ring > .av-live::after { display: none !important; }
+#social-root .s2-note-ring > .av-live > .av-eq { right: -3px; bottom: -3px; }
+
+#social-root .s2-note.has-song .s2-note-ring::before {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(255, 255, 255, .05), var(--a1, #f4f4f5) 22%, var(--a2, #a1a1aa) 48%, rgba(255, 255, 255, .08) 62%, var(--a2, #a1a1aa) 84%, var(--a1, #f4f4f5));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.2px));
+  filter: drop-shadow(0 0 5px rgba(var(--a1-rgb, 244, 244, 245), .55));
+  z-index: 0; pointer-events: none;
+}
+#social-root .s2-note.has-song .s2-note-ring { background: rgba(255, 255, 255, .06); box-shadow: none; overflow: visible; }
+/* v2.5.0 border-box on the photo would sit flush against the animated border;
+   pull the photo in 2.5px per side so the ring reads clearly. */
+#social-root .s2-note.has-song .s2-note-ring > .av-live,
+#social-root .s2-note.has-song .s2-note-ring > .u-av {
+  width: calc(100% - 5px) !important; height: calc(100% - 5px) !important;
+}
+#social-root .s2-note.has-song .s2-note-bub { border-color: rgba(var(--a1-rgb, 244, 244, 245), .28); }
+
+/* Smooth mode: the border turns and the bars bounce. Only song-notes. */
+html:not(.motion-off):not(.perf-extreme) #social-root .s2-note.has-song .s2-note-ring::before {
+  animation: v314NoteSpin 2.8s linear infinite !important;
+}
+html:not(.motion-off):not(.perf-extreme) #social-root .s2-note.has-song .av-live .av-eq i,
+html:not(.motion-off):not(.perf-extreme) .s2-note-view-av.has-song .av-live .av-eq i {
+  animation: s2-wave 1s ease-in-out infinite !important;
+}
+html:not(.motion-off):not(.perf-extreme) #social-root .s2-note.has-song .av-live .av-eq i:nth-child(2),
+html:not(.motion-off):not(.perf-extreme) .s2-note-view-av.has-song .av-live .av-eq i:nth-child(2) { animation-delay: .18s !important; }
+html:not(.motion-off):not(.perf-extreme) #social-root .s2-note.has-song .av-live .av-eq i:nth-child(3),
+html:not(.motion-off):not(.perf-extreme) .s2-note-view-av.has-song .av-live .av-eq i:nth-child(3) { animation-delay: .34s !important; }
+@keyframes v314NoteSpin { to { transform: rotate(360deg); } }
+/* motion off / extreme: still ring, zero movement */
+html.motion-off #social-root .s2-note.has-song .s2-note-ring::before,
+html.motion-off #social-root .s2-note .av-live::before,
+html.motion-off #social-root .s2-note .av-live .av-eq i,
+html.motion-off .s2-note-view-av .av-live::before,
+html.motion-off .s2-note-view-av .av-live .av-eq i,
+html.perf-extreme #social-root .s2-note.has-song .s2-note-ring::before,
+html.perf-extreme #social-root .s2-note .av-live::before,
+html.perf-extreme #social-root .s2-note .av-live .av-eq i,
+html.perf-extreme .s2-note-view-av .av-live::before,
+html.perf-extreme .s2-note-view-av .av-live .av-eq i { animation: none !important; }
+
+/* note sheet header: same wave on the big avatar when the note has a song.
+   Sheets render outside #social-root, so these selectors are root-free. */
+.s2-note-view-av.has-song { align-items: center; }
+.s2-note-view-av.has-song .av-live { position: relative; padding: 3px; border-radius: 50%; }
+.s2-note-view-av.has-song .av-live::before { inset: 0; }
+html:not(.motion-off):not(.perf-extreme) .s2-note-view-av.has-song .av-live::before {
+  animation: s2-ring-spin 2.8s linear infinite !important;
+}
+
+/* v3.1.4 bugfix: note sheets (composer + viewer) mount on <body>, outside
+   #social-root — v3.0.1 scoped every note-sheet rule to #social-root, so the
+   composer textarea, song card and action buttons rendered unstyled. */
+.s2-sheetwrap .s2-note-edit,
+.s2-sheetwrap .s2-note-view { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.s2-sheetwrap .s2-note-inp {
+  display: block; width: 100%; box-sizing: border-box; resize: none; min-height: 84px;
+  padding: 12px 14px; border-radius: 16px; font: inherit; font-size: 15px; line-height: 1.45;
+  text-align: left; color: var(--s2-ink, #f4f4f5); background: rgba(255, 255, 255, .055);
+  border: 1px solid rgba(255, 255, 255, .12); outline: none;
+}
+.s2-sheetwrap .s2-note-inp::placeholder { color: rgba(244, 244, 245, .42); }
+.s2-sheetwrap .s2-note-inp:focus { border-color: rgba(var(--a1-rgb, 244, 244, 245), .45); }
+.s2-sheetwrap .s2-note-track {
+  display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box;
+  padding: 8px 10px; border-radius: 16px; text-align: left; color: inherit; font: inherit;
+  background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .1);
+}
+.s2-sheetwrap .s2-note-track.on {
+  border-color: rgba(var(--a1-rgb, 244, 244, 245), .42);
+  background: rgba(var(--a1-rgb, 244, 244, 245), .09);
+}
+.s2-sheetwrap .s2-note-track-art {
+  position: relative; width: 40px; height: 40px; border-radius: 11px; overflow: hidden;
+  flex: none; display: grid; place-items: center; background: rgba(255, 255, 255, .08);
+}
+.s2-sheetwrap .s2-note-track-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.s2-sheetwrap .s2-note-track-art i { position: relative; z-index: 1; display: grid; place-items: center; opacity: .85; }
+.s2-sheetwrap .s2-note-track-tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; text-align: left; }
+.s2-sheetwrap .s2-note-track-tx em { font-style: normal; font-size: 10.5px; color: rgba(244, 244, 245, .55); }
+.s2-sheetwrap .s2-note-track-tx b { font-size: 13px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s2-sheetwrap .s2-note-track-tx span { font-size: 11px; color: rgba(244, 244, 245, .5); }
+.s2-sheetwrap .s2-note-switch {
+  width: 34px; height: 20px; border-radius: 999px; background: rgba(255, 255, 255, .16);
+  position: relative; flex: none; transition: background .2s ease;
+}
+.s2-sheetwrap .s2-note-switch i {
+  position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: #f4f4f5; transition: transform .2s cubic-bezier(.2,.9,.25,1);
+}
+.s2-sheetwrap .s2-note-track.on .s2-note-switch { background: var(--a1, #f4f4f5); }
+.s2-sheetwrap .s2-note-track.on .s2-note-switch i { transform: translateX(14px); background: #0b0b10; }
+.s2-sheetwrap .s2-note-playic {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  flex: none; color: #0b0b10; background: var(--a1, #f4f4f5);
+}
+.s2-sheetwrap .s2-note-hint {
+  display: flex; align-items: center; gap: 6px; font-size: 11.5px;
+  color: rgba(244, 244, 245, .55); text-align: left;
+}
+.s2-sheetwrap .s2-note-meta { font-size: 11px; color: rgba(244, 244, 245, .5); text-align: left; }
+.s2-sheetwrap .s2-note-thought {
+  font-size: 17px; line-height: 1.42; font-weight: 600; letter-spacing: -.01em;
+  color: var(--s2-ink, #f4f4f5); padding: 2px 2px 4px; overflow-wrap: anywhere; text-align: left;
+}
+.s2-sheetwrap .s2-note-acts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.s2-sheetwrap .s2-note-acts .s2-btn { flex: 1 1 auto; justify-content: center; }
+.s2-sheetwrap .s2-note-del { color: #ff8080 !important; }
+.s2-sheetwrap .s2-note-view .s2-sheet-who { padding-left: 2px; padding-right: 2px; }
+
+/* 3 · Grid/list toggles — grid is the default everywhere people/artists list */
+#social-root .s2-art-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 10px 0 12px;
+}
+#social-root .s2-art-bar .s2-art-chips { margin: 0; flex: 1 1 auto; min-width: 0; padding: 0; }
+#social-root .s2-art-bar .s2-xview, #social-root .s2-conn-bar .s2-xview { flex: none; display: inline-flex; align-items: center; gap: 6px; }
+#social-root .s2-conn-bar { display: flex; align-items: center; gap: 8px; }
+#social-root .s2-conn-bar .s2-conn-search { flex: 1 1 auto; min-width: 0; }
+#social-root .s2-conn-sec .s2-conn-head { padding-bottom: 6px; }
+
+/* artist cards → rows when list is chosen */
+#social-root #s2-art-list.is-list,
+#social-root .s2-artgrid.is-list,
+#social-root .s2-conn-art-grid.is-list {
+  display: flex !important; flex-direction: column !important; gap: 8px; align-items: stretch;
+  grid-template-columns: none !important;
+}
+#social-root .s2-artgrid.is-list .s2-cg,
+#social-root .s2-conn-art-grid.is-list .s2-cartist {
+  flex-direction: row; align-items: center; gap: 8px; width: 100%; max-width: none;
+  padding: 8px 10px; border-radius: 18px;
+  background: linear-gradient(170deg, rgba(34, 34, 50, .82), rgba(15, 15, 23, .9));
+  border: 1px solid rgba(255, 255, 255, .085);
+}
+#social-root .s2-artgrid.is-list .s2-cg-open,
+#social-root .s2-conn-art-grid.is-list .s2-cartist-tap {
+  flex: 1 1 auto; flex-direction: row; align-items: center; gap: 10px;
+  min-width: 0; width: auto; text-align: left;
+}
+#social-root .s2-artgrid.is-list .s2-cg-av,
+#social-root .s2-conn-art-grid.is-list .s2-cartist-av {
+  flex: none; width: 48px; height: 48px; max-width: none; aspect-ratio: 1 / 1;
+}
+#social-root .s2-artgrid.is-list .s2-cg-open b,
+#social-root .s2-conn-art-grid.is-list .s2-cartist b {
+  flex: 1 1 auto; min-width: 0; text-align: left; font-size: 13.5px; font-weight: 700;
+}
+#social-root .s2-conn-art-grid.is-list .s2-cartist-cc { flex: none; }
+#social-root .s2-conn-art-grid.is-list .s2-cartist-x {
+  position: static; flex: none; width: 30px; height: 30px; border-radius: 10px;
+}
+#social-root .s2-artgrid.is-list .s2-cg-f { flex: none; min-height: 32px; padding: 0 13px; font-size: 11.5px; }
+
+/* connection people rows (followers / following list mode) */
+#social-root .s2-conn-list { gap: 8px; }
+#social-root .s2-conn-row { padding: 8px 10px; }
+#social-root .s2-conn-row .s2-xrow-tap { min-width: 0; }
+#social-root .s2-conn-row .s2-xrow-acts { margin-left: auto; }
+#social-root .s2-conn-users-sec .s2-pgrid-conn { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#social-root .s2-artgrid.is-list .s2-cg.on,
+#social-root .s2-conn-art-grid.is-list .s2-cartist { background: linear-gradient(170deg, rgba(34, 34, 50, .82), rgba(15, 15, 23, .9)); }
+
+/* 4 · Music sheet inside the feed composer: aligned rows, searchable */
+.s2-sheet-card.sheet-music .s2-mus-now { align-items: center; text-align: left; }
+.s2-sheet-card.sheet-music .s2-search-sheet { margin: 0; width: 100%; }
+.s2-sheet-card.sheet-music .s2-mus-res { margin: 0 -2px; }
+.s2-sheet-card.sheet-music .s2-musrow { align-items: center; text-align: left; }
+.s2-sheet-card.sheet-music .s2-musrow-txt { text-align: left; }
+.s2-sheet-card.sheet-music .s2-musrow-txt em { letter-spacing: .08em; }
+.s2-sheet-card.sheet-music .s2-mus-state { text-align: left; padding: 10px 8px; }
+
+/* 5 · Thread header avatar with live/reaction ring: v2.8.9 pinned the wrapper
+   to 32px inside a 38px circle with overflow:hidden, slicing the bottom of
+   the photo and the waveform badge whenever the peer is listening or has a
+   song-note. Let the ring sit cleanly around the 32px avatar. */
+#social-root .s2-top-thread .s2-th-who { overflow: visible; border-radius: 0; padding: 0; }
+#social-root .s2-top-thread .s2-th-who .av-live {
+  width: 38px; height: 38px; padding: 3px; box-sizing: border-box;
+  align-items: center; justify-content: center; overflow: visible;
+}
+#social-root .s2-top-thread .s2-th-who .av-live > .u-av { width: 32px; height: 32px; font-size: 12px; }
+#social-root .s2-top-thread .s2-th-who .av-live .av-eq { right: -1px; bottom: -1px; }
+
+/* light theme parity */
+html.th-light #social-root .s2-artgrid.is-list .s2-cg,
+html.th-light #social-root .s2-conn-art-grid.is-list .s2-cartist { background: #fff; border-color: rgba(15, 23, 42, .1); }
+html.th-light #social-root .s2-note.has-song .s2-note-ring { background: rgba(15, 23, 42, .05); }
+html.th-light .s2-sheetwrap .s2-note-inp { color: #0f172a; background: rgba(15, 23, 42, .04); border-color: rgba(15, 23, 42, .14); }
+html.th-light .s2-sheetwrap .s2-note-inp::placeholder { color: rgba(15, 23, 42, .45); }
+html.th-light .s2-sheetwrap .s2-note-track { background: rgba(15, 23, 42, .04); border-color: rgba(15, 23, 42, .12); }
+html.th-light .s2-sheetwrap .s2-note-track-tx em,
+html.th-light .s2-sheetwrap .s2-note-hint,
+html.th-light .s2-sheetwrap .s2-note-meta { color: rgba(15, 23, 42, .6); }
+html.th-light .s2-sheetwrap .s2-note-thought { color: #0f172a; }
+
+/* ===== v3.1.5 ===== */
+/* 1 - crisp topbar wordmark + logo (World / Search / Library / Home) */
+/* v3.3.1: wordmark follows the active theme (was a hard-coded grey gradient) */
+#app .topbar .brand-social .b-moet { filter: none !important; background: linear-gradient(100deg, rgba(var(--a2-rgb, 161,161,170), .85) 0%, var(--a1, #f4f4f5) 30%, var(--a2, #a1a1aa) 55%, var(--a1, #f4f4f5) 80%, rgba(var(--a2-rgb, 161,161,170), .85) 100%) !important; background-size: 220% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important; color: transparent !important; }
+#app .topbar .brand-social .b-moet::after { display: none !important; content: none !important; animation: none !important; }
+#app .topbar .brand-social .b-logo, #app .topbar .brand-social .b-logo svg { filter: none !important; }
+#app .topbar .brand-social .brand-word-btn { overflow: visible; }
+
+/* 2 - post / thread composer sits above the dock and mini player */
+html.s2-open #social-root.s2-post-route .s2-foot {
+  position: relative; z-index: 6;
+  margin-bottom: calc(var(--sab) + var(--tabbar-h) + 26px);
+  border-radius: 20px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: 0 -14px 30px -22px rgba(0, 0, 0, .9);
+}
+html.s2-open.s2-has-mini #social-root.s2-post-route .s2-foot {
+  margin-bottom: calc(var(--sab) + var(--tabbar-h) + var(--dock-gap) + var(--mini-h) + 26px);
+}
+html.s2-open #social-root.s2-post-route .s2-body { padding-bottom: 12px; }
+#social-root.s2-post-route .s2-foot-t .s2-cmtbar { padding-bottom: 10px; }
+
+/* 3 - onboarding: mono-glass personalizing screen (no purple wash) */
+#onboarding-root .ob-screen, #onboarding-root .ob-load {
+  background: radial-gradient(110% 70% at 50% 0%, rgba(255, 255, 255, .10) 0%, transparent 62%), #050508 !important;
+}
+#onboarding-root .ob-pulse-core {
+  background: linear-gradient(140deg, #f4f4f5, #a1a1aa) !important;
+  color: #08080a !important;
+  box-shadow: 0 16px 40px -16px rgba(0, 0, 0, .85) !important;
+}
+#onboarding-root .ob-pulse::before, #onboarding-root .ob-pulse::after { border-color: rgba(244, 244, 245, .5) !important; }
+html.th-light #onboarding-root .ob-screen, html.th-light #onboarding-root .ob-load { background: radial-gradient(110% 70% at 50% 0%, rgba(0, 0, 0, .06) 0%, transparent 62%), #f4f4f5 !important; }
+
+/* 4 - ask-name prompt: plain card, no logo/wordmark */
+#auth-gate .authx-card.authx-name { padding-top: 26px; }
+#auth-gate .authx-card.authx-name .authx-name-q { margin: 4px 0 20px; font-size: 19px; font-weight: 750; letter-spacing: -.02em; color: #f4f4f5; }
+#auth-gate .authx-card.authx-name .authx-skip { margin-top: 10px; }
+
+/* ===== v3.1.6 ===== */
+/* home playlists: default 2-col grid, tighter cards */
+#home-pl-slot .home-pl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#home-pl-slot .home-pl-item { width: 100%; }
+#home-pl-slot .pl-card { width: 100%; flex-direction: row; align-items: center; gap: 10px; padding: 8px; border-radius: 18px; min-width: 0; }
+#home-pl-slot .pl-card .pl-art { width: 54px; height: 54px; flex: none; border-radius: 13px; aspect-ratio: 1 / 1; }
+#home-pl-slot .pl-card .pl-body { min-width: 0; padding: 0; }
+#home-pl-slot .pl-card .pl-name { font-size: 12.5px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#home-pl-slot .pl-card .pl-meta { font-size: 10.5px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* home cards: single-line ellipsis titles, aligned artwork + labels (personal rails + shelves) */
+#home-body .hp-card, #home-body #home-personal-slot .card { width: 132px; }
+#home-body .hp-card .art, #home-body #home-personal-slot .card .art { width: 132px; height: 132px; border-radius: 18px; overflow: hidden; }
+#home-body .hp-card .art img, #home-body #home-personal-slot .card .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#home-body .hp-card .t, #home-body #home-personal-slot .card .t { display: block; margin-top: 8px; font-size: 12.5px; font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#home-body .hp-card .s, #home-body #home-personal-slot .card .s { display: block; margin-top: 2px; font-size: 11px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#home-body .card .t, #home-body .card .s { min-width: 0; }
+#home-body .taste-sec .rail, #home-body #home-taste.rail { align-items: flex-start; }
+
+/* artist banner: three overlapping real artist circles, aligned like Glow Mix */
+.home-artist-banner { min-height: 92px !important; padding: 13px 15px !important; gap: 12px !important; }
+.home-artist-banner .hab-art { display: flex; align-items: center; width: 78px; flex: none; position: relative; height: 44px; }
+.home-artist-banner .hab-art i { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; flex: none; background: linear-gradient(150deg, #2a2a33, #111116); border: 2px solid #0c0c11; color: #f4f4f5; font-style: normal; font-weight: 800; font-size: 14px; }
+.home-artist-banner .hab-art i img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.home-artist-banner .hab-art .hab-c1 { margin-left: -16px; z-index: 2; }
+.home-artist-banner .hab-art .hab-c2 { margin-left: -16px; z-index: 3; }
+.home-artist-banner .hab-art .hab-c0 { z-index: 1; }
+.home-artist-banner .hab-tx b { font-size: 22px !important; }
+.home-artist-banner .hab-tx em { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* artist directory: every card gets a real picture slot */
+.allart-av { background: linear-gradient(150deg, #26262e, #121217); }
+.allart-av i { font-style: normal; display: grid; place-items: center; color: rgba(255,255,255,.7); }
+.allart b { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+.allart small { font-size: 10.5px; opacity: .62; }
+
+/* topbar brand: steadier, smaller pill; no scroll wobble, no oversized padding */
+#app .topbar, #app .tab-view > .page > .topbar { position: sticky !important; top: 0 !important; transform: none !important; margin: 0 -14px !important; padding: 7px 12px !important; min-height: 52px !important; background: linear-gradient(180deg, rgba(20,20,26,.97) 0%, rgba(12,12,17,.97) 100%) !important; }
+#app .topbar .brand.brand-social { min-height: 36px; padding: 2px 10px 2px 2px; gap: 7px; }
+#app .topbar .brand-social .brand-av-btn, #app .topbar .brand-social .brand-av-btn .b-logo { width: 30px; height: 30px; min-height: 30px; }
+#app .topbar .brand-social .b-moet { filter: none !important; text-shadow: none !important; letter-spacing: .02em; }
+
+/* MOETIFY AI sheet: scrollable chat, pinned bottom */
+.ai3-panel { min-height: 0; }
+.ai3-chat { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.ai3-logo { display: grid; place-items: center; }
+.ai3-logo svg { width: 20px; height: 20px; }
+
+/* v3.1.6 banner: slimmer, pinned to the scroll container top so it stays put */
+.s2-prof.has-banner > .ms-cover.s2-banner {
+  position: sticky !important; top: 0; z-index: 0;
+  height: 104px !important; border-radius: 0 0 22px 22px !important;
+  animation: none !important; background-position: 50% 50% !important;
+}
+.s2-prof.has-banner .s2-prof-id { margin-top: -34px !important; }
+.s2-prof { --s2-banner-h: 104px; }
+
+/* ===== v3.1.7 ===== */
+/* 1 - Home header: locked to the top, zero dead band above it */
+/* v3.2.0 spacing fix: .tab-view already pads by var(--sat), so the page only
+   needs the bar height (58px) - adding --sat twice left a dead band below it. */
+#app .tab-view > .page.home-page { padding-top: 58px !important; }
+#app .tab-view > .page.home-page > .topbar {
+  position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important;
+  margin: 0 !important; border-radius: 0 !important;
+  padding: calc(var(--sat) + 9px) 14px 9px !important;
+  min-height: calc(var(--sat) + 58px) !important;
+  transform: translateZ(0);
+}
+html[data-theme] #app .tab-view > .page.home-page > .topbar { background: linear-gradient(180deg, color-mix(in srgb, var(--bg1, #0e0e13) 94%, #fff 4%) 0%, color-mix(in srgb, var(--bg0, #060608) 94%, #fff 2%) 100%) !important; }
+
+/* 2 - Direct chat: composer sits on the bottom edge, no dead strip under it */
+html.s2-open #social-root.s2-post-route .s2-panel.is-thread .s2-foot { margin-bottom: 0 !important; }
+html.s2-open #social-root.s2-post-route .s2-panel.is-thread .s2-foot-t .s2-comp-wrap { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); }
+html.s2-open #social-root.s2-post-route .s2-panel.is-thread .s2-body { padding-bottom: 8px; }
+
+/* 3 - Now Playing lyrics: steady metrics (no font-size reflow pops), active line
+   scaled by transform, generous side gutter so long lines never clip. */
+.np .np-lyrics .np-lyrics-inner { padding-left: 22px !important; padding-right: 22px !important; }
+.np .np-lyrics .lyr-line,
+.np .np-lyrics .lyr-line.lyr-next,
+.np .np-lyrics .lyr-line.lyr-prev,
+.np .np-lyrics .lyr-line.lyr-now,
+.np .np-lyrics .lyr-line.active { font-size: 21px !important; }
+.np .np-lyrics .lyr-line {
+  overflow-wrap: break-word; word-break: normal;
+  transition: opacity .34s ease, transform .5s cubic-bezier(.22, .9, .24, 1), color .34s ease !important;
+}
+.np .np-lyrics .lyr-line.lyr-next { opacity: .5; transform: translate3d(0, 18px, 0) scale(.98); transform-origin: left center; }
+.np .np-lyrics .lyr-line.lyr-prev { opacity: .3; transform: translate3d(0, -14px, 0) scale(.96); transform-origin: left center; }
+.np .np-lyrics .lyr-line.lyr-now,
+.np .np-lyrics .lyr-line.active { opacity: 1; transform: translate3d(0, 0, 0) scale(1.1); transform-origin: left center; }
+html.motion-off .np .np-lyrics .lyr-line.lyr-now,
+html.motion-off .np .np-lyrics .lyr-line.active { transform: translate3d(0, 0, 0) scale(1.1) !important; }
+html.perf-extreme .np .np-lyrics .np-lyrics-inner { transition: transform .32s cubic-bezier(.22, .9, .24, 1) !important; }
+
+/* 4 - All Artists directory: live search + real thumbnails */
+.artdir-wrap { display: flex; flex-direction: column; gap: 4px; }
+.artdir-search {
+  display: flex; align-items: center; gap: 8px; margin: 4px 0 10px;
+  padding: 0 12px; min-height: 46px; border-radius: 16px;
+  background: rgba(255, 255, 255, .055); border: 1px solid rgba(255, 255, 255, .09);
+  color: rgba(244, 244, 245, .62);
+}
+.artdir-search input {
+  flex: 1 1 auto; min-width: 0; background: transparent; border: 0; outline: 0;
+  color: #f4f4f5; font-size: 14.5px; font-family: inherit; line-height: 1.3;
+}
+.artdir-search input::placeholder { color: rgba(244, 244, 245, .4); }
+.artdir-search input::-webkit-search-cancel-button { display: none; }
+.artdir-clear { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .08); color: #f4f4f5; }
+.artdir-clear[hidden] { display: none !important; }
+.artdir-empty { padding: 26px 8px; text-align: center; font-size: 13px; color: rgba(244, 244, 245, .55); }
+.artdir-empty[hidden] { display: none !important; }
+#allart-grid .allart[hidden] { display: none !important; }
+html.th-light .artdir-search { background: rgba(15, 23, 42, .05); border-color: rgba(15, 23, 42, .12); color: rgba(15, 23, 42, .6); }
+html.th-light .artdir-search input { color: #0f172a; }
+html.th-light .artdir-clear { background: rgba(15, 23, 42, .08); color: #0f172a; }
+/* v3.1.7 instrumental break: the last sung line stays in place, dimmed, no glow */
+.np .np-lyrics .lyr-line.lyr-gap {
+  opacity: .34 !important;
+  color: rgba(255, 255, 255, .62) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, .62) !important;
+  background: none !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+  filter: none !important;
+}
+.np .np-lyrics .lyr-line.passed { opacity: 0 !important; }
+.np .np-lyrics .lyr-line.passed.lyr-prev { opacity: .34 !important; }
+html.perf-smooth .np .np-lyrics .lyr-line.lyr-prev,
+html.saver-on .np .np-lyrics .lyr-line.lyr-prev,
+html.battery-saver .np .np-lyrics .lyr-line.lyr-prev { opacity: .34 !important; transform: translate3d(0, -14px, 0) scale(.96) !important; }
+.np .np-lyrics .lyr-line.lyr-gap {
+  opacity: .36 !important;
+  transform: translate3d(0, 0, 0) scale(1.02) !important;
+  color: rgba(255, 255, 255, .66) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, .66) !important;
+  background: none !important;
+  filter: none !important;
+}
+
+/* v3.1.7 perf: skip offscreen work in long lists, isolate lyric layout */
+#allart-grid .allart { content-visibility: auto; contain-intrinsic-size: 112px 132px; }
+.np .np-lyrics .lyr-line { contain: layout style; }
+
+/* v3.1.7 5 - topbar locked on every tab (World / Search / Library / Discover / Home):
+   fixed to the viewport, page padded by the bar height so nothing sits under it
+   and the wordmark never shifts or shimmers while scrolling. */
+#app .tab-view > .page { padding-top: 58px !important; }
+#app .tab-view > .page > .topbar {
+  position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important;
+  margin: 0 !important; border-radius: 0 !important;
+  padding: calc(var(--sat) + 9px) 14px 9px !important;
+  min-height: calc(var(--sat) + 58px) !important;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  contain: layout paint style;
+}
+html[data-theme] #app .tab-view > .page > .topbar {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg1, #0e0e13) 94%, #fff 4%) 0%, color-mix(in srgb, var(--bg0, #060608) 94%, #fff 2%) 100%) !important;
+}
+
+/* v3.1.7 perf - menu switching: ONE composited slide+fade on the page itself.
+   The per-child staggered rise (dozens of simultaneous layers) was what made
+   the switch shimmer, shake and stutter on phones. Animation kept, work cut. */
+@keyframes v317PageSwitch {
+  0% { opacity: 0; transform: translate3d(0, 10px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+html:not(.motion-off):not(.perf-extreme) .tab-view.dock-in > .page,
+html:not(.motion-off):not(.perf-extreme) .tab-view.fwd > .page,
+html:not(.motion-off):not(.perf-extreme) .tab-view.back > .page {
+  animation: v317PageSwitch .24s cubic-bezier(.2, .85, .25, 1) both !important;
+  opacity: 1; transform: none; filter: none !important;
+}
+html:not(.motion-off):not(.perf-extreme) .tab-view.dock-in > .page > *,
+html:not(.motion-off):not(.perf-extreme) .tab-view.fwd > .page > *,
+html:not(.motion-off):not(.perf-extreme) .tab-view.back > .page > *,
+html:not(.motion-off):not(.perf-extreme) #search-body > *,
+html:not(.motion-off):not(.perf-extreme) #world-body > * {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+/* static wordmark: the old background-position sheen repainted the header every
+   frame and read as the MOETIFY outline glittering. */
+#app .topbar .brand-social .b-moet::after { animation: none !important; opacity: 0 !important; will-change: auto !important; }
+#app .topbar .brand-social .b-moet { filter: none !important; }
+/* social open: no content re-rise on top of the root fade */
+html:not(.motion-off):not(.perf-extreme) .s2-root.on .s2-prof { animation: none !important; }
+html:not(.motion-off):not(.perf-extreme) .s2-body.s2-switch-in { animation: v317PageSwitch .2s cubic-bezier(.2, .85, .25, 1) both !important; }
+/* lyric/list work already shipped keeps the compositor calm */
+html:not(.motion-off):not(.perf-extreme) .s2-panel { contain: layout paint style; }
+html:not(.motion-off):not(.perf-extreme) .tab-view.dock-in > .page:not(.lib-page),
+html:not(.motion-off):not(.perf-extreme) .tab-view.fwd > .page:not(.lib-page),
+html:not(.motion-off):not(.perf-extreme) .tab-view.back > .page:not(.lib-page) {
+  animation: v317PageSwitch .24s cubic-bezier(.2, .85, .25, 1) both !important;
+  opacity: 1; transform: none; filter: none !important;
+}
+
+/* v3.1.9 */
+/* Mini player: the scrub knob is visible ONLY while the rail is held. Any tap
+   elsewhere on the mini player no longer pops a stray dot. The rail keeps a
+   fixed height while seeking so nothing jumps, and the bar itself never
+   scales the whole mini player. */
+#mini-player .m-prog b,
+#mini-player:active .m-prog b {
+  opacity: 0 !important;
+  transform: translate3d(0, 0, 0);
+  transition: opacity .12s linear !important;
+  will-change: auto;
+}
+#mini-player.seeking .m-prog b,
+#mini-player .m-prog.dragging b {
+  opacity: 1 !important;
+  will-change: transform !important;
+}
+#mini-player.seeking { transform: none !important; }
+#mini-player.seeking .m-prog,
+#mini-player .m-prog.dragging {
+  height: 5px !important;
+  bottom: 3px !important;
+  transition: none !important;
+}
+#mini-player .m-prog i { transition: transform .2s linear !important; }
+#mini-player.seeking .m-prog i,
+#mini-player .m-prog.dragging i { transition: none !important; }
+/* art overlay: the fallback music glyph only exists when there is no cover */
+#mini-player .m-art img + .m-art-ic { display: none !important; }
+
+/* Social artist avatars: mic glyph is a fallback only, never an overlay on a
+   real artist photo. */
+#social-root .s2-cg-av img + i,
+#social-root .s2-cartist-av img + i,
+#social-root .s2-art-av img + i { display: none !important; }
+
+/* ==========================================================================
+   v3.1.10 - locked topbar, content-only switch animation, buttery surfaces
+   ========================================================================== */
+
+/* 1 - topbar NEVER moves: kill every transform/animation on the bar itself */
+html:not(.motion-off) #app .tab-view > .page > .topbar,
+html:not(.motion-off) #app .tab-view.dock-in > .page > .topbar,
+html:not(.motion-off) #app .tab-view.fwd > .page > .topbar,
+html:not(.motion-off) #app .tab-view.back > .page > .topbar {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* 2 - the page shell no longer animates (it contains the fixed topbar); only
+   the content blocks slide+fade, exactly like Social's root switch. */
+html:not(.motion-off):not(.perf-extreme) #app .tab-view > .page,
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.dock-in > .page,
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.fwd > .page,
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.back > .page,
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.dock-in > .page.lib-page {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+@keyframes v3110Switch {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(.992); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.dock-in > .page > *:not(.topbar),
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.fwd > .page > *:not(.topbar),
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.back > .page > *:not(.topbar) {
+  animation: v3110Switch .28s cubic-bezier(.2, .88, .24, 1) both !important;
+}
+
+
+/* 3 - scroll sheen sweeps on every entering row: retired (they read as glitter
+   and repaint each row for ~0.7s while scrolling) */
+.trow.rv-in[data-sheen]::after { animation: none !important; opacity: 0 !important; }
+.trow.rv-in[data-sheen] .tart img { animation: none !important; }
+.trow { contain: layout style; }
+
+/* 4 - Now Playing gestures: the browser must not steal vertical drags for
+   pull-to-refresh / scroll, or pointercancel kills the swipe before it runs. */
+.np, .np .np-inner, .np .np-head, .np .np-stage, .np .np-scrub, .np .np-art-wrap {
+  touch-action: none;
+}
+.np .np-lyrics, .np .np-upnext .un-list, .np .un-list {
+  touch-action: pan-y;
+}
+.np { overscroll-behavior: contain; }
+/* live finger-follow queue rise: no spring fighting the finger while pulling */
+.np.up-pulling .np-upnext { transition: none !important; }
+.np.up-pulling .np-upnext { will-change: transform; }
+.np.upnext .np-upnext { will-change: auto; }
+
+/* 5 - tap responsiveness: no 300ms click delay, no blue flash */
+#app button, #app a, #app .tap, #app [data-act], #app [data-sact], #app [data-np], #app [data-mini], #app [data-tab] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* v3.1.11 */
+/* detail pages opened from Social sit above Social's root so Back returns to Social */
+#detail-view.open.over-social { z-index: 205; }
+/* artist avatar fallback: a clean initial, never a mic glyph over a photo/placeholder */
+#social-root .s2-cg-av i,
+#social-root .s2-cartist-av i,
+#social-root .s2-art-av i {
+  font-family: "Unbounded", "Outfit", system-ui, sans-serif !important;
+  font-size: 28px !important; font-weight: 800 !important; font-style: normal !important;
+  color: rgba(255,255,255,.92) !important; opacity: 1 !important;
+  text-shadow: 0 2px 10px rgba(0,0,0,.35);
+  background: transparent;
+}
+#social-root .s2-cg-av:not(.noimg) i,
+#social-root .s2-cartist-av:not(.noimg) i,
+#social-root .s2-art-av:not(.noimg) i { display: none !important; }
+
+/* ==========================================================================
+   v3.1.14 - queue slides DOWN inside player, same switch animation as Social,
+   no pull-to-refresh on the player, buttery scrolling
+   ========================================================================== */
+
+/* 1 - menu switch animation on MOETIFY now identical to Social's root switch */
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.dock-in > .page > *:not(.topbar),
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.fwd > .page > *:not(.topbar),
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.back > .page > *:not(.topbar),
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.dock-in > .page.lib-page > *:not(.topbar),
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.fwd > .page.lib-page > *:not(.topbar),
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.back > .page.lib-page > *:not(.topbar) {
+  animation: v317PageSwitch .24s cubic-bezier(.2, .85, .25, 1) both !important;
+  will-change: transform, opacity;
+}
+/* per-card stagger inside pages would fight the single content slide */
+html:not(.motion-off):not(.perf-extreme) #app .tab-view > .page > *:not(.topbar) > * > * {
+  animation-name: none !important;
+}
+
+/* 2 - queue panel lives INSIDE the player and slides DOWN from under the top
+   menu (never a separate bottom sheet, never covers the header). */
+.np .np-upnext,
+.np.upnext .np-upnext {
+  top: 0 !important;
+  transform-origin: 50% 0 !important;
+  transition: transform .42s cubic-bezier(.16, 1, .3, 1), opacity .22s ease, visibility 0s linear .42s !important;
+}
+.np .np-upnext { transform: translate3d(0, -104%, 0) scale(.985) !important; opacity: 0; visibility: hidden; pointer-events: none; }
+.np.upnext .np-upnext { transform: translate3d(0, 0, 0) scale(1) !important; opacity: 1; visibility: visible; pointer-events: auto; transition: transform .42s cubic-bezier(.16, 1, .3, 1), opacity .2s ease, visibility 0s !important; }
+.np.up-pulling .np-upnext { transition: none !important; }
+.np.upnext .np-stage { overflow: hidden; }
+/* the top menu stays above the queue so the controls read as the queue header */
+.np .np-head { z-index: 9; }
+
+/* 3 - no pull-to-refresh popup from the player or the app shell */
+html, body, #app, #viewport, #tab-view { overscroll-behavior: none !important; }
+.np, .np .np-inner, .np .np-stage, .np .np-head { overscroll-behavior: contain !important; }
+.np { overscroll-behavior-behavior: contain; }
+
+/* 4 - smoothness: promote only what animates, avoid repainting heavy shadows */
+#tab-view > .page { contain: layout paint style; }
+.np-upnext .un-list { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+
+/* ==========================================================================
+   v3.1.15 - smoothness pass 2: kill the permanent layer farm, stop global
+   style invalidation on every fling, keep only one switch animation
+   ========================================================================== */
+
+/* 1 - Home rail cards were promoted to GPU layers for their whole life
+   (old v284 rule on .card[data-ctx] .art). 100+ layers on Home alone. */
+.card .art,
+.card[data-ctx] .art,
+.rail > .card,
+.rail > .card .art,
+.trow,
+.trow .tart img {
+  will-change: auto !important;
+}
+
+/* 2 - the switch animation promotes only while it runs; no persistent layers */
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.dock-in > .page > *:not(.topbar),
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.fwd > .page > *:not(.topbar),
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.back > .page > *:not(.topbar),
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.dock-in > .page.lib-page > *:not(.topbar),
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.fwd > .page.lib-page > *:not(.topbar),
+html:not(.motion-off):not(.perf-extreme) #app .tab-view.back > .page.lib-page > *:not(.topbar) {
+  will-change: auto !important;
+}
+
+/* 3 - the player shell never paints a backdrop raster behind content */
+#viewport, #tab-view, #tab-view > .page { background-color: transparent; }
+
+/* 4 - lighter paint on repeated card art: no costly per-card filters */
+.card .art img, .trow .tart img, .rail .card .art img { filter: none !important; }
+
+/* 5 - long lists: skip layout work for offscreen rows */
+#disc-body > .sec, #search-body > .sec { content-visibility: auto; contain-intrinsic-size: auto 300px; }
+
+/* ==========================================================================
+   v3.1.17 - vertical player: queue lives BELOW the bottom bar in the player's
+   own scroll container. Controls never move/dim; swipe or tap scrolls.
+   ========================================================================== */
+.np.open {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scrollbar-width: none;
+}
+.np.open::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.np > .np-inner { flex: 1 0 auto; min-height: 100%; }
+.np > .np-bg-grad, .np > .np-artbg, .np > .np-bg, .np > .np-halo {
+  position: fixed !important;
+  pointer-events: none;
+}
+.np .np-upnext,
+.np.upnext .np-upnext {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important; left: auto !important; right: auto !important; bottom: auto !important;
+  flex: none !important;
+  width: 100% !important;
+  height: 74dvh !important;
+  min-height: 430px;
+  margin: 0 !important;
+  z-index: 7 !important;
+  display: flex !important;
+  flex-direction: column;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transition: none !important;
+  border-radius: 26px 26px 0 0 !important;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  overscroll-behavior: contain;
+}
+/* the queue must never dim or replace the artwork / controls */
+.np.upnext .np-art-wrap,
+.np.up-next .np-art-wrap,
+.np.upnext .np-reflection,
+.np.upnext .np-vid,
+.np.upnext .np-bg {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
+.np.upnext .np-upnext .un-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.np .np-upnext .un-grab { touch-action: pan-y; }
+
+/* ==========================================================================
+   v3.1.18 - brand pill parity with Social on Home/World/Library/Search,
+   queue borders aligned with the player menu bar, smooth scroll snapping
+   ========================================================================== */
+/* 1 - MOETIFY pill on every main tab matches the Social header pill exactly:
+       same height, padding, avatar size, gap, word font and silver sheen. */
+#app .topbar .brand.brand-social {
+  min-height: 40px !important;
+  padding: 3px 11px 3px 3px !important;
+  gap: 8px !important;
+  border-radius: 999px !important;
+}
+#app .topbar .brand.brand-social .brand-av-btn,
+#app .topbar .brand.brand-social .brand-av-btn .b-logo {
+  width: 32px !important; height: 32px !important; min-height: 32px !important;
+}
+#app .topbar .brand.brand-social .brand-word-btn { padding: 0 0 0 3px !important; min-height: 0 !important; display: inline-flex !important; align-items: center !important; }
+#app .topbar .brand.brand-social .b-moet {
+  font-size: 13.5px !important;
+  letter-spacing: .045em !important;
+  filter: drop-shadow(0 1px 7px rgba(244, 244, 245, .22)) !important;
+}
+#app .topbar .brand.brand-social .b-av-init { font-size: 12px; font-weight: 760; }
+
+/* the old contain: layout paint on .page trapped position:fixed topbar inside
+   the scrolling page (fixed descendants use the contained box as their
+   containing block) - drop containment so the brand row really stays pinned. */
+#tab-view > .page { contain: none !important; }
+
+/* 2 - fixed brand row: the top bar stays pinned while the page scrolls
+       (same fixed geometry as v3.1.7; the page keeps its top padding). */
+#app .tab-view > .page { padding-top: 58px !important; }
+#app .tab-view > .page > .topbar {
+  position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important;
+  margin: 0 !important; border-radius: 0 !important;
+  padding: calc(var(--sat) + 9px) 14px 9px !important;
+  min-height: calc(var(--sat) + 58px) !important;
+}
+
+/* 3 - player: queue box shares the exact horizontal inset and radius of the
+       LYRICS | QUEUE | SOUND | SAVE | MORE bar so borders line up. */
+.np.open > .np-upnext,
+.np.open.upnext > .np-upnext {
+  margin: 10px 24px 0 !important;
+  width: auto !important;
+  padding: 9px 0 calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  border-radius: 26px !important;
+  border: 1px solid rgba(255, 255, 255, .11) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 26px 54px -26px rgba(0, 0, 0, .92) !important;
+  contain: layout paint style;
+}
+.np.open > .np-upnext .un-grab { padding: 1px 0 7px; }
+.np.open > .np-upnext .un-head { padding: 0 8px 8px !important; }
+.np.open > .np-upnext .un-list { padding: 1px 2px 2px !important; }
+.np.open > .np-upnext .un-row { border-radius: 16px; }
+.np.open > .np-inner { padding-bottom: calc(var(--sab) + 12px); }
+
+/* 4 - the player menu bar keeps its 5 buttons evenly aligned to the same
+       content rail as the queue rows above it. */
+.np .np-extras { padding: 5px 6px !important; }
+.np .np-extras .np-xbtn:first-child { margin-left: 0; }
+.np .np-extras .np-xbtn:last-child { margin-right: 0; }
+
+/* ==========================================================================
+   v3.2.0 - playlist share (profile section + playlist page + chat card)
+   ========================================================================== */
+.s2-plwrap { position: relative; display: inline-flex; max-width: 100%; }
+.s2-plsharebtn {
+  position: absolute; top: 6px; right: 6px; z-index: 3;
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: #f4f4f5; background: rgba(10, 10, 16, .72);
+  border: 1px solid rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .45);
+  touch-action: manipulation;
+  transition: transform .2s cubic-bezier(.2, .9, .24, 1), background .2s ease;
+}
+.s2-plsharebtn:active { transform: scale(.88); background: rgba(255, 255, 255, .16); }
+.s2-plsharebtn svg, .s2-pl-share svg { width: 14px; height: 14px; }
+.s2-sharepl-hd {
+  display: flex; align-items: center; gap: 10px; margin: 0 2px 10px;
+  padding: 10px 12px; border-radius: 16px;
+  background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .08);
+}
+.s2-sharepl-hd b { display: block; font-size: 14px; color: #f4f4f5; }
+.s2-sharepl-hd em { font-style: normal; font-size: 11.5px; color: rgba(255, 255, 255, .55); }
+.s2-sharepl-ic { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 255, 255, .07); color: #f4f4f5; flex: none; }
+.s2-pshare-pl .s2-pshare-plart { position: relative; width: 46px; height: 46px; border-radius: 12px; overflow: hidden; display: grid; place-items: center; background: rgba(255, 255, 255, .07); }
+.s2-pshare-pl .s2-pshare-plart img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.s2-pshare-pl .s2-pshare-plart i { position: relative; z-index: 1; display: grid; place-items: center; width: 100%; height: 100%; color: #f4f4f5; background: linear-gradient(160deg, rgba(20, 20, 28, .35), rgba(10, 10, 16, .72)); }
+
+/* ==========================================================================
+   v3.2.0 - chat typing stability (no vertical shake while typing)
+   ========================================================================== */
+#social-root .s2-msg-inp {
+  transition: none !important;
+  scroll-margin-bottom: 16px;
+  overflow-anchor: none;
+}
+#social-root .s2-panel.is-thread .s2-foot,
+#social-root .s2-panel.is-thread .s2-foot-t { contain: layout style; }
+#social-root .s2-panel.is-thread .s2-comp-wrap { will-change: auto; }
+#social-root #s2-messages,
+#social-root .s2-thread {
+  overflow-anchor: none !important;
+  overscroll-behavior-y: contain;
+}
+#social-root.s2-thread-open .s2-mrow { animation: none !important; }
+/* v3.2.1: compact playlist rows reserve room for the share button so it never
+   sits on the track-count column; grid cards keep it on the artwork corner. */
+#social-root .s2-plrow.compact .s2-plwrap { display: flex; width: 100%; }
+#social-root .s2-plrow.compact .s2-plcomp { padding-right: 46px; }
+#social-root .s2-plrow.compact .s2-plsharebtn { top: 50%; right: 10px; transform: translateY(-50%); }
+#social-root .s2-plrow.compact .s2-plsharebtn:active { transform: translateY(-50%) scale(.88); }
+
+
+/* ==========================================================================
+   v3.2.8 - Now Playing audio layout: smaller square artwork (same footprint
+   feel as the 16:9 video box), the LYRICS|QUEUE|SOUND|SAVE|MORE bar lifted
+   clear of phone curved corners / gesture inset, and the Up Next panel
+   edge-to-edge with its top border flush against the player window.
+   ========================================================================== */
+.np-stage { min-height: 0; }
+.np-art-wrap { width: min(46vw, 184px) !important; --art-r: 24px; }
+.np-art { box-shadow: 0 26px 54px -24px rgba(0, 0, 0, .96), 0 0 0 1px rgba(255, 255, 255, .16), 0 0 40px -14px rgba(244, 244, 245, .34) !important; }
+.np-art::before { display: none !important; }
+.np-reflection { width: min(42vw, 168px) !important; height: 34px !important; margin-top: 8px !important; opacity: .18 !important; }
+.np-info { margin-top: 4px; }
+.np-scrub { margin-top: 4px; }
+.np-ctrl { margin-top: 4px; }
+.np-extras { margin-top: 8px !important; }
+.np-inner, .np.open > .np-inner {
+  padding-left: 22px !important; padding-right: 22px !important;
+  padding-bottom: calc(var(--sab, 0px) + 26px) !important;
+}
+.np.open > .np-inner { padding-bottom: 0 !important; }
+.np.open > .np-inner > .np-extras { margin-bottom: calc(var(--sab, 0px) + 26px) !important; }
+.np.open > .np-upnext, .np.open.upnext > .np-upnext {
+  margin: 0 !important;
+  width: 100% !important;
+  padding: 10px 16px calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+  border-radius: 24px 24px 0 0 !important;
+  border-left: 0 !important; border-right: 0 !important; border-bottom: 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, .13) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 -20px 44px -28px rgba(0, 0, 0, .9) !important;
+  contain: layout style;
+  will-change: auto;
+}
+.np.open > .np-upnext .un-head { padding: 0 4px 8px !important; }
+.np.open > .np-upnext .un-list { padding: 1px 0 2px !important; }
+.np-upnext .un-row { content-visibility: auto; contain-intrinsic-size: auto 70px; }
+.np .np-upnext .un-list { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scroll-behavior: auto; }
+
+
+/* ==========================================================================
+   v3.3.1 - Spotify import dock + hub (banner above mini player / menu),
+   attach-playlist "+" control, themed wordmark + surfaces.
+   ========================================================================== */
+.sp-link-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
+.sp-link-head .sp-connect-label { margin-bottom: 0; }
+.sp-attach-btn { -webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 11px 0 9px; border-radius: 999px; border: 1px solid rgba(var(--a2-rgb, 161,161,170), .34); background: rgba(var(--a2-rgb, 161,161,170), .12); color: var(--ink, #f4f4f5); font: 650 11.5px/1 Outfit, system-ui, sans-serif; cursor: pointer; transition: transform .18s cubic-bezier(.2,.9,.25,1), background .2s ease; }
+.sp-attach-btn:active { transform: scale(.95); }
+.sp-link-row { display: flex; align-items: stretch; gap: 8px; }
+.sp-link-row .sp-connect-inp { flex: 1 1 auto; min-width: 0; }
+.sp-attach-plus { -webkit-appearance: none; appearance: none; flex: none; width: 46px; border-radius: 13px; border: 1px dashed rgba(var(--a2-rgb, 161,161,170), .42); background: rgba(var(--a2-rgb, 161,161,170), .1); color: var(--ink, #f4f4f5); display: grid; place-items: center; cursor: pointer; transition: transform .18s cubic-bezier(.2,.9,.25,1), background .2s ease; }
+.sp-attach-plus:active { transform: scale(.94); background: rgba(var(--a2-rgb, 161,161,170), .2); }
+.sp-link-rows { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.sp-link-rows:empty { display: none; }
+.sp-link-row-extra .sp-connect-inp { min-height: 44px; }
+.sp-extra-x { -webkit-appearance: none; appearance: none; flex: none; width: 38px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .05); color: var(--dim, rgba(244,244,247,.7)); display: grid; place-items: center; cursor: pointer; }
+.sp-link-row-main .sp-multi-inp { min-height: 56px; resize: none; }
+
+/* ── dock banner (#sp-dock replaces the old layout) ── */
+#sp-dock { display: none; pointer-events: auto; flex: none; width: 100%; position: relative; border-radius: 22px; overflow: hidden;
+  background: linear-gradient(160deg, rgba(var(--a2-rgb, 161,161,170), .2), rgba(12, 12, 16, .95) 62%);
+  border: 1px solid rgba(var(--a2-rgb, 161,161,170), .36);
+  box-shadow: 0 18px 38px -18px rgba(0, 0, 0, .92), inset 0 1px 0 rgba(255, 255, 255, .12);
+  -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
+  animation: spDockIn .34s cubic-bezier(.2, .9, .25, 1) both; }
+#sp-dock.on { display: block; }
+#sp-dock.warn { border-color: rgba(var(--a1-rgb, 244,244,245), .42); }
+#sp-dock.err { border-color: rgba(255, 120, 130, .4); }
+.spd-main { display: flex; align-items: center; gap: 10px; padding: 10px 44px 12px 11px; cursor: pointer; min-height: 50px; box-sizing: border-box; }
+.spd-ic { position: relative; width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; color: var(--ink, #f4f4f5); background: rgba(var(--a2-rgb, 161,161,170), .2); }
+.spd-ring { position: absolute; inset: -3px; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--a1, #f4f4f5); border-right-color: rgba(var(--a1-rgb, 244,244,245), .35); opacity: 0; }
+#sp-dock.busy .spd-ring { opacity: 1; animation: sphSpin .9s linear infinite; }
+#sp-dock.busy .spd-ic > svg { animation: spdPulse 1.1s ease-in-out infinite; }
+.spd-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.spd-txt b { font: 700 12.5px/1.2 Outfit, system-ui, sans-serif; color: var(--ink, #f4f4f5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.spd-txt span { font: 500 10.5px/1.3 Outfit, system-ui, sans-serif; color: var(--dim, rgba(244,244,247,.62)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.spd-chev { flex: none; color: var(--dim, rgba(244,244,247,.55)); display: grid; place-items: center; transition: transform .25s cubic-bezier(.2,.9,.25,1); }
+#sp-dock.open .spd-chev { transform: rotate(-90deg); }
+.spd-x { -webkit-appearance: none; appearance: none; position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .08); color: var(--dim, rgba(244,244,247,.75)); display: grid; place-items: center; cursor: pointer; padding: 0; z-index: 2; }
+.spd-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; display: block; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.spd-bar b { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, rgba(var(--a2-rgb, 161,161,170), .9), var(--a1, #f4f4f5)); transition: width .4s cubic-bezier(.2, .9, .25, 1); }
+#sp-dock.busy .spd-bar b::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent); background-size: 40% 100%; background-repeat: no-repeat; animation: spDockShimmer 1.1s linear infinite; }
+#sp-dock.warn .spd-bar b { background: linear-gradient(90deg, rgba(var(--a2-rgb, 161,161,170), .8), rgba(var(--a1-rgb, 244,244,245), .9)); }
+@keyframes spdPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(.9); } }
+
+/* ── hub panel (song list) — stacked right above the banner ── */
+#sp-hub { display: none; flex: none; width: 100%; max-height: min(58vh, 520px); box-sizing: border-box; flex-direction: column; overflow: hidden; pointer-events: auto;
+  border-radius: 24px; border: 1px solid rgba(var(--a2-rgb, 161,161,170), .32);
+  background: linear-gradient(170deg, rgba(24, 24, 30, .97), rgba(9, 9, 12, .985));
+  box-shadow: 0 24px 54px -20px rgba(0, 0, 0, .96), inset 0 1px 0 rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(26px) saturate(160%); backdrop-filter: blur(26px) saturate(160%); }
+#sp-hub.on { display: flex; animation: spDockIn .3s cubic-bezier(.2, .9, .25, 1) both; }
+.sph-head { display: flex; align-items: center; gap: 10px; padding: 13px 12px 6px 16px; flex: none; }
+.sph-title { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sph-title b { font: 750 14px/1.2 Outfit, system-ui, sans-serif; color: var(--ink, #f4f4f5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sph-title span { font: 550 11px/1.3 Outfit, system-ui, sans-serif; color: var(--dim, rgba(244,244,247,.62)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sph-x { -webkit-appearance: none; appearance: none; flex: none; width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .07); color: var(--dim, rgba(244,244,247,.8)); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.sph-actions { display: flex; gap: 8px; padding: 6px 12px 10px; flex: none; }
+.sph-act { -webkit-appearance: none; appearance: none; flex: 1 1 auto; height: 38px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 12px; font: 700 12px/1 Outfit, system-ui, sans-serif; cursor: pointer; transition: transform .18s cubic-bezier(.2,.9,.25,1), opacity .2s ease, background .2s ease; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sph-act:active { transform: scale(.97); }
+.sph-act:disabled { opacity: .42; cursor: default; pointer-events: none; }
+.sph-act-ai { flex: 1.6 1 auto; border: 0; background: linear-gradient(135deg, var(--a1, #f4f4f5), var(--a2, #a1a1aa)); color: #0b0b0f; box-shadow: 0 10px 22px -12px rgba(var(--a1-rgb, 244,244,245), .65); }
+.sph-act-skip { flex: 0 1 96px; border: 1px solid rgba(var(--a2-rgb, 161,161,170), .34); background: rgba(var(--a2-rgb, 161,161,170), .1); color: var(--ink, #f4f4f5); }
+.sph-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 8px 12px; scrollbar-width: thin; }
+.sph-sec { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 10px 8px 6px; }
+.sph-kick { font: 750 10px/1.2 Unbounded, Outfit, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--a1, #f4f4f5); opacity: .85; }
+.sph-hint { font: 500 10px/1.3 Outfit, system-ui, sans-serif; color: var(--faint, rgba(244,244,247,.45)); text-align: right; }
+.sph-row { display: flex; align-items: center; gap: 9px; padding: 7px 8px; border-radius: 13px; }
+.sph-row + .sph-row { margin-top: 2px; }
+.sph-miss { background: rgba(var(--a2-rgb, 161,161,170), .07); }
+.sph-miss.skipped { opacity: .62; background: transparent; }
+.sph-ok { background: transparent; }
+.sph-ok .sph-dot { color: var(--a1, #f4f4f5); }
+.sph-dot { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: rgba(var(--a2-rgb, 161,161,170), .14); color: var(--dim, rgba(244,244,247,.75)); }
+.sph-tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.sph-tx b { font: 650 12.5px/1.25 Outfit, system-ui, sans-serif; color: var(--ink, #f4f4f5); }
+.sph-tx span { font: 500 10.5px/1.3 Outfit, system-ui, sans-serif; color: var(--dim, rgba(244,244,247,.58)); }
+.sph-mini { -webkit-appearance: none; appearance: none; flex: none; height: 28px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; font: 700 10.5px/1 Outfit, system-ui, sans-serif; cursor: pointer; border: 1px solid rgba(var(--a2-rgb, 161,161,170), .3); background: rgba(var(--a2-rgb, 161,161,170), .1); color: var(--ink, #f4f4f5); transition: transform .16s cubic-bezier(.2,.9,.25,1); }
+.sph-mini:active { transform: scale(.95); }
+.sph-mini:disabled { opacity: .4; pointer-events: none; }
+.sph-open { border-color: transparent; background: linear-gradient(135deg, var(--a1, #f4f4f5), var(--a2, #a1a1aa)); color: #0b0b0f; }
+.sph-ai { border-color: rgba(var(--a1-rgb, 244,244,245), .38); background: rgba(var(--a1-rgb, 244,244,245), .14); }
+.sph-loading { display: flex; align-items: center; gap: 9px; padding: 14px 10px; font: 600 11.5px/1.3 Outfit, system-ui, sans-serif; color: var(--dim, rgba(244,244,247,.65)); }
+.sph-spin { width: 13px; height: 13px; border-radius: 50%; border: 2px solid rgba(var(--a2-rgb, 161,161,170), .28); border-top-color: var(--a1, #f4f4f5); display: inline-block; animation: sphSpin .8s linear infinite; flex: none; }
+@keyframes sphSpin { to { transform: rotate(360deg); } }
+
+/* ── download chip lives in the dock flow now ── */
+#dock > #dl-chip { position: static !important; left: auto !important; right: auto !important; bottom: auto !important; width: 100%; box-sizing: border-box; flex: none; }
+html.motion-off #sp-dock, html.motion-off #sp-hub, html.motion-off .sph-spin, html.motion-off .spd-ring, html.motion-off .spd-bar b { animation: none !important; transition: none !important; }
+
+/* ── light themes: readable dock + hub ── */
+html.th-light #sp-dock, html.th-light #sp-hub, html.th-light #dl-chip {
+  background: linear-gradient(168deg, rgba(255, 255, 255, .98), rgba(242, 243, 247, .99)) !important;
+  border-color: rgba(var(--a3-rgb, 161,161,170), .38) !important;
+  box-shadow: 0 16px 36px -18px rgba(20, 20, 40, .35), inset 0 1px 0 rgba(255, 255, 255, .9) !important;
+}
+html.th-light #sp-dock .spd-txt b, html.th-light #sp-hub .sph-title b, html.th-light #sp-hub .sph-tx b { color: var(--ink, #111114) !important; }
+html.th-light #sp-dock .spd-txt span, html.th-light #sp-hub .sph-title span, html.th-light #sp-hub .sph-tx span { color: rgba(17, 17, 24, .62) !important; }
+html.th-light #dl-chip .dc-txt { color: #111114 !important; }
+html.th-light .sp-attach-btn, html.th-light .sp-attach-plus { color: var(--ink, #111114); border-color: rgba(17, 17, 24, .22); background: rgba(17, 17, 24, .05); }
+html.th-light .sph-act-skip, html.th-light .sph-mini { color: var(--ink, #111114); }
+html.th-light .sph-x, html.th-light .spd-x { background: rgba(17, 17, 24, .07); color: rgba(17, 17, 24, .7); }
+html.th-light .sph-miss { background: rgba(17, 17, 24, .05); }
+
+/* ── theme reach: wordmarks, logo chips and key white-hardcoded bits ── */
+.brand.brand-social .b-moet {
+  background: linear-gradient(100deg, rgba(var(--a2-rgb, 161,161,170), .9) 0%, var(--a1, #f4f4f5) 26%, var(--a2, #a1a1aa) 50%, rgba(var(--a1-rgb, 244,244,245), .95) 74%, rgba(var(--a2-rgb, 161,161,170), .9) 100%) !important;
+  background-size: 260% 100% !important;
+  -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important;
+}
+.ob-brand .ob-logo, .lf-boot-word, .np-brand, .s2-logo-word, .s2-brand b { color: var(--a1, #f4f4f5); }
+.brand.brand-social .b-logo { background: linear-gradient(150deg, rgba(var(--a2-rgb, 161,161,170), .38), rgba(var(--a3-rgb, 113,113,122), .3)); }
+#tabbar .tab.on, #tabbar .tab[aria-current="page"] { color: var(--a1, #f4f4f5); }
+.np .np-tit, .np .np-art, .np-ctrl .icon-btn.primary { --tw-ring-color: var(--a1); }
+
+/* ── v3.3.3 · Spotify hub thumbnails + manual add search (mono-glass) ── */
+.sph-th { flex: none; width: 34px; height: 34px; border-radius: 9px; overflow: hidden; display: grid; place-items: center; background: rgba(var(--a2-rgb, 161,161,170), .14); color: var(--dim, rgba(244,244,247,.6)); }
+.sph-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sph-rowacts { flex: none; display: inline-flex; align-items: center; gap: 5px; }
+.sph-miss.now { box-shadow: inset 0 0 0 1px rgba(var(--a1-rgb, 244,244,245), .35); }
+.sph-man { border-color: rgba(var(--a1-rgb, 244,244,245), .3); background: rgba(var(--a1-rgb, 244,244,245), .08); }
+.sphm-head { display: flex; align-items: center; gap: 7px; padding: 2px 6px 8px; min-width: 0; }
+.sphm-tag { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 999px; font: 750 9px/1 Unbounded, Outfit, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #0b0b0f; background: linear-gradient(135deg, var(--a1, #f4f4f5), var(--a2, #a1a1aa)); }
+.sphm-head b { flex: 0 1 auto; min-width: 0; font: 650 12px/1.2 Outfit, system-ui, sans-serif; color: var(--ink, #f4f4f5); }
+.sphm-sub { flex: 1 1 auto; min-width: 0; font: 500 10.5px/1.2 Outfit, system-ui, sans-serif; color: var(--dim, rgba(244,244,247,.58)); }
+.sphm-x { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(255,255,255,.07); color: var(--dim, rgba(244,244,247,.7)); display: grid; place-items: center; cursor: pointer; }
+.sphm-bar { display: flex; gap: 6px; padding: 0 6px 8px; }
+.sphm-inp { flex: 1 1 auto; min-width: 0; height: 38px; padding: 0 13px; border-radius: 999px; border: 1px solid rgba(var(--a2-rgb, 161,161,170), .3); background: rgba(255,255,255,.06); color: var(--ink, #f4f4f5); font: 550 12.5px/1 Outfit, system-ui, sans-serif; outline: none; -webkit-appearance: none; appearance: none; }
+.sphm-inp:focus { border-color: rgba(var(--a1-rgb, 244,244,245), .6); }
+.sphm-go { flex: none; height: 38px; padding: 0 14px; border: 0; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; font: 700 11.5px/1 Outfit, system-ui, sans-serif; color: #0b0b0f; background: linear-gradient(135deg, var(--a1, #f4f4f5), var(--a2, #a1a1aa)); cursor: pointer; }
+.sphm-go:active { transform: scale(.96); }
+.sphm-list { max-height: 208px; overflow-y: auto; overscroll-behavior: contain; padding: 0 2px 4px; }
+.sphm-row { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-radius: 12px; }
+.sphm-row + .sphm-row { margin-top: 2px; }
+.sphm-play { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(var(--a1-rgb, 244,244,245), .35); background: rgba(var(--a1-rgb, 244,244,245), .1); color: var(--a1, #f4f4f5); display: grid; place-items: center; cursor: pointer; }
+.sphm-play.on { background: linear-gradient(135deg, var(--a1, #f4f4f5), var(--a2, #a1a1aa)); color: #0b0b0f; border-color: transparent; }
+.sphm-play:active { transform: scale(.94); }
+.sphm-empty { padding: 12px 8px; font: 550 11.5px/1.45 Outfit, system-ui, sans-serif; color: var(--dim, rgba(244,244,247,.58)); text-align: center; }
+
+/* ── v3.3.3 · Ultra Pro Max Graphics: opt-in full effects, compositor-only ── */
+html.ultra-max #ambient .orb { display: block !important; will-change: transform; }
+html.ultra-max #ambient .bg-base { opacity: 1; }
+html.ultra-max .np-bg { display: block !important; opacity: .55; will-change: opacity; }
+html.ultra-max .np-bg-grad { background: radial-gradient(70% 38% at 50% 4%, rgba(244,244,245,.16), transparent 70%), radial-gradient(90% 46% at 50% 104%, rgba(161,161,170,.14), transparent 74%), linear-gradient(180deg, #16161d 0%, #0c0c11 36%, #07070a 68%, #040405 100%) !important; }
+html.ultra-max .np-reflection { display: block !important; opacity: .2; }
+html.ultra-max .np-halo { display: block !important; }
+html.ultra-max .np-art-wrap { animation: heroArtFloat 6s ease-in-out infinite !important; will-change: transform; }
+html.ultra-max .np-art-wrap::after { animation: artRingPulse 3.4s ease-in-out infinite !important; }
+@keyframes artRingPulse { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+@keyframes heroArtFloat { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -4px, 0); } }
+html.ultra-max .eq span, html.ultra-max .eq b, html.ultra-max .m-eq span { animation: eqBounce 1s ease-in-out infinite !important; }
+html.ultra-max .hero::after { animation: sweep 5.5s linear infinite !important; }
+html.ultra-max .card::after { animation: sweep 6s linear infinite !important; }
+html.ultra-max .skel, html.ultra-max .skel::after { animation: shimmer 1.4s linear infinite !important; opacity: 1 !important; }
+html.ultra-max .tracks > .trow { animation: rowRise .34s cubic-bezier(.2,.8,.2,1) both !important; }
+html.ultra-max .rail > .card { animation: pageIn .36s cubic-bezier(.2,.8,.2,1) both !important; }
+html.ultra-max .tab-view .page { animation: pageIn .32s cubic-bezier(.2,.8,.2,1) both !important; }
+html.ultra-max .trow, html.ultra-max .card { contain: layout paint style; }
+html.ultra-max .trow .tart img, html.ultra-max .card .art img { backface-visibility: hidden; transform: translateZ(0); }
+html.ultra-max .np, html.ultra-max #detail-view, html.ultra-max .sheet { backface-visibility: hidden; }
+html.ultra-max .orb { animation-duration: 18s !important; }
+html.ultra-max .pl-card { animation: plPop .34s cubic-bezier(.2,.8,.2,1) both !important; }
+html.ultra-max .lib-plus { animation: plusGlow 3.2s ease-in-out infinite !important; }
+@media (prefers-reduced-motion: reduce) { html.ultra-max * { animation-duration: inherit !important; } }
+html.th-light .sphm-inp { background: rgba(17,17,24,.05); color: #111114; }
+html.th-light .sphm-head b, html.th-light .sphm-sub { color: #111114; }
+html.th-light .sphm-x { background: rgba(17,17,24,.07); color: rgba(17,17,24,.7); }
+html.th-light .sph-miss.now { box-shadow: inset 0 0 0 1px rgba(17,17,24,.3); }
+html.motion-off #sp-hub .sphm-play, html.perf-extreme #sp-hub .sphm-play { transition: none !important; }

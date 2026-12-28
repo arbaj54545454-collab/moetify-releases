@@ -1,0 +1,77 @@
+/* v2.7.4 — chat presence dots + typing indicator (DOM-only updates, no repaints) */
+
+/* presence dot colours: green = in this chat, grey = active elsewhere, red = offline */
+.s2-pdot, .s2-adot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; background: #ef4444; }
+.s2-adot.st-chat, .s2-pdot.st-chat, .s2-pres.st-chat .s2-pdot { background: #22c55e; box-shadow: 0 0 6px rgba(34, 197, 94, .65); }
+.s2-adot.st-active, .s2-pdot.st-active, .s2-pres.st-active .s2-pdot { background: #a1a1aa; box-shadow: none; }
+.s2-adot.st-offline, .s2-pdot.st-offline, .s2-pres.st-offline .s2-pdot { background: #ef4444; box-shadow: 0 0 5px rgba(239, 68, 68, .5); }
+
+/* chat list avatar dot */
+.s2-chatrow-av .s2-adot {
+  position: absolute; right: -1px; bottom: -1px; z-index: 4;
+  width: 10px; height: 10px; box-sizing: content-box;
+  border: 2px solid #08080a;
+}
+
+/* header: dot after the name + "In chat / Active / Offline" label in the meta line */
+.s2-top-thread .s2-th-meta b .s2-adot { margin-left: 2px; width: 8px; height: 8px; }
+.s2-pres {
+  display: inline-flex; align-items: center; gap: 4px; flex: none;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .01em; white-space: nowrap;
+}
+.s2-pres .s2-pdot { width: 6px; height: 6px; }
+.s2-pres.st-chat .s2-pres-t { color: #86efac; }
+.s2-pres.st-active .s2-pres-t { color: rgba(244, 244, 245, .55); }
+.s2-pres.st-offline .s2-pres-t { color: #fca5a5; }
+.s2-chatrow-txt em .s2-pres-row .s2-pres-t { font-size: 11px; }
+
+/* thread header typing hint */
+.s2-th-typing { color: #86efac; font-weight: 600; flex: none; }
+.s2-th-typing[hidden] { display: none; }
+
+/* typing dots (three bouncing dots) */
+.s2-typing-dots { display: inline-flex; align-items: center; gap: 3px; }
+.s2-typing-dots i {
+  display: block; width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(244, 244, 245, .85);
+  animation: s2TypingDot 1s ease-in-out infinite;
+}
+.s2-typing-dots i:nth-child(2) { animation-delay: .15s; }
+.s2-typing-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes s2TypingDot {
+  0%, 60%, 100% { opacity: .35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+html.motion-off .s2-typing-dots i,
+html.perf-extreme .s2-typing-dots i,
+html.saver-on .s2-typing-dots i,
+html.battery-saver .s2-typing-dots i { animation: none; opacity: .8; transform: none; }
+
+/* "typing…" line above the composer */
+.s2-typing-row {
+  display: flex; align-items: center; gap: 6px;
+  padding: 4px 14px 0; font-size: 11.5px; font-weight: 600;
+  color: rgba(244, 244, 245, .72);
+}
+.s2-typing-row[hidden] { display: none; }
+.s2-typing-row .s2-typing-dots i { width: 4px; height: 4px; }
+
+/* typing bubble in the message list */
+.s2-trow-typing { display: flex; justify-content: flex-start; padding: 2px 8px 4px; }
+.s2-tb {
+  display: inline-flex; align-items: center; padding: 11px 14px;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 20px 20px 20px 8px;
+  min-height: 38px; box-sizing: border-box;
+}
+.s2-tb .s2-typing-dots { gap: 4px; }
+.s2-tb .s2-typing-dots i { width: 6px; height: 6px; }
+
+/* chat list row preview while peer is typing */
+.s2-chatrow-txt > span .s2-typing-inline {
+  display: inline-flex; align-items: center; gap: 5px;
+  color: rgba(244, 244, 245, .9); font-weight: 600;
+}
+.s2-typing-inline .s2-typing-dots i { width: 4px; height: 4px; background: rgba(244, 244, 245, .9); }
+.s2-chatrow.peer-typing .s2-chatrow-txt > span { color: rgba(244, 244, 245, .9); }

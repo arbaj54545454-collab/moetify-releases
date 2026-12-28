@@ -1,0 +1,434 @@
+/* ═══════════════════════════════════════════════════════════════════
+   MOETIFY v2.8.9 · v289.css — loaded last
+   · Permanent glowing MOETIFY brand pill in every Social header
+   · Header grid: centred titles, aligned thread meta, steady hairline
+   · Zero-layout typing overlay pill, composer focus, IME viewport
+   · Sheet / menu border alignment
+   · Mini player parity: Social + Moetify (#mini-player)
+   · Scroll smoothness (no permanent layers, no backdrop-filter cost)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── 1 · Social brand pill (avatar + glowing MOETIFY Social) ─────── */
+#social-root .s2-brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 3px 11px 3px 3px; min-height: 40px; max-width: 100%; min-width: 0;
+  border-radius: 999px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .02));
+  border: 1px solid rgba(255, 255, 255, .10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 10px 24px -18px rgba(0, 0, 0, .9);
+}
+#social-root .s2-brand.compact { padding-right: 9px; gap: 6px; }
+#social-root .s2-brand-av {
+  -webkit-appearance: none; appearance: none; border: 0; background: transparent;
+  padding: 0; flex: none; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; overflow: hidden; cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
+}
+#social-root .s2-brand-av .u-av,
+#social-root .s2-brand-av .u-av.nav { width: 32px; height: 32px; font-size: 12px; }
+#social-root .s2-brand-av svg { width: 28px; height: 28px; }
+#social-root .s2-brand-word {
+  -webkit-appearance: none; appearance: none; border: 0; background: transparent;
+  padding: 0; margin: 0; cursor: pointer; min-width: 0;
+  display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap;
+}
+#social-root .s2-brand-moet {
+  font-family: 'Unbounded', 'Sora', 'Outfit', sans-serif;
+  font-size: 13.5px; font-weight: 800; letter-spacing: .045em; line-height: 1;
+  background: linear-gradient(100deg, #6f6f77 0%, #a1a1aa 18%, #fbfbfc 38%, #c9c9cf 52%, #71717a 70%, #f4f4f5 88%, #8a8a92 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 7px rgba(244, 244, 245, .22));
+  /* v2.9.2: the wordmark shimmer never runs in Social - the repeating
+     background-position animation repainted the header on every frame and
+     made chat + tab switches feel laggy on phones. Static silver gradient. */
+  animation: none !important;
+}
+#social-root .s2-brand-word em {
+  font-family: 'Outfit', sans-serif; font-style: normal;
+  font-size: 10px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(244, 244, 245, .56); -webkit-text-fill-color: rgba(244, 244, 245, .56);
+}
+/* Smooth / saver / motion-off: static glow, no shimmer loop */
+html.perf-smooth #social-root .s2-brand-moet,
+html.saver-on #social-root .s2-brand-moet,
+html.battery-saver #social-root .s2-brand-moet,
+html.motion-off #social-root .s2-brand-moet,
+html.perf-extreme #social-root .s2-brand-moet {
+  animation: none !important; background-position: 40% 0;
+}
+#social-root .s2-brand.compact .s2-brand-moet { font-size: 12.5px; }
+
+/* ── 2 · Header grid: steady hairline, centred titles ────────────── */
+#social-root .s2-head { flex: none; }
+#social-root .s2-top {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center; column-gap: 8px;
+  background: linear-gradient(180deg, rgba(30, 30, 36, .88), rgba(16, 16, 21, .92)) !important;
+  border: 0 !important; border-bottom: 1px solid rgba(255, 255, 255, .085) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  transition: none !important;
+}
+#social-root .s2-top::after { content: none !important; display: none !important; }
+#social-root .s2-top-l,
+#social-root .s2-top-r { flex: initial; min-width: 0; display: flex; align-items: center; gap: 6px; }
+#social-root .s2-top-l { justify-self: start; max-width: 100%; }
+#social-root .s2-top-r { justify-self: end; justify-content: flex-end; }
+#social-root .s2-top-c { flex: initial; min-width: 0; justify-self: center; display: flex; justify-content: center; align-items: center; }
+#social-root .s2-top-feed .s2-htitle,
+#social-root .s2-top-profile .s2-htitle { justify-self: center; text-align: center; }
+/* Discover + Chats: row 1 = brand + action, row 2 = title fully centred
+   across the panel (left/right columns were too narrow for a 3-up grid). */
+#social-root .s2-top-discover,
+#social-root .s2-top-inbox {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "l r" "c c";
+  row-gap: 2px; column-gap: 8px;
+  padding-bottom: 8px;
+}
+#social-root .s2-top-discover .s2-top-l,
+#social-root .s2-top-inbox .s2-top-l { grid-area: l; }
+#social-root .s2-top-discover .s2-top-r,
+#social-root .s2-top-inbox .s2-top-r { grid-area: r; }
+#social-root .s2-top-discover .s2-top-c,
+#social-root .s2-top-inbox .s2-top-c {
+  grid-area: c; width: 100%; justify-self: stretch;
+  padding: 2px 0 0;
+}
+#social-root .s2-top-discover .s2-htitle.center b { font-size: 20px; letter-spacing: -.025em; }
+#social-root .s2-top-discover .s2-htitle.center em,
+#social-root .s2-top-inbox .s2-htitle.center em { max-width: 100%; }
+#social-root .s2-top-feed,
+#social-root .s2-top-profile { grid-template-columns: minmax(0, 1fr) auto; }
+#social-root .s2-top-profile .s2-top-l { gap: 8px; min-width: 0; }
+#social-root .s2-top-profile .s2-top-r { padding-right: 2px; }
+
+/* Thread header: back · avatar + name/@username · options */
+#social-root .s2-top-thread { padding-left: 6px; padding-right: 6px; }
+#social-root .s2-top-thread .s2-top-c.s2-th-meta {
+  -webkit-appearance: none; appearance: none; border: 0; background: transparent;
+  color: inherit; padding: 2px 4px; margin: 0; cursor: pointer;
+  display: inline-flex; flex-direction: row; align-items: center; gap: 9px;
+  min-width: 0; max-width: 100%; text-align: left; border-radius: 14px;
+}
+#social-root .s2-top-thread .s2-th-who {
+  -webkit-appearance: none; appearance: none; border: 0; background: transparent;
+  padding: 3px; margin: 0; flex: none; width: 38px; height: 38px;
+  border-radius: 50%; display: inline-grid; place-items: center; cursor: pointer;
+  overflow: hidden;
+}
+#social-root .s2-top-thread .s2-th-who .u-av,
+#social-root .s2-top-thread .s2-th-who .av-live { width: 32px; height: 32px; font-size: 12px; }
+#social-root .s2-top-thread .s2-th-txt {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  gap: 1px; min-width: 0; flex: 0 1 auto;
+}
+#social-root .s2-top-thread .s2-th-txt b {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 15px; font-weight: 720; letter-spacing: -.01em; line-height: 1.2;
+  max-width: 100%; min-width: 0; white-space: nowrap; overflow: hidden;
+}
+#social-root .s2-top-thread .s2-th-nm { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+#social-root .s2-top-thread .s2-th-txt em {
+  font-style: normal; font-size: 11px; line-height: 1.25; color: rgba(244, 244, 245, .56);
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#social-root .s2-top-thread .s2-th-user { overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; }
+/* glowing MOETIFY micro-word in chat: permanent, same gradient family */
+#social-root .s2-top-thread .s2-th-brand {
+  flex: none; font-family: 'Unbounded', 'Sora', 'Outfit', sans-serif;
+  font-size: 7.6px; font-weight: 800; letter-spacing: .10em; line-height: 1;
+  padding: 3px 6px 2px; border-radius: 999px;
+  background: linear-gradient(105deg, #6f6f77, #fbfbfc 42%, #8a8a92 70%, #f4f4f5);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 0 12px -4px rgba(244, 244, 245, .45);
+  filter: drop-shadow(0 0 5px rgba(244, 244, 245, .30));
+  /* v2.9.2: no shimmer loop in chat - see the wordmark note above */
+  animation: none !important;
+}
+html.perf-smooth #social-root .s2-top-thread .s2-th-brand,
+html.saver-on #social-root .s2-top-thread .s2-th-brand,
+html.motion-off #social-root .s2-top-thread .s2-th-brand,
+html.perf-extreme #social-root .s2-top-thread .s2-th-brand { animation: none !important; background-position: 40% 0; }
+#social-root .s2-top-thread .s2-th-live { display: inline-flex; align-items: center; gap: 4px; overflow: hidden; text-overflow: ellipsis; max-width: 34vw; }
+#social-root .s2-top-thread .s2-top-l { gap: 0; }
+#social-root .s2-top-thread .s2-top-l .s2-ib { width: 38px; height: 38px; }
+
+/* ── 3 · Thread body: typing overlay pill + composer ─────────────── */
+#social-root .s2-typing-pill {
+  position: absolute; z-index: 9; left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 72px + var(--s2kb, 0px));
+  transform: translateX(-50%);
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 26px; padding: 0 12px; border-radius: 999px;
+  background: rgba(26, 26, 32, .94); border: 1px solid rgba(255, 255, 255, .10);
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .9);
+  pointer-events: none; contain: layout style;
+}
+#social-root .s2-typing-pill[hidden] { display: none !important; }
+#social-root .s2-typing-pill .s2-typing-dots i { width: 5px; height: 5px; background: rgba(244, 244, 245, .85); }
+#social-root .s2-typing-pill:not(.on) { display: none; }
+
+/* Composer: focus ring never changes box metrics (no border width swap) */
+#social-root .s2-comp {
+  border: 1px solid rgba(255, 255, 255, .10);
+  box-shadow: 0 14px 34px -20px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .08), 0 0 0 0 rgba(244, 244, 245, 0);
+  transition: border-color .14s ease, box-shadow .14s ease;
+}
+#social-root .s2-comp:focus-within {
+  border-color: rgba(244, 244, 245, .34);
+  box-shadow: 0 14px 34px -20px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .10), 0 0 0 2px rgba(244, 244, 245, .12);
+}
+#social-root .s2-foot {
+  background: linear-gradient(180deg, rgba(18, 18, 23, .96), rgba(10, 10, 14, .99)) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  border-top: 1px solid rgba(255, 255, 255, .07);
+  box-shadow: none !important;
+}
+#social-root .s2-msg-inp { outline: none; }
+html.s2-kb-open .s2-panel { height: calc(100dvh - var(--s2kb, 0px)); }
+@supports not (height: 100dvh) {
+  html.s2-kb-open .s2-panel { height: calc(100vh - var(--s2kb, 0px)); }
+}
+
+/* ── 4 · Sheet / menu borders: one hairline, aligned gutters ─────── */
+.s2-sheetwrap { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.s2-sheet-card {
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+  border-bottom: 0 !important;
+  box-shadow: 0 -28px 80px -26px rgba(0, 0, 0, .92) !important;
+  border-radius: 30px 30px 0 0 !important;
+  padding: 8px 16px calc(env(safe-area-inset-bottom, 0px) + 14px) !important;
+  background: linear-gradient(180deg, #1c1c22 0%, #111116 100%) !important;
+}
+.s2-sheet-card > .s2-sheet-handle { margin: 8px auto 4px !important; background: rgba(255, 255, 255, .26) !important; }
+.s2-sheet-head {
+  align-items: center !important;
+  padding: 8px 4px 10px 8px !important;
+  margin: 0 !important;
+  min-height: 48px;
+}
+.s2-sheet-head > b:first-child { padding-left: 2px; }
+.s2-sheet-head .s2-ib { width: 34px !important; height: 34px !important; flex: none; }
+.s2-sheet-list { width: 100%; margin: 0 !important; }
+.s2-sheet-list .s2-sl {
+  padding: 11px 8px !important; width: 100%; margin: 0 !important;
+  align-items: center; gap: 12px; box-sizing: border-box;
+}
+.s2-sheet-list .s2-sl .s2-sl-ic { width: 34px; height: 34px; flex: none; }
+.s2-sheet-list .s2-sl + .s2-sl { border-top: 1px solid rgba(255, 255, 255, .06) !important; }
+.s2-sheet-who { padding: 6px 8px 12px !important; }
+.s2-sheet-note { padding: 8px 8px 2px !important; }
+.s2-sheet-cancel { margin-top: 8px !important; }
+/* entrance: backwards fill only so the finished state comes from base CSS */
+html:not(.perf-extreme):not(.motion-off) .s2-sheet-card {
+  animation: s2-sheet-up .30s cubic-bezier(.16, 1, .3, 1) backwards !important;
+}
+
+/* ── 5 · Social mini player: control cluster ─────────────────────── */
+#social-root .s2-mini { margin: 0 10px 8px; padding-right: 8px; }
+#social-root .s2-mini-ctl { display: inline-flex; align-items: center; gap: 2px; flex: none; }
+#social-root .s2-mini-txt em { letter-spacing: .16em; }
+#social-root .s2-mini.paused .s2-mini-txt em { color: rgba(244, 244, 245, .34); }
+/* play/pause icon swap (base theme had no toggle outside data-theme) */
+#social-root .s2-mini-btn .mp-play { display: inline-flex; }
+#social-root .s2-mini-btn .mp-pause { display: none; }
+#social-root .s2-mini-btn.is-playing .mp-play { display: none; }
+#social-root .s2-mini-btn.is-playing .mp-pause { display: inline-flex; }
+#social-root .s2-mini-buffer { display: none; }
+#social-root .s2-mini.buffering .s2-mini-eq i { opacity: .4; }
+
+/* Wave animation stays alive in Smooth for both minis (compositor-only). */
+html.perf-smooth:not(.motion-off):not(.perf-extreme) #social-root .s2-mini:not(.paused) .s2-mini-eq i,
+html:not(.perf-extreme):not(.motion-off) #mini-player:not(.paused) .m-eq i {
+  animation: s2-wave 1.05s ease-in-out infinite !important;
+}
+html.perf-smooth:not(.motion-off):not(.perf-extreme) #social-root .s2-mini:not(.paused) .s2-mini-eq i:nth-child(2),
+html:not(.perf-extreme):not(.motion-off) #mini-player:not(.paused) .m-eq i:nth-child(2) { animation-delay: .16s !important; }
+html.perf-smooth:not(.motion-off):not(.perf-extreme) #social-root .s2-mini:not(.paused) .s2-mini-eq i:nth-child(3),
+html:not(.perf-extreme):not(.motion-off) #mini-player:not(.paused) .m-eq i:nth-child(3) { animation-delay: .32s !important; }
+
+/* ── 6 · Moetify mini player — same shape as Social .s2-mini ─────── */
+#mini-player {
+  --mini-h: 56px;
+  position: relative; height: auto; min-height: 56px; width: 100%; box-sizing: border-box;
+  margin: 0; padding: 7px 8px 7px 7px; gap: 6px;
+  align-items: center;
+  border-radius: 20px; overflow: hidden;
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, .13) 0%, rgba(255, 255, 255, .025) 42%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(170deg, rgba(26, 26, 30, .97), rgba(10, 10, 12, .99));
+  border: 1px solid rgba(255, 255, 255, .13);
+  box-shadow: 0 16px 36px -20px rgba(0, 0, 0, .92), inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 26px -14px rgba(244, 244, 245, .38);
+  color: #f4f4f5;
+}
+#mini-player.hidden { display: none !important; }
+#mini-player .m-tap {
+  -webkit-appearance: none; appearance: none; border: 0; background: transparent; color: inherit; font: inherit;
+  flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px;
+  padding: 0; margin: 0; cursor: pointer; text-align: left; touch-action: manipulation;
+}
+#mini-player .m-art {
+  position: relative; width: 42px; height: 42px; border-radius: 12px; overflow: hidden; flex: none;
+  background: linear-gradient(150deg, #3a3a41, #18181b); display: grid; place-items: center;
+  color: rgba(244, 244, 245, .7);
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .85), inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+#mini-player .m-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+#mini-player .m-art-ic { display: grid; place-items: center; opacity: .7; }
+#mini-player .m-art-ic svg { width: 18px; height: 18px; }
+#mini-player .m-eq {
+  position: absolute; right: 4px; bottom: 4px; z-index: 2;
+  display: inline-flex; align-items: flex-end; gap: 2px; height: 11px;
+  padding: 2px 3px; border-radius: 6px; background: rgba(8, 8, 12, .62);
+}
+#mini-player .m-eq i {
+  display: block; width: 2.5px; height: 8px; border-radius: 2px;
+  background: #f4f4f5; transform-origin: bottom;
+  animation: s2-wave 1.05s ease-in-out infinite;
+}
+#mini-player .m-eq i:nth-child(2) { height: 6px; animation-delay: .16s; }
+#mini-player .m-eq i:nth-child(3) { height: 8px; animation-delay: .32s; }
+#mini-player.paused .m-eq i { animation: none !important; transform: scaleY(.35); opacity: .6; }
+#mini-player .m-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; text-align: left; }
+#mini-player .m-txt em {
+  font-style: normal; font-size: 8.5px; font-weight: 750; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(244, 244, 245, .42); line-height: 1.2;
+}
+#mini-player.paused .m-txt em { color: rgba(244, 244, 245, .34); }
+#mini-player .m-title { font-size: 12.5px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; color: #f4f4f5; }
+#mini-player .m-artist { font-size: 10.5px; color: rgba(244, 244, 245, .52); margin-top: 0; line-height: 1.25; }
+#mini-player .m-title.ellip, #mini-player .m-artist.ellip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#mini-player .m-ctl { display: inline-flex; align-items: center; gap: 2px; flex: none; }
+#mini-player .m-btn {
+  -webkit-appearance: none; appearance: none; border: 0; background: transparent; color: #f4f4f5;
+  width: 34px; height: 34px; border-radius: 50%; display: inline-grid; place-items: center;
+  padding: 0; margin: 0; cursor: pointer; flex: none;
+}
+#mini-player .m-btn:active { transform: scale(.88); background: rgba(255, 255, 255, .10); }
+#mini-player .m-btn svg { width: 18px; height: 18px; }
+#mini-player .m-play {
+  -webkit-appearance: none; appearance: none; border: 0; cursor: pointer;
+  width: 36px; height: 36px; border-radius: 50%; flex: none; display: inline-grid; place-items: center; padding: 0;
+  color: #09090b;
+  background: linear-gradient(155deg, #fbfbfc, #b9b9c0);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 6px 16px -8px rgba(244, 244, 245, .45);
+}
+#mini-player .m-play:active { transform: scale(.9); }
+#mini-player .m-play svg { color: #09090b; width: 17px; height: 17px; }
+#mini-player .m-ic-play, #mini-player .m-ic-pause { display: inline-grid; place-items: center; }
+/* progress rail: full-width bottom line, same as .s2-mini-prog */
+#mini-player .m-prog {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px;
+  border-radius: 0; background: rgba(255, 255, 255, .08); overflow: hidden; cursor: pointer; touch-action: none;
+  box-shadow: none; transition: none;
+}
+#mini-player .m-prog::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; bottom: -6px; }
+#mini-player .m-prog i {
+  display: block; height: 100%; width: 100%; border-radius: 0;
+  background: linear-gradient(90deg, #a1a1aa, #f4f4f5);
+  box-shadow: 0 0 8px rgba(244, 244, 245, .55);
+  transform-origin: left center; transform: scaleX(0);
+  transition: none;
+}
+#mini-player .m-prog b {
+  position: absolute; top: 50%; left: 0; width: 8px; height: 8px; margin-left: -4px;
+  border-radius: 50%; background: #f4f4f5; transform: translateY(-50%);
+  box-shadow: 0 0 8px rgba(244, 244, 245, .7); pointer-events: none;
+}
+#mini-player .m-prog.seeking { height: 5px; overflow: visible; }
+#mini-player.buffering .m-eq i { opacity: .4; }
+html.motion-off #mini-player .m-eq i, html.perf-extreme #mini-player .m-eq i { animation: none !important; }
+html[data-theme] #mini-player .m-title { color: var(--ink, #f4f4f5); }
+html.perf-extreme #mini-player { background: #101016 !important; box-shadow: none !important; }
+
+/* ── 7 · Scroll smoothness: thread / profile / lists ─────────────── */
+#social-root .s2-body { scroll-behavior: auto !important; overscroll-behavior-y: contain; }
+#social-root .s2-chatlist,
+#social-root .s2-feed,
+#social-root .s2-thread { scroll-behavior: auto; }
+/* chat rows: no per-row shadows or gradients repaint cost in Smooth */
+html.perf-smooth #social-root .s2-chatrow,
+html.perf-smooth #social-root .s2-prow,
+html.perf-smooth #social-root .s2-post,
+html.perf-smooth #social-root .s2-sugg-card,
+html.perf-smooth #social-root .s2-plcard { box-shadow: none !important; }
+#social-root .s2-plrow.wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; overflow: visible; touch-action: pan-y; }
+#social-root .s2-plrow.wrap .s2-plcard { width: auto; min-width: 0; flex: initial; }
+
+/* Home People to follow: compact squares, 3 across, small radius */
+.s2-sugg.is-grid .s2-sugg-row {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important;
+  overflow: visible; scroll-snap-type: none;
+}
+.s2-sugg.is-grid .s2-sugg-card {
+  width: auto !important; min-width: 0 !important; flex: initial !important;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px !important;
+  padding: 9px 6px 8px !important;
+  gap: 3px !important;
+  justify-content: center;
+  overflow: hidden;
+}
+.s2-sugg.is-grid .s2-sugg-tap { gap: 4px !important; padding: 0 !important; }
+.s2-sugg.is-grid .s2-sugg-tap .u-av,
+.s2-sugg.is-grid .s2-sugg-tap .s2-av { width: 46px !important; height: 46px !important; font-size: 15px !important; }
+/* v2.9.0: name row only - no more leaking font-size onto .u-av initials. */
+.s2-sugg.is-grid .s2-sugg-tap > b { font-size: 11.5px !important; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s2-sugg.is-grid .s2-sugg-tap > span:not(.u-av):not(.av-live) { font-size: 9.6px !important; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s2-sugg.is-grid .s2-sugg-tap .s2-vbadge { transform: scale(.84); }
+.s2-sugg.is-grid .s2-fbtn { min-height: 28px !important; padding: 0 12px !important; font-size: 11px !important; }
+
+/* ── 8 ─ Relogin restore gate (profile + playlists + chats) ─────────── */
+#moetify-restore {
+  position: fixed; inset: 0; z-index: 12000;
+  display: none; align-items: center; justify-content: center;
+  padding: 24px;
+  background: radial-gradient(120% 90% at 50% 18%, rgba(24, 20, 40, .96), rgba(4, 4, 8, .985));
+  color: #fff; text-align: center;
+}
+#moetify-restore.on { display: flex; }
+#moetify-restore .mr-card {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  max-width: 300px;
+}
+#moetify-restore .mr-logo svg { width: 56px; height: 56px; display: block; }
+#moetify-restore .mr-ring {
+  width: 34px; height: 34px; margin: 6px 0 2px; border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, .14);
+  border-top-color: #b79bff; border-right-color: #ff7ad9;
+  animation: mr-spin .8s linear infinite;
+}
+#moetify-restore b {
+  font-family: Unbounded, system-ui, sans-serif; font-weight: 800; font-size: 14px;
+  letter-spacing: .02em;
+  background: linear-gradient(92deg, #fff 10%, #ffd6f4 38%, #cdb8ff 64%, #fff 90%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+#moetify-restore span { font-size: 12px; color: rgba(255, 255, 255, .62); line-height: 1.45; }
+@keyframes mr-spin { to { transform: rotate(360deg); } }
+html.motion-off #moetify-restore .mr-ring,
+html.perf-extreme #moetify-restore .mr-ring { animation-duration: 2.4s; }
+
+/* ── 9 ─ Home load + scroll smoothness (v2.8.9) ────────────────────── */
+/* No per-card compositor layers, no content-visibility on images (both
+   caused blank tiles / jank on Android WebView). Just cheap paint rules. */
+#home-body > .sec .card { contain: layout style; }
+#home-body .rail { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+html.perf-smooth #viewport, html.perf-smooth #tab-view, html.perf-smooth #home-body {
+  -webkit-overflow-scrolling: touch;
+}
+/* Smooth: cards don't scale/fade their artwork while a finger is scrolling */
+html.perf-smooth #home-body .card .art img,
+html.perf-smooth #home-body .card .art::after { transition: none !important; }
+html.perf-smooth #home-body .card.focused .art img,
+html.perf-smooth #home-body .card:active .art img { transform: none !important; }
+html.perf-smooth #home-body .card .art::after { opacity: .22; }
+html.perf-smooth #home-body .skel { animation: none !important; }
+html.perf-smooth #home-body .feat-tile, html.perf-smooth #home-body .world-card,
+html.perf-smooth #home-body .glowmix-card { box-shadow: none !important; }

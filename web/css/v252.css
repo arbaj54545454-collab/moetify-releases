@@ -1,0 +1,231 @@
+/* MOETIFY v2.5.2 — home greeting, badges, covers, chat seek */
+
+/* ── greeting never clips ─────────────────────────────────────── */
+.hello h1 {
+  line-height: 1.16;
+  padding-bottom: .08em;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.hello h1 .accent-text {
+  display: inline;
+  padding: 0 .04em .06em 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ── verified / owner / developer badges ──────────────────────── */
+.s2-vbadge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 15px; height: 15px; margin-left: 4px; vertical-align: -2px; flex: none;
+  color: #1d9bf0;
+}
+.s2-vbadge.lg { width: 19px; height: 19px; vertical-align: -3px; }
+.s2-vbadge svg { width: 100%; height: 100%; display: block; }
+.s2-vbadge.owner { color: #f5c542; }
+.s2-vbadge.developer { color: #7c9cff; }
+.s2-bpills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.s2-bpill {
+  display: inline-flex; align-items: center; gap: 4px; height: 23px; padding: 0 9px;
+  border-radius: 999px; font-size: 10.5px; font-weight: 750; letter-spacing: .02em;
+  background: rgba(255, 255, 255, .08); color: #e4e4e7; border: 1px solid rgba(255, 255, 255, .12);
+}
+.s2-bpill svg { width: 12px; height: 12px; }
+.s2-bpill.verified { color: #7cc4ff; border-color: rgba(29, 155, 240, .4); background: rgba(29, 155, 240, .14); }
+.s2-bpill.owner { color: #ffd76a; border-color: rgba(245, 197, 66, .42); background: rgba(245, 197, 66, .13); }
+.s2-bpill.developer { color: #a9bcff; border-color: rgba(124, 156, 255, .42); background: rgba(124, 156, 255, .13); }
+
+/* secret code box in settings */
+.s2-codebox { display: flex; gap: 8px; align-items: center; padding: 0 10px; }
+.s2-codebox .s2-input { flex: 1 1 auto; min-width: 0; text-transform: uppercase; letter-spacing: .06em; font-size: 12.5px; }
+.s2-codebox .s2-btn { flex: none; }
+.s2-code-msg { margin: 6px 10px 0; font-size: 12px; font-weight: 600; line-height: 1.4; }
+.s2-code-msg.ok { color: #86efac; }
+.s2-code-msg.err { color: #fca5a5; }
+
+/* ── avatar styles p0–p15: painted on .u-av itself ─────────────
+   v230.css flattens every .u-av to grey and hides .u-av-bg. The preset
+   class lives on the root .u-av element, so the gradients must live
+   there too (higher specificity + !important, loaded after v230). */
+.u-av.s2-av.p0, .u-av.p0 { background: linear-gradient(145deg, #6c3fa8, #3c2069) !important; }
+.u-av.s2-av.p1, .u-av.p1 { background: linear-gradient(145deg, #257b9a, #123f57) !important; }
+.u-av.s2-av.p2, .u-av.p2 { background: linear-gradient(145deg, #b24a63, #642236) !important; }
+.u-av.s2-av.p3, .u-av.p3 { background: linear-gradient(145deg, #4f8a44, #244a20) !important; }
+.u-av.s2-av.p4, .u-av.p4 { background: linear-gradient(145deg, #b0792f, #5f3d12) !important; }
+.u-av.s2-av.p5, .u-av.p5 { background: linear-gradient(145deg, #5a6ea8, #2a3764) !important; }
+.u-av.s2-av.p6, .u-av.p6 { background: linear-gradient(145deg, #8f4b96, #4c2354) !important; }
+.u-av.s2-av.p7, .u-av.p7 { background: linear-gradient(145deg, #3a8f84, #18463f) !important; }
+.u-av.s2-av.p8, .u-av.p8 { background: conic-gradient(from 210deg at 70% 30%, #ff8fb1, #7c5cff, #26c6da, #ff8fb1) !important; }
+.u-av.s2-av.p9, .u-av.p9 { background: linear-gradient(135deg, #ff9966 0%, #ff5e62 50%, #7a1f3d 100%) !important; }
+.u-av.s2-av.p10, .u-av.p10 { background: radial-gradient(120% 120% at 25% 20%, #b8ffcf 0%, #1f9d6b 45%, #0b3d2c 100%) !important; }
+.u-av.s2-av.p11, .u-av.p11 { background: linear-gradient(160deg, #c9d6ff 0%, #6c7cff 48%, #2a2f8f 100%) !important; }
+.u-av.s2-av.p12, .u-av.p12 { background: linear-gradient(135deg, #2b2b33 0%, #6e6e7a 50%, #c7c7d1 100%) !important; }
+.u-av.s2-av.p13, .u-av.p13 { background: radial-gradient(120% 120% at 75% 25%, #ffe29a 0%, #ff8a3d 45%, #7a2d12 100%) !important; }
+.u-av.s2-av.p14, .u-av.p14 { background: linear-gradient(150deg, #ff5fa2 0%, #8a2be2 55%, #1b1035 100%) !important; }
+.u-av.s2-av.p15, .u-av.p15 { background: linear-gradient(135deg, #00c9a7 0%, #1f6feb 55%, #0a1f44 100%) !important; }
+.u-av.s2-av:not(.has-img) b { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
+
+/* ── cover styles g1–g8 (all clearly distinct, beat old overrides) */
+.ms-cover.g1, .s2-cover-sw.g1, .s2-cover.g1 {
+  background: radial-gradient(130% 150% at 15% 0%, #8f7bff 0%, #3b2a7a 42%, #0c0a18 100%) !important;
+}
+.ms-cover.g2, .s2-cover-sw.g2, .s2-cover.g2 {
+  background: radial-gradient(130% 150% at 85% 0%, #ff7a9c 0%, #7a1f44 44%, #150912 100%) !important;
+}
+.ms-cover.g3, .s2-cover-sw.g3, .s2-cover.g3 {
+  background: radial-gradient(130% 150% at 20% 100%, #35d0ba 0%, #12515a 46%, #071114 100%) !important;
+}
+.ms-cover.g4, .s2-cover-sw.g4, .s2-cover.g4 {
+  background: radial-gradient(130% 150% at 80% 20%, #ffc857 0%, #8a4b12 45%, #180f05 100%) !important;
+}
+.ms-cover.g5, .s2-cover-sw.g5, .s2-cover.g5 {
+  background: linear-gradient(120deg, #0f2027 0%, #2c5364 40%, #6dd5ed 75%, #f6f9ff 100%) !important;
+}
+.ms-cover.g6, .s2-cover-sw.g6, .s2-cover.g6 {
+  background: radial-gradient(120% 140% at 50% 120%, #ff4d6d 0%, #3d0a2e 46%, #09040c 100%) !important;
+}
+.ms-cover.g7, .s2-cover-sw.g7, .s2-cover.g7 {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 35%, #0f3460 65%, #e94560 100%) !important;
+}
+.ms-cover.g8, .s2-cover-sw.g8, .s2-cover.g8 {
+  background: radial-gradient(120% 140% at 30% 20%, #d4fc79 0%, #4f8a44 38%, #0d1f0c 100%) !important;
+}
+.ms-cover.g9, .s2-cover-sw.g9, .s2-cover.g9 {
+  background: radial-gradient(130% 150% at 50% 0%, #e0e7ff 0%, #4b5fbd 40%, #101426 100%) !important;
+}
+.s2-cover-sw.g1, .s2-cover-sw.g2, .s2-cover-sw.g3, .s2-cover-sw.g4,
+.s2-cover-sw.g5, .s2-cover-sw.g6, .s2-cover-sw.g7, .s2-cover-sw.g8,
+.s2-cover-sw.g9 {
+  background-size: cover; background-position: center;
+}
+
+/* ── v2.5.4 · cover swatch row: 9 in a wrapping grid, all visible ── */
+.s2-covers {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.s2-cover-sw {
+  width: 100%;
+  height: 42px;
+  flex: none;
+}
+
+/* ── v2.5.4 · avatar styles: wrap all 16 in a grid (no clipped strip) ── */
+.s2-presets {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 8px;
+  overflow: visible !important;
+  padding: 2px 0;
+}
+.s2-preset {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 4px 6px !important;
+  border: 1.5px solid rgba(255, 255, 255, .1) !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, .035) !important;
+  flex: none;
+  min-width: 0;
+}
+.s2-preset .u-av { flex: none; }
+.s2-preset em {
+  font-style: normal; font-size: 9px; font-weight: 650; letter-spacing: .02em;
+  color: rgba(244, 244, 245, .58); white-space: nowrap;
+}
+.s2-preset.on {
+  border-color: #f4f4f5 !important;
+  background: rgba(244, 244, 245, .1) !important;
+  box-shadow: 0 0 0 2px rgba(244, 244, 245, .22) !important;
+}
+.s2-preset.on em { color: #f4f4f5; }
+
+/* ── v2.5.4 · chat list rows get a visible border ── */
+.s2-chatlist .s2-chatrow {
+  border: 1px solid rgba(255, 255, 255, .11);
+  background: rgba(255, 255, 255, .028);
+  border-radius: 18px;
+}
+.s2-chatlist .s2-chatrow.unread {
+  border-color: rgba(244, 244, 245, .34);
+  background: linear-gradient(90deg, rgba(255, 255, 255, .095), rgba(255, 255, 255, .03));
+}
+.s2-chatlist .s2-chatrow:active { border-color: rgba(244, 244, 245, .32); }
+
+/* ── v2.5.4 · scroll smoothness: skip offscreen paint work in long views ── */
+.s2-prof, .s2-edit, .s2-thread, .s2-inbox { contain: layout style; }
+.s2-edit-sec { contain: layout style paint; }
+.s2-prof-sec, .s2-mrow, .s2-chatrow { contain: layout style; }
+.s2-panel.is-profile .s2-body,
+.s2-panel.is-editprofile .s2-body {
+  overflow-anchor: none;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+.s2-panel.is-profile *, .s2-panel.is-editprofile *,
+.s2-panel.is-thread * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* profile header: paint once, no compositing on scroll */
+.s2-prof > .ms-cover, .s2-prof .s2-cover { transform: translateZ(0); }
+/* edit profile: simpler static gradients, cheaper than layered rgba stacks */
+.s2-edit-sec {
+  background: linear-gradient(170deg, #101013, #0a0a0d) !important;
+  border-color: rgba(255, 255, 255, .08) !important;
+}
+.s2-edit .s2-input { background: #121216 !important; }
+.s2-prof-avwrap { box-shadow: none !important; }
+.s2-edit-avrow .u-av { box-shadow: none !important; }
+
+/* ── chat: song seek / length control ─────────────────────────── */
+.s2-mtrack { display: flex; flex-direction: column; gap: 2px; max-width: 268px; min-width: 214px; margin: 2px 0 4px; }
+.s2-mtrack .s2-track { margin: 0 !important; width: 100%; box-sizing: border-box; }
+.s2-mseek {
+  display: flex; align-items: center; gap: 8px; padding: 5px 8px 3px;
+  border-radius: 12px; cursor: pointer; touch-action: none; user-select: none;
+  -webkit-user-select: none; outline: none;
+}
+.s2-mseek:focus-visible { box-shadow: 0 0 0 2px rgba(244, 244, 245, .5); }
+.s2-mseek-rail {
+  position: relative; flex: 1 1 auto; height: 18px; display: flex; align-items: center;
+}
+.s2-mseek-rail::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px;
+  border-radius: 999px; background: rgba(255, 255, 255, .18);
+}
+.s2-mseek-fill {
+  position: absolute; left: 0; top: 50%; height: 4px; margin-top: -2px; width: 0%;
+  border-radius: 999px; background: linear-gradient(90deg, #f4f4f5, #a1a1aa);
+}
+.s2-mseek-knob {
+  position: absolute; top: 50%; left: 0%; width: 12px; height: 12px; margin: -6px 0 0 -6px;
+  border-radius: 50%; background: #f4f4f5; box-shadow: 0 1px 6px rgba(0, 0, 0, .6);
+  transition: transform .12s ease;
+}
+.s2-mseek:active .s2-mseek-knob, .s2-mtrack.seek-drag .s2-mseek-knob { transform: scale(1.25); }
+.s2-mseek-t { flex: none; font-size: 10px; font-variant-numeric: tabular-nums; color: rgba(244, 244, 245, .6); white-space: nowrap; }
+.s2-mrow.mine .s2-mseek-t { color: rgba(9, 9, 11, .62); }
+.s2-mrow.mine .s2-mseek-rail::before { background: rgba(9, 9, 11, .18); }
+.s2-mrow.mine .s2-mseek-fill { background: linear-gradient(90deg, #18181b, #3f3f46); }
+.s2-mrow.mine .s2-mseek-knob { background: #18181b; box-shadow: 0 1px 4px rgba(255, 255, 255, .35); }
+.s2-mtrack.on .s2-mseek-t { color: #f4f4f5; }
+.s2-mrow.mine .s2-mtrack.on .s2-mseek-t { color: #09090b; }
+
+/* ── v2.5.7 · placeholder for pre-2.5.7 local-file media ─────────── */
+.s2-postmedia.s2-medlegacy,
+.s2-mmedlegacy {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 12px; border-radius: 16px;
+  background: rgba(255, 255, 255, .045);
+  border: 1px dashed rgba(255, 255, 255, .16);
+  color: rgba(244, 244, 245, .6);
+  font-size: 11.5px; line-height: 1.35; text-align: center;
+}
+.s2-postmedia.s2-medlegacy svg,
+.s2-mmedlegacy svg { flex: none; opacity: .8; }
+.s2-mmedlegacy { margin: 4px 0 2px; max-width: 250px; }

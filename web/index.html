@@ -1,24 +1,236 @@
 <!doctype html>
-<html lang="en" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="./icon-192.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#050506" />
-    <meta name="description" content="Moetify — your music. Your people. One glass house." />
-    <title>Moetify</title>
-    <style>
-      html, body { background: #050506; color: #fafafa; margin: 0; }
-      #boot { position: fixed; inset: 0; display: grid; place-items: center; background: #050506; z-index: 9999; transition: opacity .35s ease; }
-      #boot .ring { width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(255,255,255,.1); border-top-color: #f4f4f5; animation: spin 0.9s linear infinite; }
-      #boot .mark { position: absolute; font: 600 12px/1 system-ui, sans-serif; letter-spacing: .34em; color: rgba(255,255,255,.45); margin-top: 96px; }
-      @keyframes spin { to { transform: rotate(360deg); } }
-    </style>
-    <script defer src="./app.js"></script>
-    <link rel="stylesheet" crossorigin href="./app.css">
-  </head>
-  <body class="bg-[#050506] text-zinc-100 antialiased">
-    <div id="root"></div>
-    <div id="boot"><div class="ring"></div><div class="mark">MOETIFY</div></div>
-  </body>
+<html lang="en" data-theme="mono">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#050508">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>MOETIFY</title>
+  <script>
+    (function () {
+      if (window.moetifyShell) return;
+      try {
+        var q = new URLSearchParams(location.search);
+        var eng = q.get('engine');
+        if (eng) localStorage.setItem('moetify.engine', eng.replace(/\/+$/, ''));
+        else if (!localStorage.getItem('moetify.engine')) {
+          var local = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && location.port === '8765';
+          if (!local) localStorage.setItem('moetify.engine', 'http://127.0.0.1:8765');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/player.css">
+  <link rel="stylesheet" href="css/mono.css">
+  <link rel="stylesheet" href="css/extras.css">
+  <link rel="stylesheet" href="css/launchfilm.css">
+  <link rel="stylesheet" href="css/perf.css">
+  <link rel="stylesheet" href="css/v159.css">
+  <link rel="stylesheet" href="css/v160.css">
+  <link rel="stylesheet" href="css/v161.css">
+  <link rel="stylesheet" href="css/social.css">
+  <link rel="stylesheet" href="css/ig.css">
+  <link rel="stylesheet" href="css/v200.css">
+  <link rel="stylesheet" href="css/v210.css">
+  <link rel="stylesheet" href="css/v220.css">
+  <link rel="stylesheet" href="css/v230.css">
+  <link rel="stylesheet" href="css/v240.css">
+  <link rel="stylesheet" href="css/v252.css">
+  <link rel="stylesheet" href="css/v258.css">
+  <link rel="stylesheet" href="css/v270.css">
+  <link rel="stylesheet" href="css/v272.css">
+  <link rel="stylesheet" href="css/v273.css">
+  <link rel="stylesheet" href="css/v280.css">
+  <link rel="stylesheet" href="css/v281.css">
+  <link rel="stylesheet" href="css/v282.css">
+  <link rel="stylesheet" href="css/v283.css">
+  <link rel="stylesheet" href="css/v284.css">
+  <link rel="stylesheet" href="css/v285.css">
+  <link rel="stylesheet" href="css/v286.css">
+  <link rel="stylesheet" href="css/v287.css">
+  <link rel="stylesheet" href="css/v288.css">
+<link rel="stylesheet" href="css/v289.css">
+<link rel="stylesheet" href="css/v2810.css">
+<link rel="stylesheet" href="css/v2811.css">
+<link rel="stylesheet" href="css/v2813.css">
+<link rel="stylesheet" href="css/v290.css">
+<link rel="stylesheet" href="css/v291.css">
+ <link rel="stylesheet" href="css/ai2.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/v301.css">
+  <link rel="stylesheet" href="css/ai3.css">
+  <link rel="stylesheet" href="css/onboarding.css">
+<link rel="stylesheet" href="css/v314.css">
+</head>
+<body>
+
+  <!-- logo gradients: inline so the splash badge paints on the very first frame -->
+  <svg id="m-defs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="mBg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#d4d4d8"/><stop offset=".2" stop-color="#8a8a95"/>
+        <stop offset=".46" stop-color="#3a3a44"/><stop offset=".72" stop-color="#121216"/>
+        <stop offset="1" stop-color="#2a2a33"/>
+      </linearGradient>
+      <linearGradient id="mInk" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"/><stop offset=".58" stop-color="#f4f4f5"/>
+        <stop offset="1" stop-color="#d4d4d8"/>
+      </linearGradient>
+      <linearGradient id="mRim" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#000000" stop-opacity=".96"/><stop offset=".42" stop-color="#000000" stop-opacity=".78"/>
+        <stop offset=".72" stop-color="#000000" stop-opacity=".88"/><stop offset="1" stop-color="#000000" stop-opacity=".96"/>
+      </linearGradient>
+      <radialGradient id="mGloss" cx=".32" cy=".2" r=".7">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".08"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="mShade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset=".45" stop-color="#05050c" stop-opacity="0"/><stop offset="1" stop-color="#05050c" stop-opacity=".5"/>
+      </linearGradient>
+      <clipPath id="mClip"><circle cx="100" cy="100" r="88"/></clipPath>
+    </defs>
+  </svg>
+
+  <!-- ══════════ ambient light field ══════════ -->
+  <div id="ambient" aria-hidden="true">
+    <div class="bg-base"></div>
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="bg-grain"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <!-- ══════════ the app ══════════ -->
+  <div id="app">
+    <main id="viewport">
+      <section id="tab-view" class="tab-view"></section>
+    </main>
+
+    <section id="detail-view" class="detail-view" aria-hidden="true"></section>
+
+    <div id="dock">
+      <div id="mini-player"></div>
+      <nav id="tabbar" aria-label="Main navigation"></nav>
+    </div>
+  </div>
+
+  <!-- ══════════ overlays ══════════ -->
+  <div id="sheet-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <canvas id="trail" aria-hidden="true"></canvas>
+
+  <!-- ══════════ splash / opening ceremony ══════════ -->
+  <div id="splash" aria-hidden="true">
+    <div class="splash-bg"></div>
+    <div class="splash-beams"><i></i><i></i><i></i></div>
+    <div class="splash-stage">
+      <div class="splash-logo-wrap">
+        <span class="splash-ring r1"></span>
+        <span class="splash-ring r2"></span>
+        <div class="splash-logo" id="splashLogo"><svg class="m-logo" width="188" height="188" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MOETIFY">
+          <circle cx="100" cy="100" r="94" fill="#0b0b16" opacity=".55"/>
+          <circle cx="100" cy="100" r="90" fill="url(#mBg)"/>
+          <g clip-path="url(#mClip)">
+            <rect x="0" y="0" width="200" height="200" fill="url(#mShade)"/>
+            <rect x="8" y="121" width="184" height="3.4" rx="1.7" fill="#07070f" opacity=".72"/>
+            <rect x="14" y="130.6" width="172" height="5.4" rx="2.7" fill="#07070f" opacity=".74"/>
+            <rect x="22" y="141.5" width="156" height="7.6" rx="3.8" fill="#07070f" opacity=".76"/>
+            <rect x="34" y="154" width="132" height="10.5" rx="5.2" fill="#07070f" opacity=".78"/>
+            <circle cx="100" cy="100" r="88" fill="url(#mGloss)"/>
+            <ellipse cx="100" cy="152" rx="66" ry="30" fill="#ffffff" opacity=".09"/>
+          </g>
+          <path d="M61 127V85.5C61 74.5 74 70 81.5 80L100 104.5 118.5 80C126 70 139 74.5 139 85.5V127" stroke="#080812" stroke-opacity=".34" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 2.6)"/>
+          <path d="M61 127V85.5C61 74.5 74 70 81.5 80L100 104.5 118.5 80C126 70 139 74.5 139 85.5V127" stroke="url(#mInk)" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M66.5 89V83C66.5 79.2 71 77.6 73.8 81.2L76.5 84.8" stroke="#ffffff" stroke-opacity=".9" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M38 86A74 74 0 0 1 118 29.5" stroke="#000000" stroke-opacity=".92" stroke-width="5" stroke-linecap="round"/>
+          <path d="M162 74a76 76 0 0 1 4 40" stroke="#000000" stroke-opacity=".8" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="88.8" stroke="url(#mRim)" stroke-width="3.4"/>
+          <circle cx="100" cy="100" r="79" stroke="#ffffff" stroke-opacity=".12" stroke-width="1"/>
+          <path d="M153 44l2.3 6 6 2.3-6 2.3-2.3 6-2.3-6-6-2.3 6-2.3 2.3-6z" fill="#ffffff" opacity=".92"/>
+          <path d="M45 134l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4 1.4-3.6z" fill="#ffffff" opacity=".7"/>
+          <circle cx="150" cy="112" r="2.2" fill="#ffffff" opacity=".7"/>
+          <circle cx="54" cy="58" r="1.8" fill="#ffffff" opacity=".6"/>
+        </svg></div>
+        <span class="splash-glint"></span>
+      </div>
+      <div class="splash-word" id="splashWord" aria-label="MOETIFY"><span class="ltr" style="--i:0">M</span><span class="ltr" style="--i:1">O</span><span class="ltr" style="--i:2">E</span><span class="ltr" style="--i:3">T</span><span class="ltr" style="--i:4">I</span><span class="ltr" style="--i:5">F</span><span class="ltr" style="--i:6">Y</span></div>
+      <div class="splash-tag">FEEL EVERY FREQUENCY</div>
+    </div>
+    <div class="splash-foot">
+      <div class="splash-bar"><i></i></div>
+      <div class="splash-skip">tap to skip</div>
+    </div>
+  </div>
+
+  <!-- ══════════ closing curtain ══════════ -->
+  <div id="closing" aria-hidden="true">
+    <div class="closing-inner">
+      <div class="closing-logo" id="closingLogo"></div>
+      <div class="closing-word">MOETIFY</div>
+    </div>
+  </div>
+
+  <!-- ══════════ scripts ══════════ -->
+  <script src="js/util.js"></script>
+  <script src="js/worlddata.js"></script>
+  <script src="js/device.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/playerui.js"></script>
+  <script src="js/sheets.js"></script>
+  <script src="js/features.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/launchfilm.js"></script>
+  <script src="js/v160.js"></script>
+  <script src="js/v161.js"></script>
+  <script src="js/vendor/firebase-app-compat.js"></script>
+<script src="js/vendor/firebase-auth-compat.js"></script>
+<script src="js/vendor/firebase-database-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/firebase-cloud.js"></script>
+<script src="js/social-auth.js"></script>
+  <script src="js/cloud-live.js"></script>
+  <script src="js/seed-tracks.js"></script>
+  <script src="js/emoji-data.js"></script>
+  <script src="js/profilethemes.js"></script>
+  <script src="js/mediaeditor.js"></script>
+  <script src="js/social.js"></script>
+  <script src="js/admin-cloud.js"></script>
+  <script src="js/admin-core.js"></script>
+  <script src="js/admin-data.js"></script>
+  <script src="js/admin-popups.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/v200.js"></script>
+  <script src="js/v270.js"></script>
+  <script src="js/v272.js"></script>
+  <script src="js/v280.js"></script>
+  <script src="js/v281.js"></script>
+<script src="js/v283.js"></script>
+<script src="js/v284.js"></script>
+<script src="js/v285.js"></script>
+<script src="js/ai2.js"></script>
+<script src="js/god.js"></script>
+<script src="js/swipe.js"></script>
+<script src="js/v300.js"></script>
+  <script src="js/v301.js"></script>
+  <script src="js/ai/taste-profile.js"></script>
+  <script src="js/ai/meme-helper.js"></script>
+  <script src="js/ai/gemini-tools.js"></script>
+  <script src="js/ai/action-registry.js"></script>
+  <script src="js/ai/agent-service.js"></script>
+  <script src="js/ai/ai-assistant-sheet.js"></script>
+  <script src="js/onboarding.js"></script>
+<link rel="stylesheet" href="css/desktop-shell.css">
+<script src="js/desktop-shell.js"></script>
+</body>
 </html>

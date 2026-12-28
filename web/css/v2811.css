@@ -1,0 +1,289 @@
+/* ==========================================================================
+   MOETIFY v2.8.12 - v2811.css
+   1. premium MOETIFY AI orb logo
+   2. one shared mini player with a thicker, draggable seek rail
+   3. dock/tabbar morphs into Social icons while Social is open
+   Loaded after v2810.css so it wins the cascade.
+   ========================================================================== */
+
+/* ---- 1. MOETIFY AI orb logo ------------------------------------------- */
+.icon-btn.ai-btn {
+  position: relative;
+  width: 38px; height: 38px; min-width: 38px;
+  border-radius: 50% !important;
+  display: inline-grid; place-items: center;
+  color: #f8fafc;
+  background:
+    radial-gradient(120% 120% at 30% 16%, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, .08) 30%, rgba(255, 255, 255, 0) 52%),
+    conic-gradient(from 215deg at 50% 50%, #0b1026 0deg, #2743a8 78deg, #7c5cff 150deg, #c084fc 200deg, #38bdf8 262deg, #0b1026 360deg) !important;
+  border: 0 !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .22),
+    inset 0 1px 1px rgba(255, 255, 255, .5),
+    inset 0 -3px 8px rgba(4, 6, 20, .65),
+    0 8px 20px -8px rgba(99, 102, 241, .75),
+    0 0 18px -6px rgba(56, 189, 248, .45) !important;
+  overflow: visible;
+  isolation: isolate;
+  transition: transform .32s var(--spring, cubic-bezier(.22, 1.2, .36, 1)), box-shadow .3s ease;
+}
+.icon-btn.ai-btn::before {
+  content: '';
+  position: absolute; inset: 2px; border-radius: 50%;
+  background:
+    radial-gradient(90% 90% at 32% 22%, rgba(255, 255, 255, .36), rgba(255, 255, 255, .04) 42%, rgba(4, 6, 16, .72) 100%);
+  pointer-events: none; z-index: 0; filter: none;
+  opacity: 1;
+  animation: none !important;
+}
+.icon-btn.ai-btn::after {
+  content: '';
+  display: block !important;
+  position: absolute; inset: -4px; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(124, 92, 255, .0), rgba(124, 92, 255, .55), rgba(56, 189, 248, .55), rgba(192, 132, 252, .5), rgba(124, 92, 255, 0));
+  filter: blur(7px); opacity: .55; z-index: -1; pointer-events: none;
+  animation: aiOrbHalo 6s linear infinite;
+}
+.icon-btn.ai-btn svg {
+  position: relative; z-index: 1;
+  width: 21px; height: 21px;
+  color: #ffffff !important;
+  filter: drop-shadow(0 1px 3px rgba(4, 6, 20, .65));
+}
+.icon-btn.ai-btn:active { transform: scale(.92); }
+@keyframes aiOrbHalo { to { transform: rotate(360deg); } }
+html.motion-off .icon-btn.ai-btn::after,
+html.perf-smooth:not(.motion-off):not(.perf-extreme) .icon-btn.ai-btn::after,
+.motion-off .icon-btn.ai-btn::after { animation: none !important; filter: none; opacity: .35; }
+html.saver-on .icon-btn.ai-btn::after { animation: none !important; }
+
+/* ---- 2. shared mini player + thicker seek rail ------------------------ */
+#mini-player .m-prog {
+  position: absolute; left: 14px; right: 14px; bottom: 3px;
+  height: 5px; border-radius: 999px;
+  background: rgba(255, 255, 255, .16);
+  overflow: visible;
+  touch-action: none;
+  cursor: pointer;
+}
+/* generous invisible hit area so a finger can grab the rail easily */
+#mini-player .m-prog::before {
+  content: ''; position: absolute; left: -10px; right: -10px; top: -14px; bottom: -10px;
+}
+#mini-player .m-prog i {
+  display: block; height: 100%; width: 100%; border-radius: 999px;
+  transform-origin: left center; transform: scaleX(0);
+  /* v2.9.2: progress fill follows the UI theme accent, never a fixed blue */
+  background: linear-gradient(90deg, rgba(var(--a2-rgb), .55) 0%, var(--a2) 30%, var(--a1) 78%, #ffffff 100%);
+  box-shadow: 0 0 10px rgba(var(--a2-rgb), .6);
+  pointer-events: none;
+}
+#mini-player .m-prog b {
+  position: absolute; top: 50%; left: 0;
+  width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: var(--a1);
+  box-shadow: 0 0 0 2px rgba(var(--a2-rgb), .45), 0 2px 8px rgba(0, 0, 0, .55);
+  pointer-events: none;
+  transition: transform .18s ease;
+  transform: scale(.8);
+}
+#mini-player .m-prog:active b, #mini-player .m-prog.dragging b { transform: scale(1.15); }
+#mini-player .m-prog.dragging i { box-shadow: 0 0 16px rgba(var(--a2-rgb), .9); }
+#mini-player { padding-bottom: 5px; }
+#mini-player .m-art { margin-bottom: 0; }
+
+/* Social uses the same single #mini-player node inside the dock -
+   the old in-panel copy and in-panel nav are retired so there is nothing
+   to rebuild or duplicate. */
+#s2-mini, #social-root .s2-mini { display: none !important; }
+#social-root .s2-nav, html.s2-open .s2-foot .s2-nav { display: none !important; }
+html.s2-open #mini-player:not(.hidden) { display: flex !important; }
+html.s2-open #dock { z-index: 170; }
+
+/* the Social panel leaves room for dock + mini player (when present) */
+html.s2-open .s2-body {
+  padding-bottom: calc(var(--sab) + 12px + var(--tabbar-h) + 22px);
+}
+html.s2-open.has-mini .s2-body {
+  padding-bottom: calc(var(--sab) + 12px + var(--tabbar-h) + var(--dock-gap) + var(--mini-h) + 26px);
+}
+/* chat thread: dock hides, composer keeps the bottom */
+html.s2-in-thread #dock { display: none !important; }
+html.s2-open.s2-onb-open #dock { display: none !important; }
+/* sheets + viewer sit above the dock; Now Playing sits above everything */
+html.s2-open .s2-sheetwrap { z-index: 186; }
+html.s2-open .s2-viewerwrap { z-index: 188; }
+html.s2-open .np, html.s2-open .np.open { z-index: 200; }
+
+/* ---- 3. tabbar morphs to Social icons --------------------------------- */
+#tabbar { transition: background .28s ease, border-color .28s ease, box-shadow .28s ease; }
+#tabbar .tab .tico { position: relative; }
+#tabbar .tab.tab-morph .tico { animation: tabIcoIn .36s cubic-bezier(.22, 1.25, .36, 1) both; }
+#tabbar .tab.tab-morph:nth-child(2) .tico { animation-delay: .025s; }
+#tabbar .tab.tab-morph:nth-child(3) .tico { animation-delay: .05s; }
+#tabbar .tab.tab-morph:nth-child(4) .tico { animation-delay: .075s; }
+#tabbar .tab.tab-morph:nth-child(5) .tico { animation-delay: .1s; }
+@keyframes tabIcoIn {
+  0% { opacity: 0; transform: translateY(5px) scale(.72) rotate(-8deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+#tabbar .tab.tab-morph .tlbl { animation: tabLblIn .28s ease both; }
+@keyframes tabLblIn {
+  0% { opacity: 0; transform: translateY(3px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+/* Social create button: same dock, silver pill centre.
+   v2.9.0: the plus glyph was 21px (thin, ~12px of ink) while the pill was
+   38x30 - the hidden label still reserved 12px below it, so the pill rode
+   5px high and the + read small. Glyph is now 28px, label takes no space,
+   pill 40x32 centred on the same axis as the other four icons. */
+#tabbar.social-bar .tab[data-s2tab="plus"] .tico {
+  width: 40px; height: 32px; border-radius: 12px;
+  background: linear-gradient(150deg, #fbfbfc, #c4c4cc 70%, #a1a1aa);
+  color: #09090b;
+  box-shadow: 0 6px 16px -6px rgba(244, 244, 245, .55), inset 0 1px 0 rgba(255, 255, 255, .85);
+  /* v2.9.0: siblings are icon (22) + gap (2) + label (9.5) centred in the
+     50px tab; with the label hidden the 32px pill centres 6px lower. Reserve
+     matching space underneath so the pill rides the same optical axis. */
+  margin-bottom: 12px;
+}
+#tabbar.social-bar .tab[data-s2tab="plus"] .tico svg { display: block; width: 28px; height: 28px; color: #09090b !important; filter: none !important; }
+#tabbar.social-bar .tab[data-s2tab="plus"] .tico svg path { stroke-width: 2.15; }
+#tabbar.social-bar .tab[data-s2tab="plus"].on {
+  background: transparent; box-shadow: none; text-shadow: none;
+}
+#tabbar.social-bar .tab[data-s2tab="plus"] .tlbl { display: none; }
+#tabbar .tab .tab-badge {
+  position: absolute; top: -3px; right: -8px; min-width: 15px; height: 15px; padding: 0 4px;
+  border-radius: 999px; background: #f4f4f5; color: #09090b;
+  font-size: 8.5px; font-weight: 800; letter-spacing: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+html.motion-off #tabbar .tab.tab-morph .tico,
+html.motion-off #tabbar .tab.tab-morph .tlbl { animation: none !important; }
+
+/* ---- 4. blue seen ticks (was green) ------------------------------------ */
+.s2-chatrow-txt .s2-tick.seen,
+html[data-theme] .s2-root .s2-chatrow-txt .s2-tick.seen,
+html[data-theme] .s2-root .s2-tick.seen {
+  color: #60a5fa !important;
+  filter: drop-shadow(0 0 5px rgba(59, 130, 246, .55)) !important;
+}
+html[data-theme] .s2-root .s2-mrow.mine .s2-tick.seen,
+html[data-theme] .s2-mrow.mine .s2-tick.seen,
+.s2-mrow.mine .s2-tick.seen {
+  color: #1d4ed8 !important;
+  filter: drop-shadow(0 0 3px rgba(37, 99, 235, .35)) !important;
+}
+html.motion-off .s2-tick.seen { animation: none !important; }
+
+/* ---- 5. Home "People to follow": no clipping, boxes inside the card ----- */
+.s2-sugg.is-grid .s2-sugg-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  align-items: stretch;
+  overflow: visible !important;
+}
+.s2-sugg.is-grid .s2-sugg-card {
+  box-sizing: border-box;
+  width: auto !important; min-width: 0 !important; flex: initial !important;
+  aspect-ratio: auto !important;
+  height: auto !important; min-height: 150px;
+  padding: 12px 7px 10px !important;
+  border-radius: 18px !important;
+  gap: 6px !important;
+  justify-content: flex-start !important;
+  overflow: visible !important;
+  text-align: center;
+}
+.s2-sugg.is-grid .s2-sugg-tap {
+  width: 100%; min-width: 0; max-width: 100%;
+  padding: 0 !important; gap: 4px !important;
+  flex-direction: column; align-items: center; justify-content: flex-start;
+  text-align: center;
+}
+.s2-sugg.is-grid .s2-sugg-tap .u-av,
+.s2-sugg.is-grid .s2-sugg-tap .s2-av {
+  width: 48px !important; height: 48px !important; font-size: 15px !important;
+  flex: none;
+}
+/* v2.9.0: only the name row - the bare `b` / `> span` variants also matched
+   the avatar initials and .u-av wrapper (display:block pushed PR/QV to the top). */
+.s2-sugg.is-grid .s2-sugg-tap > b {
+  display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+  max-width: 100%; min-width: 0;
+  font-size: 12px !important; line-height: 1.25;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-align: center;
+}
+.s2-sugg.is-grid .s2-sugg-tap > b .s2-vbadge { flex: none; transform: scale(.8); transform-origin: center; }
+.s2-sugg.is-grid .s2-sugg-tap > span:not(.u-av):not(.av-live) {
+  display: block; max-width: 100%; min-width: 0;
+  font-size: 10px !important; line-height: 1.25;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-align: center;
+}
+/* follow button: full pill inside the card with clear breathing room */
+.s2-sugg.is-grid .s2-fbtn,
+.s2-sugg.is-grid .s2-fbtn.sm {
+  box-sizing: border-box;
+  flex: none;
+  margin: auto 0 0 !important;
+  width: 100%; max-width: 96px;
+  min-height: 30px !important;
+  padding: 0 12px !important;
+  font-size: 11px !important;
+  line-height: 1;
+  border-radius: 999px;
+  white-space: nowrap;
+  align-self: center;
+}
+.s2-sugg.is-grid .s2-fbtn svg { width: 13px; height: 13px; flex: none; }
+@media (min-width: 560px) {
+  .s2-sugg.is-grid .s2-sugg-row { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .s2-sugg.is-grid .s2-sugg-card { min-height: 156px; }
+}
+
+/* ---- 6. emoji sticker: one-shot send pop, then still ------------------- */
+@keyframes s2-emoji-pop-once {
+  0%   { transform: scale(.45); opacity: .3; }
+  58%  { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.s2-mtxt .s2-emoji.s2-emoji-pop {
+  animation: s2-emoji-pop-once .42s cubic-bezier(.2, .9, .25, 1) both;
+  transform-origin: center;
+}
+html.motion-off .s2-mtxt .s2-emoji.s2-emoji-pop,
+html.perf-extreme .s2-mtxt .s2-emoji.s2-emoji-pop { animation: none !important; }
+
+/* ---- 7. Smooth mode: MOETIFY wordmark shine pauses in Social only ------- */
+/* The app's own header keeps its silver sweep while the app is on screen. */
+html.perf-smooth:not(.motion-off):not(.perf-extreme):not(.saver-on):not(.battery-saver):not(.s2-open) .brand .b-moet {
+  animation: s2-moet-shimmer 5.5s linear infinite !important;
+}
+/* Social open: the app header (underneath) and Social's own wordmark hold still. */
+html.s2-open .brand .b-moet,
+html.perf-smooth.s2-open .brand .b-moet,
+html.perf-smooth #social-root .s2-brand-moet,
+html.perf-smooth #social-root .s2-brand-word em,
+html.perf-smooth #social-root .s2-top-thread .s2-th-brand {
+  animation: none !important;
+  background-position: 40% 0 !important;
+}
+html.perf-smooth #social-root .s2-brand-moet,
+html.perf-smooth #social-root .s2-top-thread .s2-th-brand { filter: none !important; }
+
+/* ---- 8. Social smoothness: less per-frame work -------------------------- */
+#social-root .s2-body { overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+html.s2-open #social-root .s2-chatlist > .s2-chatrow,
+html.s2-open #social-root .s2-prow {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 76px;
+}
+html.perf-smooth #social-root .s2-posts > .s2-post { contain-intrinsic-size: auto 400px; }
+/* long-press / tap: never wait on a 300ms gesture or a text selection */
+#social-root .s2-sugg-card, #social-root .s2-sugg-tap, #social-root .s2-fbtn,
+#social-root .s2-chatrow, #social-root .s2-chatrow-tap, #social-root .s2-send { touch-action: manipulation; }

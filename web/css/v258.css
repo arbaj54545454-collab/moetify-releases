@@ -1,0 +1,285 @@
+/* ══════════════════════════════════════════════════════════════════════
+   MOETIFY v2.5.8 · v258.css — calm opening + whole-app smoothness pass
+   Loaded last. Wins over every earlier sheet.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── 1 · opening ceremony ───────────────────────────────────────────
+   v2.7: v1.6 animated splash is back for every listener. The calm/static
+   variant and the retired idle animations now live ONLY under
+   html.perf-smooth / html.perf-extreme (see v270.css). */
+
+/* v16 shine sweep stays retired */
+.v16-shine { display: none !important; }
+
+/* ── 2 · idle decorative animations ──────────────────────────────────
+   Reduced-motion cleanup is scoped to Smooth / Extreme in v270.css. */
+
+/* ── 3 · scroll feel ────────────────────────────────────────────────── */
+#viewport, #detail-view, .s2-body, .sheet-body, .sheet-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+#viewport { touch-action: pan-y; }
+/* v2.6.0: `.page` must not be a layout/style containment boundary — with
+   one the first mount pays a full subtree relayout (~950ms at 4x on
+   Library); rows and rails keep their own containment. */
+#tab-view .page { contain: none; }
+.rail { contain: layout style paint; }
+.card, .trow { contain: layout style; }
+
+/* lyric shine animates background-position (paint every frame) — hold it
+   static; the active line still reads clearly via color + scale. */
+.np .np-lyrics .lyr-line.lyr-now,
+.np .np-lyrics .lyr-line.active,
+html.perf-smooth .np .np-lyrics .lyr-line.active,
+html.perf-extreme .np .np-lyrics .lyr-line.active {
+  animation: v2LyricIn .42s cubic-bezier(.2, .92, .24, 1) both !important;
+  background-position: 40% 0 !important;
+  will-change: auto !important;
+}
+.lyr-line, .np-lyrics-inner { will-change: auto !important; }
+
+/* page / card entrance: quick opacity only, no slide repaints */
+@keyframes v258PageIn { from { opacity: .001; } to { opacity: 1; } }
+.tab-view .page.page-in { animation: v258PageIn .16s ease-out both !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  #splash { transition: none !important; }
+  .tab-view .page.page-in { animation: none !important; }
+}
+
+/* ── 4 · long-chat windowing ────────────────────────────────────────── */
+.s2-earlier {
+  display: block; margin: 4px auto 12px; padding: 7px 14px;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .05); color: rgba(244, 244, 245, .78);
+  font-size: 11.5px; font-weight: 600; letter-spacing: .01em;
+}
+.s2-earlier:active { background: rgba(255, 255, 255, .1); }
+
+/* ══════════════════════════════════════════════════════════════════════
+   v2.5.9 · Social menus aligned to the main app sheet, chat smoothness,
+   block / private cards
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* 1 · Social sheets now use the exact main-app sheet geometry:
+   full-width bottom sheet (max 560px, centered), flush bottom, 32px top
+   radius only, 1px top border, no side/bottom border, no float margins,
+   same graphite gradient + safe-area padding. */
+.s2-sheetwrap {
+  align-items: flex-end !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  background: rgba(2, 2, 6, .62) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+.s2-sheet-card {
+  width: 100% !important; max-width: 560px !important;
+  margin: 0 auto !important;
+  padding: 8px 16px calc(env(safe-area-inset-bottom, 0px) + 12px) !important;
+  border-radius: 32px 32px 0 0 !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, .16) !important;
+  background: linear-gradient(180deg, rgba(30, 30, 36, .985) 0%, rgba(13, 13, 16, .995) 46%, rgba(8, 8, 10, 1) 100%) !important;
+  box-shadow: 0 -32px 90px -24px rgba(0, 0, 0, .92), inset 0 1px 0 rgba(255, 255, 255, .16) !important;
+  max-height: 89dvh !important;
+  overscroll-behavior: contain;
+  animation: none !important;
+}
+/* the real handle element, styled exactly like the Home app's .sheet .grab */
+.s2-sheet-card > .s2-sheet-handle {
+  display: block !important; flex: none;
+  width: 40px !important; height: 4.5px !important; border-radius: 5px !important;
+  background: rgba(255, 255, 255, .28) !important;
+  margin: 10px auto 2px !important;
+}
+.s2-sheet-head { padding: 8px 4px 10px !important; margin: 0 !important; }
+.s2-sheet-head b { font-size: 19px !important; font-weight: 650 !important; letter-spacing: -.015em !important; }
+.s2-sheet-head .s2-ib { width: 34px !important; height: 34px !important; border-radius: 50% !important; background: rgba(255, 255, 255, .08) !important; }
+/* Home app menu rows are plain rows separated by hairlines, no outer box */
+.s2-sheet-list { border: 0 !important; border-radius: 0 !important; background: transparent !important; overflow: visible !important; }
+.s2-sheet-list .s2-sl + .s2-sl, .s2-sheet-list .s2-fwrow + .s2-fwrow { border-top: 1px solid rgba(255, 255, 255, .055); }
+.s2-sheet-list .s2-sl { border-radius: 0 !important; }
+.s2-sheet-sub { margin: 14px 4px 4px !important; }
+.s2-sheet-cancel { margin-top: 10px !important; height: 48px !important; border-radius: 16px !important; border: 1px solid rgba(255, 255, 255, .09) !important; }
+
+/* 2 · Social root / panel: flat graphite, zero blur, zero panel-wide shadows */
+.s2-root, .s2-panel {
+  background: linear-gradient(180deg, #0a0a0d 0%, #060608 48%, #08080b 100%) !important;
+  box-shadow: none !important;
+}
+.s2-root { transition: opacity .14s ease, visibility 0s linear .14s !important; }
+.s2-root.on { transition: opacity .14s ease !important; }
+.s2-top, .s2-foot, .s2-nav { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* 3 · Chat & feed scroll smoothness: solid paints, no per-row shadows,
+   no per-row gradients, no transitions on scrolling children */
+.s2-bubble, .s2-mrow.mine .s2-bubble {
+  background: #24242c !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+.s2-mrow.mine .s2-bubble {
+  background: #e6e6ea !important;
+  color: #0a0a0c !important;
+}
+.s2-mrow.theirs .s2-bubble .s2-track,
+.s2-bubble .s2-track { background: rgba(255, 255, 255, .06) !important; box-shadow: none !important; }
+.s2-mrow.mine .s2-bubble .s2-track { background: rgba(0, 0, 0, .07) !important; border-color: rgba(0, 0, 0, .12) !important; }
+.s2-bubble .s2-mtrack { background: none !important; }
+.s2-post, .s2-card, .s2-composer, .s2-chatrow, .s2-prow, .s2-sugg-card, .s2-fcard, .s2-plcard, .s2-cmt, .s2-comp, .s2-cmtbar {
+  box-shadow: none !important;
+}
+.s2-post, .s2-composer, .s2-sugg-card, .s2-plcard, .s2-fcard, .s2-prof-card, .s2-priv-card {
+  background: #121216 !important;
+}
+.s2-comp, .s2-cmtbar, .s2-msg-inp {
+  background: #17171c !important;
+}
+.s2-msg-inp, .s2-comp-inp, .s2-cmtbar-inp, .s2-search-inp { box-shadow: none !important; }
+.s2-msg-inp:focus, .s2-comp-inp:focus, .s2-cmtbar-inp:focus, .s2-search-inp:focus, .s2-comp:focus-within {
+  box-shadow: none !important;
+}
+.s2-post, .s2-chatrow, .s2-prow, .s2-cmt, .s2-tile, .s2-plcomp, .s2-plrow > * { contain: layout style; }
+.s2-chatrow, .s2-prow, .s2-post, .s2-sugg-card, .s2-fcard, .s2-cmt, .s2-sl, .s2-btn, .s2-ib, .s2-comp, .s2-bubble {
+  transition: none !important;
+}
+.s2-chatrow-tap:active, .s2-prow-tap:active, .s2-ib:active, .s2-btn:active, .s2-tool:active, .s2-send:active, .s2-nav-b:active, .s2-sl:active {
+  transform: none !important;
+}
+.s2-chatrow { border-radius: 16px !important; }
+.s2-body { scroll-behavior: auto !important; }
+.s2-thread { contain: layout style; }
+.s2-live-dot, .s2-typing i, .s2-mini-eq i, .s2-ring, .s2-onb-steps i.on::after, .s2-sheet-card {
+  animation: none !important;
+}
+.s2-sheet-wrap, .s2-picker, .s2-viewer { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.s2-sheetwrap.on .s2-sheet-card { transform: none !important; }
+/* overlay layers: no fade/slide transitions. A full-screen fixed layer with an
+   opacity transition costs ~1s on the first painted frame at 4x CPU; the
+   layer is toggled by class, so it appears in the same frame instead. */
+.s2-sheetwrap, .s2-sheet-card, .s2-viewerwrap, .s2-viewerwrap img, .s2-viewerwrap video, .s2-picker, .s2-picker * {
+  animation: none !important;
+  transition: none !important;
+}
+.s2-composer, .s2-post, .s2-chatrow, .s2-mrow, .s2-sl { -webkit-tap-highlight-color: transparent; }
+
+/* 4 · private account lock card + block button */
+.s2-prof-private .s2-priv-card {
+  margin: 14px 12px 8px; padding: 26px 18px 20px; border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+}
+.s2-priv-ic {
+  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255, 255, 255, .07); color: rgba(244, 244, 245, .88); margin-bottom: 6px;
+}
+.s2-priv-card b { font-size: 15px; font-weight: 700; }
+.s2-priv-card em { font-size: 12.5px; font-style: normal; color: rgba(244, 244, 245, .55); line-height: 1.45; max-width: 280px; }
+.s2-priv-card .s2-btn { margin-top: 12px; min-width: 120px; }
+.s2-block-btn { color: rgba(244, 244, 245, .62) !important; }
+.s2-block-btn:active { color: #ff8a8a !important; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   v2.6.0 · profile action row + stats, chat row side column, inbox notes
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* 1 · Profile actions: one even 42px row — Follow, Message share the
+   width, share and block are matched round controls. No wrapping, no
+   crowding against the edges. */
+.s2-prof .s2-prof-acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 14px 2px;
+  flex-wrap: nowrap;
+}
+.s2-prof .s2-prof-acts .s2-fbtn.big {
+  flex: 0 0 auto;
+  height: 42px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.s2-prof .s2-prof-acts .s2-pbtn {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.s2-prof .s2-prof-acts .s2-pbtn-ic {
+  flex: 0 0 42px;
+  width: 42px;
+  padding: 0;
+}
+.s2-prof .s2-prof-acts .s2-block-btn { color: rgba(244, 244, 245, .72) !important; }
+.s2-prof .s2-prof-acts .s2-block-btn:active { color: #ff8a8a !important; }
+
+/* 2 · Stats: every stat tile gets the same surface (Posts used to be a
+   bare number while Followers/Following were boxed, on other people's
+   profiles). */
+.s2-prof .s2-stats { gap: 8px; padding: 14px 14px 2px; align-items: stretch; }
+.s2-prof .s2-stats .s2-stat {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 9px 4px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .035);
+  border: 1px solid rgba(255, 255, 255, .06);
+}
+.s2-prof .s2-stats .s2-stat b { line-height: 1.15; }
+.s2-prof .s2-stats .s2-stat em { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+button.s2-stat:active { background: rgba(255, 255, 255, .085); }
+
+/* 3 · Profile grid: breathing room under the stats/actions so tiles never
+   touch the buttons, and a clean cap row gap. */
+.s2-prof .s2-grid { padding: 14px 0 10px; gap: 4px; }
+.s2-prof .s2-grid:empty { padding: 0; }
+.s2-prof .s2-prof-bio, .s2-prof .s2-bio { margin-bottom: 2px; }
+
+/* 4 · Inbox notes strip: wider label pill so "crush ❤" and longer names
+   read whole without clipping, evenly aligned rings. */
+.s2-inbox-notes { gap: 12px; padding: 6px 6px 8px; align-items: flex-start; }
+.s2-note { width: 72px; gap: 5px; }
+.s2-note b { font-size: 11.5px; line-height: 1.25; display: block; width: 100%; text-align: center; }
+.s2-note em { font-size: 9.6px; width: 100%; text-align: center; opacity: .82; }
+
+/* 5 · Chat row side column: time + unread badge stacked on one axis,
+   badge same height as the label for a centered balance next to the
+   options dots. */
+.s2-chatrow { padding: 2px 6px 2px 6px !important; }
+.s2-chatrow-side { gap: 6px; min-width: 42px; justify-content: center; align-items: flex-end; }
+.s2-chatrow-side time { font-size: 10.8px; color: rgba(244, 244, 245, .46); line-height: 1.2; }
+.s2-unread-n { min-width: 21px; height: 21px; padding: 0 6px; font-size: 11px; line-height: 1; }
+.s2-chatrow-more { width: 32px; height: 36px; border-radius: 12px; }
+
+/* 6 · Private-account lock card: balanced vertical rhythm */
+.s2-prof-private .s2-priv-card { padding: 30px 22px; gap: 4px; }
+.s2-prof-private .s2-priv-ic { animation: none !important; }
+
+/* 8 · Library smart playlists: full titles fit on the 2-col grid, the
+   count line stays one line instead of wrapping under an ellipsis. */
+.smart-pill { padding: 10px 9px; gap: 8px; }
+.smart-pill .sp-tx { gap: 2px; }
+.smart-pill .sp-tx b { font-size: 12.4px; line-height: 1.2; display: block; max-width: 100%; }
+.smart-pill .sp-tx small {
+  font-size: 9.8px; line-height: 1.3; display: block; max-width: 100%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.smart-pill .sp-go { margin-left: -3px; }
+
+/* 9 · Library rows: the head's action cluster lines up with the + button */
+.lib-head .lib-actions { gap: 8px; align-items: center; }
+.lib-head h1 { letter-spacing: -.025em; }
+
+/* 7 · Toasts sit below the top bar / brand header instead of printing over
+   it, in the main app and inside Social alike. */
+#toast-root { top: calc(var(--sat) + 66px); }
+html.s2-open #toast-root { top: calc(var(--sat) + 70px); }
+#toast-root .toast { pointer-events: none; }
