@@ -1,7 +1,0 @@
-Moetify web app — local engine setup
-
-1. Download Moetify-Engine-3.4.0.zip from the desktop-v3.4.0 release.
-2. Extract it anywhere and run start-engine.bat (needs Python 3.11+ / uv).
-3. Reload this page. It auto-connects to http://127.0.0.1:8765.
-
-Override engine URL with ?engine=http://host:port if it runs elsewhere.
