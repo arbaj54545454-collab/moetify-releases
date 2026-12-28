@@ -1,22 +1,23 @@
 {
   "app": "moetify",
-  "version": "3.4.5",
-  "versionCode": 30450,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.5.apk",
+  "version": "3.4.6",
+  "versionCode": 30460,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.6.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.5.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.5.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.5.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.6.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.6.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.6.apk"
   ],
   "notes": [
-    "v3.4.5: Story Studio rework — Back now closes every studio step/panel; Gallery opens as its own clean page (no camera overlay); photo import goes through the Android picker with a late-delivery fallback",
-    "Camera: asks for camera only (no mic), clearer blocked message with a direct App settings button + Retry, and Back never gets stuck behind it",
-    "Editor: pinch/drag zoom on photos (baked into the saved slide), drag + pinch scale text/stickers with a selection box and Remove, Text panel adds/updates overlays with 33 fonts, sizes and inks",
-    "Music: working picker with live search, Now Playing row, attach/remove; story viewer mute toggle fixed, reactions and replies fixed, story opens clean with no frozen layers",
-    "Composer: posting now clears the text box immediately"
+    "v3.4.6: sync fix - a missing vault photo could freeze the whole cloud sync loop (messages, follows, posts, profile) while notifications still arrived; the loop now times out and retries, and unresolved photos are never pushed blank",
+    "Story Studio: rear camera is the default (front camera mirrored), faster lens switch that restores the old lens if the flip fails, and landscape previews are letterboxed instead of cropped",
+    "Story audio: Music is now a full-screen search sheet like the main search, with a Remove (X) chip on the editor dock; Save draft now keeps the full photo/video and restores it, and drafts can be cleared from Gallery",
+    "Text & stickers: every overlay has its own X, the Text/Sticker/Filter panels all have working Remove / Clear / No filter actions, and updating a text story no longer duplicates the text",
+    "Profile: saving your own profile always wins over an admin edit (admin changes are no longer permanent locks), and the profile pushes to the cloud with a fresh timestamp",
+    "Insights moved out of the Home story tray into Social Settings > Story insights; note composer Add song is now a clean white row"
   ],
   "published": "2026-12-28",
-  "size": 49104481,
-  "sha256": "735683a9c4dbda7ed974679334049ad8f4b31e3cacd08128bf67fa80ba6ab8f0",
+  "size": 49108577,
+  "sha256": "a78d15149f42d8cb9c905a6f6d4821a0a4c737d3f0521e8506a585ff443b27bd",
   "min_version": "1.3.0"
 }
