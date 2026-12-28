@@ -1,23 +1,21 @@
 {
   "app": "moetify",
-  "version": "3.4.6",
-  "versionCode": 30460,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.6.apk",
+  "version": "3.4.7",
+  "versionCode": 30470,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.7.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.6.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.6.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.6.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.7.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.7.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.7.apk"
   ],
   "notes": [
-    "v3.4.6: sync fix - a missing vault photo could freeze the whole cloud sync loop (messages, follows, posts, profile) while notifications still arrived; the loop now times out and retries, and unresolved photos are never pushed blank",
-    "Story Studio: rear camera is the default (front camera mirrored), faster lens switch that restores the old lens if the flip fails, and landscape previews are letterboxed instead of cropped",
-    "Story audio: Music is now a full-screen search sheet like the main search, with a Remove (X) chip on the editor dock; Save draft now keeps the full photo/video and restores it, and drafts can be cleared from Gallery",
-    "Text & stickers: every overlay has its own X, the Text/Sticker/Filter panels all have working Remove / Clear / No filter actions, and updating a text story no longer duplicates the text",
-    "Profile: saving your own profile always wins over an admin edit (admin changes are no longer permanent locks), and the profile pushes to the cloud with a fresh timestamp",
-    "Insights moved out of the Home story tray into Social Settings > Story insights; note composer Add song is now a clean white row"
+    "v3.4.7: Realtime Database quota fix - routine background polling no longer downloads playlists, threads or presence every 20s from every device (only the tiny admin control nodes, every 2 minutes)",
+    "Live status / presence heartbeats slowed (30-45s), typing sweep 15s, admin heartbeat 60s - far fewer RTDB reads and writes per user",
+    "Profile photos and covers are shrunk before upload, so /users no longer grows by ~100-200KB base64 per account on every profile change",
+    "Everything from 3.4.6 included: sync-freeze fix, rear camera default, full-screen story music search, overlay X remove, draft save/restore, Insights in Settings, admin edits no longer permanent"
   ],
   "published": "2026-12-28",
   "size": 49108577,
-  "sha256": "a78d15149f42d8cb9c905a6f6d4821a0a4c737d3f0521e8506a585ff443b27bd",
+  "sha256": "14bad99b4afde021af2c529ede32f73e43ead666ee10f56f198437843c86dff5",
   "min_version": "1.3.0"
 }
