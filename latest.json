@@ -1,23 +1,24 @@
 {
   "app": "moetify",
-  "version": "3.3.3",
-  "versionCode": 30303,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.3.apk",
+  "version": "3.4.0",
+  "versionCode": 30400,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.0.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.3.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.3.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.3.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.0.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.0.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.0.apk"
   ],
   "notes": [
-    "- v3.3.3: Spotify import hub — every added and missing song now shows its picture; added rows carry their video thumbnail, missing rows keep the Spotify album cover",
-    "- Manual add next to AI add: tap Manual on any missing song for a search bar (song or artist), result thumbnails, real lengths, in-app preview play, and one-tap Add into the playlist",
-    "- Real lyrics-aware AI matcher: identifies the actual song via LRCLIB lyrics, searches cleaned/identified titles, rejects slowed / reverb / nightcore / sped-up / cover / remix / karaoke / shorts uploads, checks length and verifies lyric overlap — AI add now runs first so a short can never be picked over the real song",
-    "- Replay video on the Now Playing stage: when a music video reaches its end it restarts from the top instead of falling back to artwork",
-    "- Ultra Pro Max Graphics (Settings - Performance, off by default): unlocks full glow, all motion + scroll shine + row/card animations, haptics always on, always-on video mode for every streamable song and 1080p video; compositor-only effects and contained rows keep scroll smooth; turning it off restores the previous performance settings",
-    "- Includes v3.3.2 real duration backfill + full playlist totals, v3.3.1 import dock/hub, and all earlier fixes"
+    "- v3.4.0: Chat fixed - sent messages never vanish, receipts now go sent -> delivered -> seen with blue double ticks, failed sends show a red mark with Retry, and incoming messages keep your scroll position unless you are at the bottom",
+    "- Typing and draft indicators live in their own fixed slot at the bottom of the chat: no bouncing, no overlap, no layout jump while typing",
+    "- Spotify import: real title + artist + duration matching, unmatched songs go to a Missing list with the reason (too short, too long, length mismatch); manual add / remove / replace works even while the import is still resolving",
+    "- Change Song on Spotify-imported playlists (three-dot menu on a track): pre-filled search, cover art, in-app preview that pauses the mini-player, one-tap Use; only shown for Spotify-imported playlists",
+    "- Player: Lyrics now open reliably from the mini-player and the Home hero lyrics; lyrics list has its own bounded scroll and centres the active line while controls stay put",
+    "- Mini-player: thin progress bar replaced by a draggable rounded perimeter seek track in the mini-player's own shape - white played, dark-grey remainder, one white arrowhead, you can tap or drag right on the rim without skipping tracks",
+    "- Launch film refreshed; includes everything from v3.3.3 (import hub, lyrics-aware AI matcher, replay video, Ultra Pro Max Graphics)"
   ],
   "published": "2026-12-28",
-  "size": 24299035,
-  "sha256": "e5ae21f702b3b199e2edfbe69b0363f6b542d1e01202bf503700a8434a56c751",
+  "size": 49063451,
+  "sha256": "51afa45be36822babc296d72b4a39fb71b30302d0a53c3caa39099fdfb063e57",
   "min_version": "1.3.0"
 }
