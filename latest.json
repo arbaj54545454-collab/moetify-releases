@@ -1,22 +1,22 @@
 {
   "app": "moetify",
-  "version": "3.4.4",
-  "versionCode": 30440,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.4.apk",
+  "version": "3.4.5",
+  "versionCode": 30450,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.5.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.4.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.4.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.4.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.5.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.5.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.5.apk"
   ],
   "notes": [
-    "v3.4.4: Story camera now asks for camera permission and opens the live studio; fixed Social Home dumping leftover text into the feed",
-    "Stories Studio: 35 filters, 33 fonts, 88 stickers, 18 badges, pen sizes, per-slide timer, photo/text/video publishing",
-    "Faster app: shorter splash, launch film starts sooner, post videos preload immediately",
-    "Last seen privacy toggle, dedicated Create window, Add song picker for notes, swipeable People to follow",
-    "Fixes from 3.4.2/3.4.3: bio save, image posts, comment replies, follow flapping, story media vaulting, chat adoption"
+    "v3.4.5: Story Studio rework — Back now closes every studio step/panel; Gallery opens as its own clean page (no camera overlay); photo import goes through the Android picker with a late-delivery fallback",
+    "Camera: asks for camera only (no mic), clearer blocked message with a direct App settings button + Retry, and Back never gets stuck behind it",
+    "Editor: pinch/drag zoom on photos (baked into the saved slide), drag + pinch scale text/stickers with a selection box and Remove, Text panel adds/updates overlays with 33 fonts, sizes and inks",
+    "Music: working picker with live search, Now Playing row, attach/remove; story viewer mute toggle fixed, reactions and replies fixed, story opens clean with no frozen layers",
+    "Composer: posting now clears the text box immediately"
   ],
   "published": "2026-12-28",
-  "size": 49096289,
-  "sha256": "8ea8514974d0f4cb70c5aa30a278c560b9f195c9f46590616bec019e20d5aa9b",
+  "size": 49104481,
+  "sha256": "735683a9c4dbda7ed974679334049ad8f4b31e3cacd08128bf67fa80ba6ab8f0",
   "min_version": "1.3.0"
 }
