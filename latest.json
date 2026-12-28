@@ -1,23 +1,22 @@
 {
   "app": "moetify",
-  "version": "3.4.2",
-  "versionCode": 30420,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.2.apk",
+  "version": "3.4.3",
+  "versionCode": 30430,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.3.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.2.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.2.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.2.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.3.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.3.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.3.apk"
   ],
   "notes": [
-    "v3.4.2 \"Studio\": Stories Ecosystem - camera studio, editor, insights, archive, highlights, close friends; tray rings and full-screen story viewer",
-    "35 filters, 33 fonts, 88 stickers, 18 text badges, pen sizes and per-slide timer in the story editor",
-    "New: Last seen privacy toggle in profile settings (also hides others' last seen while off)",
-    "New: dedicated Create window, Add song picker for notes, swipeable People to follow rail",
-    "Fixes: bio save, image posting and visibility, comment replies, follow flapping, edit-profile Save top-right, home playlists refresh, story media vaulting, chat message adoption"
+    "v3.4.3: Faster app - splash hold cut to ~0.4s, launch film starts sooner with faster fallback, post videos preload immediately",
+    "Update prompt now shows on every app open until you install the latest version",
+    "Stories Studio: 35 filters, 33 fonts, 88 stickers, 18 badges, pen sizes, per-slide timer, photo/text/video publishing",
+    "Last seen privacy toggle in profile settings; dedicated Create window; Add song picker for notes; swipeable People to follow",
+    "All v3.4.2 fixes: bio save, image posts, comment replies, follow flapping, story media vaulting, home playlists, chat adoption"
   ],
   "published": "2026-12-28",
   "size": 49096289,
-  "sha256": "ab873e6face59dd3d95b9c27dca4cd9eeddf69199a6350235b92dd670c581917",
-  "min_version": "1.3.0",
-  "silent": true
+  "sha256": "58ac9c3756de54db2ebef73b5bb626c931b921b4d50f0995ce5b5ad80e5079ab",
+  "min_version": "1.3.0"
 }
