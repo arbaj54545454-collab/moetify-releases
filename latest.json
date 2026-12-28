@@ -1,20 +1,22 @@
 {
   "app": "moetify",
-  "version": "3.3.0",
-  "versionCode": 30300,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.0.apk",
+  "version": "3.3.1",
+  "versionCode": 30301,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.1.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.0.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.0.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.0.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.1.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.1.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.1.apk"
   ],
   "notes": [
-    "- v3.3.0: fixed Spotify playlist import for big playlists (e.g. 290 songs). Real bug: titles were lowercased AFTER stripping characters, so every Capitalised word lost its first letter (Shape of You became hape of ou) and normal songs never matched - now fixed. Matching also got a relaxed second pass and unknown-duration songs are accepted on strong title+artist match",
-    "- Spotify import is ~4x faster: 4 songs matched in parallel (290-song playlist verified in ~4.7s with a simulated API, 280 matched / 10 expected misses) with one automatic retry per song",
-    "- Carries v3.2.9 official music video priority, v3.2.8 Now Playing layout fixes (smaller audio artwork, lifted menu, flush edge-to-edge Queue, smooth scroll), v3.2.7 Home cleanup + playback heal and all earlier fixes"
+    "- v3.3.1: Spotify import now runs in the background from the first tap - a floating import banner sits above the mini player (or above the menu when nothing is playing) with a live progress bar; tapping it opens the song list and it only disappears by itself once every song is in",
+    "- Song list shows Added / Missing / Skipped. Every missing song has AI add (cleans the title, checks the song against the online lyrics catalog and searches title+artist variants) plus Skip; header has Auto add all missing and Skip all. AI auto-add is 3 songs in parallel",
+    "- Import sheet got a + button next to the playlist link to attach more playlist links (extra rows, remove per row, launch via Add to Library), and the download popup now stacks in the same dock flow above the mini player / menu",
+    "- Themes now reach the whole app + Social: legacy themes (Baby Pinkish, Crimson, Violet, Emerald, Rainbow) carry full palettes like the newer ones, and the MOETIFY wordmark follows the active accent instead of a fixed grey gradient",
+    "- Includes v3.3.0 Spotify matcher fix (capitalised titles) and 4x faster import, v3.2.9 official MV priority, v3.2.8 player fit and all earlier fixes"
   ],
-  "published": "2026-12-27",
-  "size": 24278555,
-  "sha256": "cffbd090d01a213209a07e205e599956aab03b09d422059c1040407d70fe61ca",
+  "published": "2026-12-28",
+  "size": 24286747,
+  "sha256": "6796fd1348301134daed0fb78b1656012ea4017a3c214797dcb04a3492ab5369",
   "min_version": "1.3.0"
 }
