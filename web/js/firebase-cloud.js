@@ -106,7 +106,7 @@
       case 'popup-blocked': return 'The Google popup was blocked. Allow popups and try again.';
       case 'popup-closed-by-user': case 'cancelled-popup-request': return '';
       case 'auth/popup-closed-by-user': case 'auth/cancelled-popup-request': return '';
-      case 'auth/unauthorized-domain': return 'This domain is not authorized in Firebase Authentication settings.';
+      case 'auth/unauthorized-domain': return 'Google sign-in is allowed on localhost and inside the Moetify Windows app. Open the Windows app or http://localhost:8765 for Google, or use email here.';
       case 'auth/operation-not-allowed': return 'Google sign-in is not enabled for this Firebase project yet.';
       case 'auth/network-request-failed': return 'Network error. Check your connection and try again.';
       default: return code ? 'Sign-in failed (' + String(code).replace(/^auth\//, '') + '). Try again.' : 'Sign-in failed. Try again.';
