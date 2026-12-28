@@ -1,20 +1,22 @@
 {
   "app": "moetify",
-  "version": "3.4.9",
-  "versionCode": 30490,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.9.apk",
+  "version": "3.5.0",
+  "versionCode": 30500,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.5.0.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.9.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.9.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.9.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.5.0.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.5.0.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.5.0.apk"
   ],
   "notes": [
-    "v3.4.9: chat repair - incoming message notifications are bridged into your chat automatically, so a message that only arrived as a notification now shows in the conversation and reaches the sender back",
-    "Notifications no longer store a base64 profile photo in every record (huge realtime DB bloat removed)",
-    "Everything from 3.4.8: AI removed, 30-minute disappearing messages after seen, v3.1.0 linear mini seek bar, faster preconnects"
+    "v3.5.0: mini player seek bar is thick again (solid 8px bar + drag knob, no arrow/perimeter line)",
+    "Menu/tab switching animation restored: content slides and fades in on every tab change",
+    "Video mode on by default for every song tap: 240p first frame starts fast then upgrades; video URL pre-warmed the moment you tap a song",
+    "Smoothness pass: touch highlight removed, contained scroll surfaces, smoother page containment",
+    "Update popup reaches every MOETIFY version (min_version lowered to 1.0.0)"
   ],
   "published": "2026-12-28",
   "size": 49112741,
-  "sha256": "c036293b82068a835389ee71f669416d4c9dfc8637929011ad519ab42726cc02",
-  "min_version": "1.3.0"
+  "sha256": "7a2e60f94d409cb4a4d722481d3e3dc2c29c217abbe2eeffc7bd210b3b1a8521",
+  "min_version": "1.0.0"
 }
