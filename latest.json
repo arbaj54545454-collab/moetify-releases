@@ -1,22 +1,21 @@
 {
   "app": "moetify",
-  "version": "3.3.1",
-  "versionCode": 30301,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.1.apk",
+  "version": "3.3.2",
+  "versionCode": 30302,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.2.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.1.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.1.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.1.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.2.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.2.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.3.2.apk"
   ],
   "notes": [
-    "- v3.3.1: Spotify import now runs in the background from the first tap - a floating import banner sits above the mini player (or above the menu when nothing is playing) with a live progress bar; tapping it opens the song list and it only disappears by itself once every song is in",
-    "- Song list shows Added / Missing / Skipped. Every missing song has AI add (cleans the title, checks the song against the online lyrics catalog and searches title+artist variants) plus Skip; header has Auto add all missing and Skip all. AI auto-add is 3 songs in parallel",
-    "- Import sheet got a + button next to the playlist link to attach more playlist links (extra rows, remove per row, launch via Add to Library), and the download popup now stacks in the same dock flow above the mini player / menu",
-    "- Themes now reach the whole app + Social: legacy themes (Baby Pinkish, Crimson, Violet, Emerald, Rainbow) carry full palettes like the newer ones, and the MOETIFY wordmark follows the active accent instead of a fixed grey gradient",
-    "- Includes v3.3.0 Spotify matcher fix (capitalised titles) and 4x faster import, v3.2.9 official MV priority, v3.2.8 player fit and all earlier fixes"
+    "- v3.3.2: fixed missing song lengths — tracks that arrived without a duration (explore/trending rows, imported playlists, older saved tracks) are now resolved from real video details in the background and written back into playlists and favourites",
+    "- Playlist total time now always sums the true length of every song (own seconds, clock string, or cached lookup). Library playlist rows/cards, playlist detail pages, Viral/Trending headers and the Now Playing / Up Next clocks refresh in place as lengths land",
+    "- Engine + on-device resolver: explore/trending shelves fill missing durations before returning; new /api/details endpoint resolves a single video's real length; durations are cached by video id across reloads",
+    "- Includes v3.3.1 background Spotify import banner + AI auto-add missing + attach playlists + theme pass, v3.3.0 matcher fix, v3.2.9 official MV, and all earlier fixes"
   ],
   "published": "2026-12-28",
-  "size": 24286747,
-  "sha256": "6796fd1348301134daed0fb78b1656012ea4017a3c214797dcb04a3492ab5369",
+  "size": 24290843,
+  "sha256": "4d1a404774f7bd277ac63e3ce51e2ac9b31f7c72b62be1c709a5626d3ace12a0",
   "min_version": "1.3.0"
 }
