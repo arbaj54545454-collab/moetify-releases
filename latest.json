@@ -1,22 +1,22 @@
 {
   "app": "moetify",
-  "version": "3.4.3",
-  "versionCode": 30430,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.3.apk",
+  "version": "3.4.4",
+  "versionCode": 30440,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.4.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.3.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.3.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.3.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.4.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.4.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.4.4.apk"
   ],
   "notes": [
-    "v3.4.3: Faster app - splash hold cut to ~0.4s, launch film starts sooner with faster fallback, post videos preload immediately",
-    "Update prompt now shows on every app open until you install the latest version",
+    "v3.4.4: Story camera now asks for camera permission and opens the live studio; fixed Social Home dumping leftover text into the feed",
     "Stories Studio: 35 filters, 33 fonts, 88 stickers, 18 badges, pen sizes, per-slide timer, photo/text/video publishing",
-    "Last seen privacy toggle in profile settings; dedicated Create window; Add song picker for notes; swipeable People to follow",
-    "All v3.4.2 fixes: bio save, image posts, comment replies, follow flapping, story media vaulting, home playlists, chat adoption"
+    "Faster app: shorter splash, launch film starts sooner, post videos preload immediately",
+    "Last seen privacy toggle, dedicated Create window, Add song picker for notes, swipeable People to follow",
+    "Fixes from 3.4.2/3.4.3: bio save, image posts, comment replies, follow flapping, story media vaulting, chat adoption"
   ],
   "published": "2026-12-28",
   "size": 49096289,
-  "sha256": "58ac9c3756de54db2ebef73b5bb626c931b921b4d50f0995ce5b5ad80e5079ab",
+  "sha256": "8ea8514974d0f4cb70c5aa30a278c560b9f195c9f46590616bec019e20d5aa9b",
   "min_version": "1.3.0"
 }
