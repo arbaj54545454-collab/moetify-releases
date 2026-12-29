@@ -1,21 +1,22 @@
 {
   "app": "moetify",
-  "version": "3.6.3",
-  "versionCode": 30630,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.3.apk",
+  "version": "3.6.4",
+  "versionCode": 30640,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.4.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.3.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.3.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.3.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.4.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.4.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.4.apk"
   ],
   "notes": [
-    "v3.6.3: sync reliability fix - posting (text/photo/track), following, liking, commenting and chat replies now persist to Firebase from a fresh login; fixed a Ref.update rejection (undefined followedArtists) that silently dropped whole sync batches",
-    "Existing data protection: profile/post pushes are now field-level, so legacy fields (followers/following counters, updatedAt, stat counters) are never erased; thread identity (a/b/createdAt) keeps the cloud copy",
-    "Chat expiry no longer lets a stale local cache wipe cloud messages; messages stay intact across logins",
-    "Playlists: cloud backup + public shelf restored on fresh sign-in, empty local shelves can no longer wipe the cloud copy, covers upload to the media worker (https URL, never base64 in RTDB). Keeps v3.6.2 bandwidth migration and incremental listeners"
+    "v3.6.4: Stories fixed - story text/photo/video now publishes (cloud stories node + media worker), Next button works, gallery picker reliable, live camera preview fills the 9:16 stage, tap captures instantly at full quality, hold the shutter to record up to 30s with sound and release to stop (video plays with poster, auto-next)",
+    "Fixed Post button freeze / back button dead: onboarding gate no longer sits above Social for already-onboarded accounts",
+    "Chats: duplicate threads folded (one conversation per pair); friends' thoughts (notes) show in the chat strip; chat notifications arrive for every unmuted chat, muted chats stay silent; likes/comments/follows/replies alerts kept, follow alerts no longer repeat on reopen",
+    "Mini player: rounded-rectangle border progress with a locked solid-white base segment, playback progress starts after it with a directional arrow at the leading edge; scrubbing maps 1:1 to track time; tightened hit strip stops accidental playback from the gap above the dock",
+    "Social: Create tab uses the same glass settle transition as Home/Explore/Chats/Profile; tab bar + mini player hidden on Edit profile / Followers / Following; lighter profile paint; restored data (playlists/songs/covers) from backup"
   ],
   "published": "2026-12-29",
-  "size": 49116911,
-  "sha256": "adac03ff8ef8f838c51adffa027d8dc752ddaf09dde7346959c6f3d21ed26721",
+  "size": 49129199,
+  "sha256": "9c8ee47a5baca4a69a1d23c6d034532a199ff020aedde4e6d4fc87cdb2e3905d",
   "min_version": "1.0.0"
 }
