@@ -1,20 +1,23 @@
 {
   "app": "moetify",
-  "version": "3.6.5",
-  "versionCode": 30650,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.5.apk",
+  "version": "3.6.6",
+  "versionCode": 30660,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.6.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.5.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.5.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.5.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.6.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.6.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.6.apk"
   ],
   "notes": [
-    "v3.6.5: Create tab - Back now returns to the Home feed inside Social (never closes the app), same glass transition as the other tabs",
-    "Edit profile / Followers / Following - tab bar and mini player are hidden immediately, no one-frame flash",
-    "Stories - hold-to-record shows a live elapsed timer (0:07) while recording; release stops and editor opens; everything from 3.6.4 (cloud publish, gallery picker, 9:16 preview, instant capture, 30s cap, poster + auto-next) verified in-app"
+    "v3.6.6: Story editor - pinch with two fingers to rotate text/stickers (saved rotated in the posted slide), + Add another publishes the current slide and reopens the camera for the next one on the same story, shutter white flash + tap bounce on capture, pulsing red record button while holding, camera flip no longer blanks and asks for portrait 9:16 to avoid zoom",
+    "Update prompt now appears once per new version - no more repeated update notification on every launch or app resume",
+    "Posting photo/video: uploads have a hard timeout and a watchdog so the Post button can never stay stuck on Posting; shows a clear error and lets you retry",
+    "Playlists: restored Mohit Therapy (102), bollyWEED (7), Wanna be yours (2) in cloud + account backup, restored playlist cover picture, and added a guard so old phones can no longer wipe your songs or cover",
+    "Mini player: border ring re-measures itself whenever the player appears so the fixed white base + arrow progress always spans the full player; still no thumb, seek only on bottom strip, next only at 100%",
+    "Stories viewer: taps on the right side advance the story and can no longer click through to the profile underneath; Create tab glass animation is stronger (blur sweep) and Back stays in Social"
   ],
   "published": "2026-12-29",
   "size": 49129199,
-  "sha256": "84113c130c572540c2a65d9609de2f0a0f8616aa2c6f1ab69de12a4aa767faa1",
+  "sha256": "2fcef0b71684af1db0d7bfbfbaf5f5d1efc5f4e781382701c64b6427cff6e9e5",
   "min_version": "1.0.0"
 }
