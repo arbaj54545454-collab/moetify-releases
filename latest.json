@@ -1,24 +1,24 @@
 {
   "app": "moetify",
-  "version": "3.6.7",
-  "versionCode": 30670,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.7.apk",
+  "version": "3.6.8",
+  "versionCode": 30680,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.8.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.7.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.7.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.7.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.8.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.8.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.8.apk"
   ],
   "notes": [
-    "v3.6.7: Chat - incoming messages now appear and scroll to the newest message automatically even while the keyboard is open, and received messages are saved so chats no longer disappear after reopening the app",
-    "Notifications: no buzz while you are already reading that chat; message notifications now carry the sender profile picture (https avatar saved on the notification row) even when the app is in background",
-    "Chat ticks: double tick is GREY when delivered, BLACK with a quick pop animation when seen (was blue)",
-    "Chat presence: a new WHITE dot sits beside the red/green dot and glows only while that person is inside YOUR chat - it stops glowing the moment they leave the chat",
-    "Playlists: cloud sync self-heals from the public playlists node when the account backup is empty, never shrinks a longer cloud shelf, and duplicate lp_ ids are cleaned so restored songs and covers actually show in the app",
-    "Update prompt: final seen-version guard inside the popup so the same version can never be offered twice; camera shows whole portrait/landscape stream instead of zoomed crop and hides old frames while switching",
-    "Create tab animation now runs on every device incl. perf-extreme with a stronger glass entrance; mini-player ring keeps fixed white base + arrow at active tip, no thumb, bottom seek track only"
+    "v3.6.8: Posting with a photo/video no longer dies with \"Media upload failed\" - uploads retry with a fresh token, fall back to the built-in media worker if an old saved worker URL fails, and have a longer safety window",
+    "Create tab: the dock shine now moves to Create when you open it from Home / Explore / Chats / Profile",
+    "Explore search now finds ARTISTS too - tap an artist picture to open their intro page, and Back returns to your Explore search with the query intact",
+    "Notifications: fired ledger is now per account with a much larger memory, old likes / comments / follows / message alerts never buzz again and again across syncs and relaunches",
+    "Update prompt: Later / X / Done now remembers the version, so the same release popup never repeats",
+    "Dock shield: while the mini player is on screen, taps in the gaps around the mini player and below the tab bar are swallowed so nothing underneath is clicked by accident; with no track playing the area stays fully clickable",
+    "Carried from 3.6.7: chat auto-scroll + persistence, no alert while inside that chat, avatar on background message notifications, grey to black seen ticks with pop animation, white in-chat dot, playlist self-heal"
   ],
   "published": "2026-12-29",
   "size": 49133295,
-  "sha256": "a469233f9f6d75832cf98fa17e163be9590947b3a923d870e0fcd097044b001a",
+  "sha256": "b1607a50efb8dbc4f0d77265db68e015dd7b4eb32d544bae2b23e20462d94664",
   "min_version": "1.0.0"
 }
