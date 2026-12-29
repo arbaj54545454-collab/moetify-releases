@@ -1,21 +1,21 @@
 {
   "app": "moetify",
-  "version": "3.6.0",
-  "versionCode": 30600,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.0.apk",
+  "version": "3.6.1",
+  "versionCode": 30610,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.1.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.0.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.0.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.0.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.1.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.1.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.1.apk"
   ],
   "notes": [
-    "v3.6.0: one-brain split media layer - new MediaStore uploads avatars, covers, post photos and videos to a Cloudflare R2 media worker and keeps only the https URL in Firebase",
-    "Settings-free activation: run the included media-worker (wrangler deploy + R2 bucket) and set MediaStore.setWorker(url); app falls back to local data URLs until configured",
-    "Includes v3.5.1 playback fix (ANDROID_VR resolver client racing IOS/producer) and v3.5.0 thick seek bar, tab animations, preconnect hints",
-    "New files: app/js/media-store.js, media-worker/worker.js, wrangler.toml, README"
+    "v3.6.1: media worker is live (Cloudflare, KV-backed) and baked in as default - avatars, covers, post photos/videos and chat images upload to R2/worker and Firebase stores only the https URL",
+    "Fixed like-notification spam: one notification row per liker+post, legacy duplicates collapsed, and stale alerts older than 15 minutes never fire after an update",
+    "Fixed next/prev after returning from background: old audio source is stopped immediately when a new track loads, and a stuck load is retried by the play button",
+    "Keeps v3.5.1 playback resolver fix (ANDROID_VR client race) and v3.5.0 thick seek bar + tab animations"
   ],
   "published": "2026-12-29",
-  "size": 49112815,
-  "sha256": "24db98bd00b9b72f1bbf8c1220b7e498eb728238e901832dba45c0c6cad491bd",
+  "size": 49116911,
+  "sha256": "76fbb33cdef206b7a55d6ebf4ec6bf6323474075a62e60fe187d235aaf4bc543",
   "min_version": "1.0.0"
 }
