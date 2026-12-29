@@ -1,25 +1,26 @@
 {
   "app": "moetify",
-  "version": "3.6.9",
-  "versionCode": 30690,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.9.apk",
+  "version": "3.9.9",
+  "versionCode": 30990,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.9.9.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.9.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.9.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.9.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.9.9.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.9.9.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.9.9.apk"
   ],
   "notes": [
-    "Profile edits are instant: new name, bio, avatar and cover show and save right away, while the photo upload finishes in the background and swaps in the CDN link",
-    "Chat header: the glowing white dot now sits on the Live typing preview (eye) button and lights up only while the other person is inside your chat; the chat-row avatar keeps only the green presence dot",
-    "Duplicate messages fixed: message notifications carry the real message id, bridged copies are never re-uploaded and repeated rows collapse, with a submit debounce on the composer",
-    "Notes: dedicated dark-on-light \"Add a song to your note\" button, aligned 100-character composer with live counter, long thoughts wrap fully in the note view instead of cutting off",
-    "Stories: music picker opens with trending songs, attached songs show artwork and title, the song sticker can be dragged, pinched and rotated like other stickers, and is baked into photos on publish",
-    "Stories: replies are sent to the owner as a real chat message, slides auto-advance through every story owner, and your own story gets a three-dot menu with Edit story, Mention a friend, See insights, Save to archive, Add to highlight and Delete story",
-    "Chat song cards stay dark with readable white text in every theme; message ticks show two grey ticks right after send and flip black when seen",
-    "Settings: new Notifications master switch silences every device and in-app alert; Admin panel: new \"Send new update notification\" option pushes an update popup and device notification to every user"
+    "Stories: friends can now like any story (heart lights up and the owner sees the like in the cloud); attached songs play inside the story, automatically pausing the main music and resuming it when the story closes",
+    "Story music: pick the song, then trim its length (5-60 s) with the new slider; the attached song shows live on the camera screen when you tap Use, and plays for the trimmed length",
+    "Stories: active unseen stories now draw a golden ring around every avatar (home, chats, explore, posts); tapping the avatar opens that story, and the ring clears once you have seen it",
+    "Story camera: preview always fills the 9:16 stage with no black bars, pinch/slide up while holding the shutter zooms like Snapchat, 1x/2x/3x zoom buttons, photos and recorded videos are cropped to exactly what the preview showed, and the Gallery button opens the picker directly",
+    "Story music search: the keyboard stays up while typing and results update in place instead of rebuilding the panel; the attached song no longer disappears on the story screen",
+    "Posts: a song attached to a photo or text post now shows a chat-style seek bar that plays the song, pauses the mini player while it plays and seeks anywhere; long tracks use their official stream",
+    "Themes: Cream Latte, Snow Silver, Paper White and Light Rainbow now render their real palettes; all light themes got high-contrast text, cards, sheets, switches, mini player, play/pause, seek bar, liked songs, + buttons, chat bubbles, notification bell and the MOETIFY Social banner with proper borders",
+    "Highlights got a three-dot menu to delete a highlight; Admin panel gained a Stories tab where the admin can view any active story, delete a story permanently, and publish a story as any user",
+    "Main app tab switching animation restored; app opening and menu switches are lighter and smoother, and chat photos now resolve reliably to the media worker URL"
   ],
   "published": "2026-12-29",
-  "size": 49145583,
-  "sha256": "9acf953bc111433a27e64ae8ddeee242d85f131382842b046a08a8028830bf90",
+  "size": 49153775,
+  "sha256": "65b5075e990258b1eaf183a47768e2537bc2968becb63fc5548ca6a093ae5df9",
   "min_version": "1.0.0"
 }
