@@ -1,21 +1,21 @@
 {
   "app": "moetify",
-  "version": "3.6.2",
-  "versionCode": 30620,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.2.apk",
+  "version": "3.6.3",
+  "versionCode": 30630,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.3.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.2.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.2.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.2.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.3.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.3.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.3.apk"
   ],
   "notes": [
-    "v3.6.2: Firebase bandwidth migration - Realtime Database shrank from 166.8 MB to ~1.3 MB by moving all stored base64 media (971 notification avatars, user avatars/covers, playlist covers) to the Cloudflare media worker; every media URL byte-verified, all IDs/relationships/timestamps preserved",
-    "firebase-cloud.js now uses incremental child listeners for users/posts/follows/threads instead of whole-node value listeners, with debounced initial apply - likes/comments/messages only transfer the changed child",
-    "Notification like dedupe + 15-minute stale-alert guard kept; all old notification IDs/meta verified unchanged (0 missing)",
-    "Full backup + rollback manifest kept locally (backups/moetify-rtdb-2026-12-29.json, MIGRATION-REPORT.md)"
+    "v3.6.3: sync reliability fix - posting (text/photo/track), following, liking, commenting and chat replies now persist to Firebase from a fresh login; fixed a Ref.update rejection (undefined followedArtists) that silently dropped whole sync batches",
+    "Existing data protection: profile/post pushes are now field-level, so legacy fields (followers/following counters, updatedAt, stat counters) are never erased; thread identity (a/b/createdAt) keeps the cloud copy",
+    "Chat expiry no longer lets a stale local cache wipe cloud messages; messages stay intact across logins",
+    "Playlists: cloud backup + public shelf restored on fresh sign-in, empty local shelves can no longer wipe the cloud copy, covers upload to the media worker (https URL, never base64 in RTDB). Keeps v3.6.2 bandwidth migration and incremental listeners"
   ],
   "published": "2026-12-29",
   "size": 49116911,
-  "sha256": "e4aeab29504217cecd4dda49bbd9a27203966f2543d36631caf7a96cf6708d45",
+  "sha256": "adac03ff8ef8f838c51adffa027d8dc752ddaf09dde7346959c6f3d21ed26721",
   "min_version": "1.0.0"
 }
