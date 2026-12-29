@@ -1,24 +1,25 @@
 {
   "app": "moetify",
-  "version": "3.6.8",
-  "versionCode": 30680,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.8.apk",
+  "version": "3.6.9",
+  "versionCode": 30690,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.9.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.8.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.8.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.8.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.9.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.9.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.9.apk"
   ],
   "notes": [
-    "v3.6.8: Posting with a photo/video no longer dies with \"Media upload failed\" - uploads retry with a fresh token, fall back to the built-in media worker if an old saved worker URL fails, and have a longer safety window",
-    "Create tab: the dock shine now moves to Create when you open it from Home / Explore / Chats / Profile",
-    "Explore search now finds ARTISTS too - tap an artist picture to open their intro page, and Back returns to your Explore search with the query intact",
-    "Notifications: fired ledger is now per account with a much larger memory, old likes / comments / follows / message alerts never buzz again and again across syncs and relaunches",
-    "Update prompt: Later / X / Done now remembers the version, so the same release popup never repeats",
-    "Dock shield: while the mini player is on screen, taps in the gaps around the mini player and below the tab bar are swallowed so nothing underneath is clicked by accident; with no track playing the area stays fully clickable",
-    "Carried from 3.6.7: chat auto-scroll + persistence, no alert while inside that chat, avatar on background message notifications, grey to black seen ticks with pop animation, white in-chat dot, playlist self-heal"
+    "Profile edits are instant: new name, bio, avatar and cover show and save right away, while the photo upload finishes in the background and swaps in the CDN link",
+    "Chat header: the glowing white dot now sits on the Live typing preview (eye) button and lights up only while the other person is inside your chat; the chat-row avatar keeps only the green presence dot",
+    "Duplicate messages fixed: message notifications carry the real message id, bridged copies are never re-uploaded and repeated rows collapse, with a submit debounce on the composer",
+    "Notes: dedicated dark-on-light \"Add a song to your note\" button, aligned 100-character composer with live counter, long thoughts wrap fully in the note view instead of cutting off",
+    "Stories: music picker opens with trending songs, attached songs show artwork and title, the song sticker can be dragged, pinched and rotated like other stickers, and is baked into photos on publish",
+    "Stories: replies are sent to the owner as a real chat message, slides auto-advance through every story owner, and your own story gets a three-dot menu with Edit story, Mention a friend, See insights, Save to archive, Add to highlight and Delete story",
+    "Chat song cards stay dark with readable white text in every theme; message ticks show two grey ticks right after send and flip black when seen",
+    "Settings: new Notifications master switch silences every device and in-app alert; Admin panel: new \"Send new update notification\" option pushes an update popup and device notification to every user"
   ],
   "published": "2026-12-29",
-  "size": 49133295,
-  "sha256": "b1607a50efb8dbc4f0d77265db68e015dd7b4eb32d544bae2b23e20462d94664",
+  "size": 49145583,
+  "sha256": "9acf953bc111433a27e64ae8ddeee242d85f131382842b046a08a8028830bf90",
   "min_version": "1.0.0"
 }
