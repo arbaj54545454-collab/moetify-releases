@@ -1,21 +1,21 @@
 {
   "app": "moetify",
-  "version": "3.5.1",
-  "versionCode": 30510,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.5.1.apk",
+  "version": "3.6.0",
+  "versionCode": 30600,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.0.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.5.1.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.5.1.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.5.1.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.0.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.0.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.0.apk"
   ],
   "notes": [
-    "v3.5.1: song playback repaired - stream resolver now races three YouTube clients including ANDROID_VR, which survives the anonymous bot gate that was failing songs intermittently",
-    "Songs no longer auto-force video mode; audio plays first with existing video flow (reverts v3.5.0 all-video default that stalled loading)",
-    "Fixed chat expiry crash (undefined bodyEl reference) that could break the app when reopening with old chats",
-    "Keeps v3.5.0 thick mini seek bar, menu switch animation, smoothness pass and all-version update popup"
+    "v3.6.0: one-brain split media layer - new MediaStore uploads avatars, covers, post photos and videos to a Cloudflare R2 media worker and keeps only the https URL in Firebase",
+    "Settings-free activation: run the included media-worker (wrangler deploy + R2 bucket) and set MediaStore.setWorker(url); app falls back to local data URLs until configured",
+    "Includes v3.5.1 playback fix (ANDROID_VR resolver client racing IOS/producer) and v3.5.0 thick seek bar, tab animations, preconnect hints",
+    "New files: app/js/media-store.js, media-worker/worker.js, wrangler.toml, README"
   ],
   "published": "2026-12-29",
-  "size": 49112741,
-  "sha256": "4da6d4e39deaa26409cd6e1c593ac09b02227d9dcbc51708612b1098bb98f6c9",
+  "size": 49112815,
+  "sha256": "24db98bd00b9b72f1bbf8c1220b7e498eb728238e901832dba45c0c6cad491bd",
   "min_version": "1.0.0"
 }
