@@ -1,22 +1,21 @@
 {
   "app": "moetify",
-  "version": "3.5.0",
-  "versionCode": 30500,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.5.0.apk",
+  "version": "3.5.1",
+  "versionCode": 30510,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.5.1.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.5.0.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.5.0.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.5.0.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.5.1.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.5.1.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.5.1.apk"
   ],
   "notes": [
-    "v3.5.0: mini player seek bar is thick again (solid 8px bar + drag knob, no arrow/perimeter line)",
-    "Menu/tab switching animation restored: content slides and fades in on every tab change",
-    "Video mode on by default for every song tap: 240p first frame starts fast then upgrades; video URL pre-warmed the moment you tap a song",
-    "Smoothness pass: touch highlight removed, contained scroll surfaces, smoother page containment",
-    "Update popup reaches every MOETIFY version (min_version lowered to 1.0.0)"
+    "v3.5.1: song playback repaired - stream resolver now races three YouTube clients including ANDROID_VR, which survives the anonymous bot gate that was failing songs intermittently",
+    "Songs no longer auto-force video mode; audio plays first with existing video flow (reverts v3.5.0 all-video default that stalled loading)",
+    "Fixed chat expiry crash (undefined bodyEl reference) that could break the app when reopening with old chats",
+    "Keeps v3.5.0 thick mini seek bar, menu switch animation, smoothness pass and all-version update popup"
   ],
-  "published": "2026-12-28",
+  "published": "2026-12-29",
   "size": 49112741,
-  "sha256": "7a2e60f94d409cb4a4d722481d3e3dc2c29c217abbe2eeffc7bd210b3b1a8521",
+  "sha256": "4da6d4e39deaa26409cd6e1c593ac09b02227d9dcbc51708612b1098bb98f6c9",
   "min_version": "1.0.0"
 }
