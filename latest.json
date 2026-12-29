@@ -1,21 +1,21 @@
 {
   "app": "moetify",
-  "version": "3.6.1",
-  "versionCode": 30610,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.1.apk",
+  "version": "3.6.2",
+  "versionCode": 30620,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.2.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.1.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.1.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.1.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.2.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.2.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.2.apk"
   ],
   "notes": [
-    "v3.6.1: media worker is live (Cloudflare, KV-backed) and baked in as default - avatars, covers, post photos/videos and chat images upload to R2/worker and Firebase stores only the https URL",
-    "Fixed like-notification spam: one notification row per liker+post, legacy duplicates collapsed, and stale alerts older than 15 minutes never fire after an update",
-    "Fixed next/prev after returning from background: old audio source is stopped immediately when a new track loads, and a stuck load is retried by the play button",
-    "Keeps v3.5.1 playback resolver fix (ANDROID_VR client race) and v3.5.0 thick seek bar + tab animations"
+    "v3.6.2: Firebase bandwidth migration - Realtime Database shrank from 166.8 MB to ~1.3 MB by moving all stored base64 media (971 notification avatars, user avatars/covers, playlist covers) to the Cloudflare media worker; every media URL byte-verified, all IDs/relationships/timestamps preserved",
+    "firebase-cloud.js now uses incremental child listeners for users/posts/follows/threads instead of whole-node value listeners, with debounced initial apply - likes/comments/messages only transfer the changed child",
+    "Notification like dedupe + 15-minute stale-alert guard kept; all old notification IDs/meta verified unchanged (0 missing)",
+    "Full backup + rollback manifest kept locally (backups/moetify-rtdb-2026-12-29.json, MIGRATION-REPORT.md)"
   ],
   "published": "2026-12-29",
   "size": 49116911,
-  "sha256": "76fbb33cdef206b7a55d6ebf4ec6bf6323474075a62e60fe187d235aaf4bc543",
+  "sha256": "e4aeab29504217cecd4dda49bbd9a27203966f2543d36631caf7a96cf6708d45",
   "min_version": "1.0.0"
 }
