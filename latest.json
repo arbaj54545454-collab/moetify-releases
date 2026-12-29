@@ -1,23 +1,24 @@
 {
   "app": "moetify",
-  "version": "3.6.6",
-  "versionCode": 30660,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.6.apk",
+  "version": "3.6.7",
+  "versionCode": 30670,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.7.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.6.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.6.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.6.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.7.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.7.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.6.7.apk"
   ],
   "notes": [
-    "v3.6.6: Story editor - pinch with two fingers to rotate text/stickers (saved rotated in the posted slide), + Add another publishes the current slide and reopens the camera for the next one on the same story, shutter white flash + tap bounce on capture, pulsing red record button while holding, camera flip no longer blanks and asks for portrait 9:16 to avoid zoom",
-    "Update prompt now appears once per new version - no more repeated update notification on every launch or app resume",
-    "Posting photo/video: uploads have a hard timeout and a watchdog so the Post button can never stay stuck on Posting; shows a clear error and lets you retry",
-    "Playlists: restored Mohit Therapy (102), bollyWEED (7), Wanna be yours (2) in cloud + account backup, restored playlist cover picture, and added a guard so old phones can no longer wipe your songs or cover",
-    "Mini player: border ring re-measures itself whenever the player appears so the fixed white base + arrow progress always spans the full player; still no thumb, seek only on bottom strip, next only at 100%",
-    "Stories viewer: taps on the right side advance the story and can no longer click through to the profile underneath; Create tab glass animation is stronger (blur sweep) and Back stays in Social"
+    "v3.6.7: Chat - incoming messages now appear and scroll to the newest message automatically even while the keyboard is open, and received messages are saved so chats no longer disappear after reopening the app",
+    "Notifications: no buzz while you are already reading that chat; message notifications now carry the sender profile picture (https avatar saved on the notification row) even when the app is in background",
+    "Chat ticks: double tick is GREY when delivered, BLACK with a quick pop animation when seen (was blue)",
+    "Chat presence: a new WHITE dot sits beside the red/green dot and glows only while that person is inside YOUR chat - it stops glowing the moment they leave the chat",
+    "Playlists: cloud sync self-heals from the public playlists node when the account backup is empty, never shrinks a longer cloud shelf, and duplicate lp_ ids are cleaned so restored songs and covers actually show in the app",
+    "Update prompt: final seen-version guard inside the popup so the same version can never be offered twice; camera shows whole portrait/landscape stream instead of zoomed crop and hides old frames while switching",
+    "Create tab animation now runs on every device incl. perf-extreme with a stronger glass entrance; mini-player ring keeps fixed white base + arrow at active tip, no thumb, bottom seek track only"
   ],
   "published": "2026-12-29",
-  "size": 49129199,
-  "sha256": "2fcef0b71684af1db0d7bfbfbaf5f5d1efc5f4e781382701c64b6427cff6e9e5",
+  "size": 49133295,
+  "sha256": "a469233f9f6d75832cf98fa17e163be9590947b3a923d870e0fcd097044b001a",
   "min_version": "1.0.0"
 }
