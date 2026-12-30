@@ -1,26 +1,25 @@
 {
   "app": "moetify",
-  "version": "4.0.4",
-  "versionCode": 41040,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.4.apk",
+  "version": "4.0.5",
+  "versionCode": 41050,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.5.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.4.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.4.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.4.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.5.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.5.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.5.apk"
   ],
   "notes": [
-    "Background playback and notification controls: the foreground media service now stays sticky while playing or paused-but-queued, keeps its lock-screen/shade controls instead of detaching, and the activity no longer destroys the WebView/audio pipeline while the service is alive. Audio graph already runs with latencyHint playback for a larger buffer",
-    "Background notifications when the app is killed: native notification poller refreshes the Firebase token and checks new alerts every ~15 minutes and after reboot/update, posting OS notifications for messages, likes, comments, follows, mentions and story replies",
-    "Themes everywhere: active theme tokens now cover topbar, tabbar/dock, feed/player, library rows, playlists, detail pages, sheets, toasts, admin panel and camera studio controls so Red/Crimson/Monochrome/light themes leave no hardcoded surfaces behind. Short thought and note bubbles now hug their text instead of rendering oversized cards",
-    "Page transitions: light opacity-only fade added across tabs, social pages, detail pages, sheets and player sheet while keeping transform/filter off for low-end frame pacing",
-    "Stories: tapping your avatar/story ring opens your existing story; only the separate + button opens the story camera. Camera + button is its own 23px target away from the ring",
-    "Camera: device-screen aspect preview, clean edge frame, live 0.5x-5x zoom slider with -/+ steps and live 1.00x readout centered above the shutter; photo/video capture matches preview framing",
-    "Admin overrides: follower boosts/badges now survive stale poll races and failed writes via a pending-override ledger, so removing or toggling an override no longer drops boosted followers back to the real edge count; deleted playlists are tombstoned locally and remotely and filtered from cloud ingest/publish",
-    "Search and Spotify import: Moetify song search ranks full tracks over Shorts/clips, and manual search + auto-match share the same full-song filter (over 1 minute, junk edits dropped)",
-    "Retained from 4.0.3: mini-player border fix + thicker seek knob, merged profile playlist metadata, post song toggle, queue heard-set dedupe, upload retries, permanent post delete, performance CSS"
+    "Notification dot: opening Social's notifications now marks everything seen across the bell, activity and alert ledgers (with clock-skew margin) so the dot never stays stuck after you have viewed notifications; message alerts are no longer double-counted by the bell dot",
+    "Chat rewrite fixes: old messages are no longer re-sent automatically, bridged notification copies are never uploaded to threads, stale optimistic rows older than 90s are not re-pushed, chat history no longer expires after being seen (kept instead of vanishing), and sync echoes no longer repaint the open thread or yank the scroll position",
+    "Mini player: removed the thick white bar above the song title (the eyebrow label was inheriting a theme background) and kept the thicker 6px seek bar with bigger knob and touch zone",
+    "Lag and smoothness: blur-free chrome retained, off-screen feed posts/inbox rows/notifications skip layout+paint via content-visibility, chat thread rows are paint-contained, transition fades remain opacity-only and light for low-end phones",
+    "Screen-off playback: foreground media service stays sticky while playing or paused-with-queue, holds its partial wake lock + high-perf Wi-Fi lock only while playing, and the activity no longer tears down the WebView/audio pipeline while the service is alive; cold-launch session restore is now always paused so opening the app never silently auto-plays a restored or long track",
+    "Admin: new Live chat preview toggle under Controls -> Feature flags to turn the live typing/listening preview on or off for users",
+    "Notifications when app is closed: native background alert poller now uses Doze-safe one-shot alarms re-armed after each poll (~15 min) and after reboot/update, refreshes the Firebase token, and posts OS notifications only for new alerts; JS bridge syncs the signed-in account/tokens on launch and resume",
+    "Retained from 4.0.4: full theme token coverage, light app-wide fades, own-story avatar vs separate + button, live 0.5x-5x camera zoom, admin override pending ledger, playlist tombstones, full-track search ranking over Shorts, upload retries, queue dedupe"
   ],
   "published": "2026-12-30",
-  "size": 49170159,
-  "sha256": "c53c2c37e2c32b3b155daa51e8810f29132d8cbffb475f675638b6cb748a1225",
+  "size": 49174255,
+  "sha256": "0b834a441f6c260abddcd052cb871fbc8760ad60548ad6328000a9247d109275",
   "min_version": "1.0.0"
 }
