@@ -1,26 +1,28 @@
 {
   "app": "moetify",
-  "version": "3.9.9",
-  "versionCode": 30990,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.9.9.apk",
+  "version": "4.0.0",
+  "versionCode": 40990,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.0.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.9.9.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.9.9.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-3.9.9.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.0.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.0.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.0.apk"
   ],
   "notes": [
-    "Stories: friends can now like any story (heart lights up and the owner sees the like in the cloud); attached songs play inside the story, automatically pausing the main music and resuming it when the story closes",
-    "Story music: pick the song, then trim its length (5-60 s) with the new slider; the attached song shows live on the camera screen when you tap Use, and plays for the trimmed length",
-    "Stories: active unseen stories now draw a golden ring around every avatar (home, chats, explore, posts); tapping the avatar opens that story, and the ring clears once you have seen it",
-    "Story camera: preview always fills the 9:16 stage with no black bars, pinch/slide up while holding the shutter zooms like Snapchat, 1x/2x/3x zoom buttons, photos and recorded videos are cropped to exactly what the preview showed, and the Gallery button opens the picker directly",
-    "Story music search: the keyboard stays up while typing and results update in place instead of rebuilding the panel; the attached song no longer disappears on the story screen",
-    "Posts: a song attached to a photo or text post now shows a chat-style seek bar that plays the song, pauses the mini player while it plays and seeks anywhere; long tracks use their official stream",
-    "Themes: Cream Latte, Snow Silver, Paper White and Light Rainbow now render their real palettes; all light themes got high-contrast text, cards, sheets, switches, mini player, play/pause, seek bar, liked songs, + buttons, chat bubbles, notification bell and the MOETIFY Social banner with proper borders",
-    "Highlights got a three-dot menu to delete a highlight; Admin panel gained a Stories tab where the admin can view any active story, delete a story permanently, and publish a story as any user",
-    "Main app tab switching animation restored; app opening and menu switches are lighter and smoother, and chat photos now resolve reliably to the media worker URL"
+    "Background audio fixed: songs no longer pause or stop when the screen turns off, the app is backgrounded, the camera opens or the phone is under heavy load; crackle under load reduced and the media notification controls stay alive in the background",
+    "Presence: active and listening users now show Active / listening / In chat instead of a stale 'last seen 15h ago'",
+    "Themes: switching theme now recolors every surface - + icons, liked songs, mini player play/pause and seek bar, player seek bar, chat borders, explore chips, home shelves, story rings, notification options, MOETIFY Social banner and the profile header",
+    "Stories: tapping your own profile picture opens your own story instead of the camera; the + ring still opens the creator; own stories are viewable without opening the camera",
+    "Story camera: zoom control is now a compact ring just above the shutter with a slider, + and - buttons, pinch and mouse-wheel zoom; zoom goes freely from 0.5x to 5x, and zooming out shows the full sensor frame with black around it (photo and recorded video match the preview)",
+    "Posts: media upload timeout raised to 45s with a longer watchdog so large photos and videos finish on slow mobile data instead of saying Media upload failed",
+    "Playlists: deleting a playlist removes it from the cloud shelf immediately so it no longer reappears on the profile",
+    "Admin: follower boosts, badges and profile overrides now stay applied for every user even when the admin panel is closed",
+    "Artists: profile photos load faster with more parallel batches and shorter retry timeouts",
+    "Spotify import and manual search: results only show real full songs over one minute, Shorts/reels/status clips and slowed/remix edits are excluded, and the exact song + artist + length ranks first",
+    "Thought bubbles are snug around short text; whole-window menu transition restored for every main tab (not only Library)"
   ],
-  "published": "2026-12-29",
-  "size": 49153775,
-  "sha256": "65b5075e990258b1eaf183a47768e2537bc2968becb63fc5548ca6a093ae5df9",
+  "published": "2026-12-30",
+  "size": 49157871,
+  "sha256": "9e80dbb84d23c22f2fc8d382c9e2a952d4c8de73549ff39f356c920682b3d29a",
   "min_version": "1.0.0"
 }
