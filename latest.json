@@ -1,25 +1,25 @@
 {
   "app": "moetify",
-  "version": "4.0.6",
-  "versionCode": 41060,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.6.apk",
+  "version": "4.0.7",
+  "versionCode": 41070,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.7.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.6.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.6.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.6.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.7.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.7.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.7.apk"
   ],
   "notes": [
-    "Notification dot, real fix: likes without a likeAt timestamp no longer fall back to the post's createdAt (so old likes on a new post stopped looking unread forever); activity rows dedupe by liker/post/type identity instead of timestamp so DB rows and live notifications no longer double-count; Activity re-stamps seen after paint and 1.1s later so the dot cannot survive a visit",
-    "Screen-off music stop, real fix: the foreground media service now runs a 2s audio watchdog that calls into the page (window.moetifyAudioNudge) to resume the AudioContext and re-kick the audio element even when Android throttles WebView timers on screen-off; full wake lock + high-perf Wi-Fi lock while playing; sticky service keeps the WebView/audio proxy alive",
-    "No more screen refresh: switching Social menus no longer rebuilds the cached page body 420ms later; it diffs top-level children and swaps only the elements that actually changed, keeping scroll and focus untouched",
-    "Mini player: verified the 'Now playing' eyebrow has fully transparent background and no filled block above the title (probe: suspects=[], emBg rgba(0,0,0,0), title clean); 6px seek bar kept",
-    "Cold launch: restored session is always paused, so opening the app cannot silently auto-play a restored/10+ minute track",
-    "Chat: old messages are not re-sent (bridge rows never uploaded, stale optimistic rows dropped after 90s), history no longer expires after being seen, open thread repaints only when visible rows change and only autoscrolls near bottom",
-    "Admin: Live chat preview toggle under Controls -> Feature flags turns the live typing preview on/off for users",
-    "Kept from 4.0.5: reliable Doze-safe background alert poller, theme coverage, light opacity-only transitions, own-story avatar vs + button, live camera zoom, admin override ledger, playlist tombstones, full-track search ranking"
+    "Share thoughts / notes: the note bubble now shows every word you wrote instead of cutting off after a few words and adding an ellipsis (probe: full 82-char note rendered, 3 lines, no clamp, overflow visible)",
+    "Song notes: removed the spinning/wave animation from the story-tray border and note sheet - the ring stays a clean static border, equalizer bars hidden",
+    "Deleted posts stay deleted: delete now flushes to disk immediately from the post detail page too, plus a durable local deleted-post ledger blocks any cloud snapshot from resurrecting a deleted post after reloads, updates or re-syncs (probe: delete persisted, ledger recorded, cloud re-add blocked, merge test passes)",
+    "Mini-player seek knob: the knob now sits exactly where you tap or drag on the seek bar instead of sticking at the start (inline position declared important so the stylesheet cannot pin it to 0)",
+    "Post song cards: always show title + artist (accepts title/name/trackName and artist/channel/channelTitle/artistName/uploader/author variants, falls back to 'Unknown artist'); the seek bar on a post song is inert until that song is already playing, only tapping the song card starts playback",
+    "Posting media no longer fails with 'Media upload failed': shorter upload timeouts + fewer retries, and if the cloud media worker still fails a photo is compressed to a safe local JPEG and posted immediately, videos within the cap post locally; only oversized videos ask to trim",
+    "Camera: studio open joins the already-warmed camera stream so it opens instantly; requests high-resolution 1080p/720p constraints; capture and shutter preview use the full-resolution frame instead of a 540px thumbnail, with the preview following the camera's own aspect ratio",
+    "Smoother low-end Android: Social route/menu switches have no page animation, chat rows and feed rows use content-visibility containment, light opacity-only transitions kept"
   ],
   "published": "2026-12-30",
-  "size": 49174255,
-  "sha256": "3c32773cbcba4734d8db0b48feae7b9431f98cde5aceeb438610caad8d49918c",
+  "size": 49178351,
+  "sha256": "2ca0f10fb0f55bada5ac194ace3cf7f6e98ebc0959f7c12b5fef759633fc5053",
   "min_version": "1.0.0"
 }
