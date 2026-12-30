@@ -1,26 +1,27 @@
 {
   "app": "moetify",
-  "version": "4.0.11",
-  "versionCode": 41110,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.11.apk",
+  "version": "4.0.12",
+  "versionCode": 41120,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.12.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.11.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.11.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.11.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.12.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.12.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.12.apk"
   ],
   "notes": [
-    "Light themes fixed end to end: Paper White, Snow Silver, Cream Latte and Light Rainbow now recolour every surface with readable contrast. Active chips/segments, switches, primary buttons, the tab bar, the mini player, Now Playing (stage, mode pill, seek rail, controls, Up Next panel), Social (feed, likes, comments, chat bubbles, composer, bottom nav) and Settings all use a deep accent twin computed per palette",
-    "Toasts no longer pile up over a sheet header: same-kind notices (theme picks) replace each other, at most two show while a sheet is open and they rise from the bottom above the safe area",
-    "Bigger touch targets without changing the look: the Home More / See all links, brand word, Now Playing artist pill and mute button now have 36-44px invisible hit areas",
-    "Theme rail: opening Settings scrolls the active theme tile into view, picking a theme centres it, the rail snaps with a soft fade edge; switching themes adds a one-shot accent bloom and tab pop",
-    "Note sheet keeps your words: after picking a song the thought textarea is refilled from state and auto-grown (it used to come back empty while the counter still showed text)",
-    "New users skip the username wizard: a handle and display name are generated from the account email (unique, claimed in the cloud when attached) and marked onboarded, so a fresh Gmail lands straight in the app; the wizard remains only as a fallback",
-    "Micro-motion that costs nothing on a 2020 phone: theme bloom, slow breathing halo on the mini-player play button while music runs, heart pop on like, bookmark tick on save, grabber glow on sheet drag - all transform/opacity only and all disabled by Motion & shine = off or Extreme mode",
-    "Keeps every v4.0.10 fix: no update popup for fresh installs or up-to-date users, version-gated update alerts, quiet admin polling, capped toasts, note sheet text retention",
-    "Audit verified headless against the live engine: 36 themes, all sheets, playback, video mode, search, Social feed/thread/comment/reply/note/composer, zero console errors"
+    "Chat messages are now permanent: the 30-minute expiry is gone from the app, and a live message always wins over an old {exp:1} tombstone during cloud merge. Old installs that still send tombstones can no longer wipe your text on a new build",
+    "A cloud chat vault keeps a copy of every live message and restores any message that an old client tombstones or a stale snapshot deletes, within a minute of a check",
+    "Earlier lost messages restored to the live database: all 77 tombstoned rows from the old builds plus 326 expired rows in the main thread recovered from backups into the vault and threads",
+    "Instant track switching: the next track's stream URL and loudness are pre-resolved and reused, so next/previous and song taps skip the /api/stream round-trip (stale URLs still self-heal with a fresh resolve)",
+    "Faster video warm-up: next-track video metadata is pre-warmed 300 ms after a track starts instead of 900 ms",
+    "Firebase download diet: the every-2-minute client poll no longer pulls admin/stats or stories (those load only while the Admin panel is open), cut from ~1.5 MB+ per tick to the tiny control nodes",
+    "Admin panel live watch relaxed: live poll every 30 s and full snapshot every 5 minutes instead of full snapshots every 24 s; play-log ticker is capped at 60 entries; heartbeats throttled to 20 s",
+    "Cleared live database bloat: 511 stale listening rows, 594 stale presence rows, 1834 old play-log ticker entries and the dead 29 KB legacy update popup removed (root tree 3.4 MB to ~2.9 MB)",
+    "Release popup on every version: each published release announces itself once to every user of every installed version (same-version users see \"What's new\" with Got it; older builds get Update now). Later/Got it still never nags twice for the same version",
+    "Keeps everything from v4.0.11: light-theme contrast, grouped bottom toasts, bigger tap targets, theme rail centring and bloom, note text kept after song pick, auto onboarding without the username wizard, tasteful micro-motion"
   ],
   "published": "2026-12-30",
-  "size": 49190639,
-  "sha256": "6765bbba1f5de448462f91bd703d1257b03357a261efb951f18eb697c3cd88b4",
+  "size": 49194735,
+  "sha256": "e622390dd1bc035c6e0c6ae40936120384e1bcd6386bb3530886e9e7e7cb729f",
   "min_version": "1.0.0"
 }
