@@ -1,26 +1,26 @@
 {
   "app": "moetify",
-  "version": "4.0.3",
-  "versionCode": 41030,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.3.apk",
+  "version": "4.0.4",
+  "versionCode": 41040,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.4.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.3.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.3.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.3.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.4.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.4.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.4.apk"
   ],
   "notes": [
-    "Mini player: removed the white top border/highlight completely and dropped the heavy backdrop blur. The seek line is now a thicker 6px bar with a bigger thumb that appears while dragging and instant response so scrubbing feels accurate",
-    "Profile playlists: local Library playlists, cached rows and cloud rows are now merged and normalized together, so every playlist shows its real name, track titles and durations instead of an empty shell. Clock-style durations like 3:05 are parsed correctly",
-    "Post songs: tapping a song in a post now starts it reliably, toggles pause/resume when tapped again, and keeps the post progress bar in sync. Song metadata and durations are normalized across posts, playlists and the player",
-    "Queue: songs that have already played or been skipped are remembered for the session and blocked from radio refills, smart-mix appends and manual queue additions; duplicates are pruned so skipped songs do not come back",
-    "Media upload: longer 70s per-attempt timeout with 3 attempts and a refreshed sign-in token, keeping total wait inside the post watchdog so slow mobile connections stop failing as Media upload failed",
-    "Deleted posts: deleting a post now writes a local + remote tombstone and removes the RTDB row, so the post cannot be resurrected by cache/cloud merge after a refresh or update",
-    "Camera: preview, photo capture and video recording now use the phone's own screen aspect ratio instead of a hardcoded 9:16 strip, with a clean edge frame around the view. The zoom bar is horizontally centered directly above the shutter button",
-    "Performance: removed expensive backdrop blur from app chrome, froze decorative infinite animations (premium particles, cover sheen, orb drift, avatar ring spin), kept functional spinners/skeletons/EQs, and used content-visibility for long feeds/grids to cut lag",
-    "All earlier fixes retained: background audio, presence, themes, own story, camera zoom range, playlists cloud delete, admin overrides, artists and Spotify real-song filter"
+    "Background playback and notification controls: the foreground media service now stays sticky while playing or paused-but-queued, keeps its lock-screen/shade controls instead of detaching, and the activity no longer destroys the WebView/audio pipeline while the service is alive. Audio graph already runs with latencyHint playback for a larger buffer",
+    "Background notifications when the app is killed: native notification poller refreshes the Firebase token and checks new alerts every ~15 minutes and after reboot/update, posting OS notifications for messages, likes, comments, follows, mentions and story replies",
+    "Themes everywhere: active theme tokens now cover topbar, tabbar/dock, feed/player, library rows, playlists, detail pages, sheets, toasts, admin panel and camera studio controls so Red/Crimson/Monochrome/light themes leave no hardcoded surfaces behind. Short thought and note bubbles now hug their text instead of rendering oversized cards",
+    "Page transitions: light opacity-only fade added across tabs, social pages, detail pages, sheets and player sheet while keeping transform/filter off for low-end frame pacing",
+    "Stories: tapping your avatar/story ring opens your existing story; only the separate + button opens the story camera. Camera + button is its own 23px target away from the ring",
+    "Camera: device-screen aspect preview, clean edge frame, live 0.5x-5x zoom slider with -/+ steps and live 1.00x readout centered above the shutter; photo/video capture matches preview framing",
+    "Admin overrides: follower boosts/badges now survive stale poll races and failed writes via a pending-override ledger, so removing or toggling an override no longer drops boosted followers back to the real edge count; deleted playlists are tombstoned locally and remotely and filtered from cloud ingest/publish",
+    "Search and Spotify import: Moetify song search ranks full tracks over Shorts/clips, and manual search + auto-match share the same full-song filter (over 1 minute, junk edits dropped)",
+    "Retained from 4.0.3: mini-player border fix + thicker seek knob, merged profile playlist metadata, post song toggle, queue heard-set dedupe, upload retries, permanent post delete, performance CSS"
   ],
   "published": "2026-12-30",
-  "size": 49161967,
-  "sha256": "d289052695c6c67bd7da8d8632c0a8261e8bc5d78b80d3f15744dcbfb6828045",
+  "size": 49170159,
+  "sha256": "c53c2c37e2c32b3b155daa51e8810f29132d8cbffb475f675638b6cb748a1225",
   "min_version": "1.0.0"
 }
