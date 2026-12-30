@@ -1,25 +1,23 @@
 {
   "app": "moetify",
-  "version": "4.0.7",
-  "versionCode": 41070,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.7.apk",
+  "version": "4.0.8",
+  "versionCode": 41080,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.8.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.7.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.7.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.7.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.8.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.8.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.8.apk"
   ],
   "notes": [
-    "Share thoughts / notes: the note bubble now shows every word you wrote instead of cutting off after a few words and adding an ellipsis (probe: full 82-char note rendered, 3 lines, no clamp, overflow visible)",
-    "Song notes: removed the spinning/wave animation from the story-tray border and note sheet - the ring stays a clean static border, equalizer bars hidden",
-    "Deleted posts stay deleted: delete now flushes to disk immediately from the post detail page too, plus a durable local deleted-post ledger blocks any cloud snapshot from resurrecting a deleted post after reloads, updates or re-syncs (probe: delete persisted, ledger recorded, cloud re-add blocked, merge test passes)",
-    "Mini-player seek knob: the knob now sits exactly where you tap or drag on the seek bar instead of sticking at the start (inline position declared important so the stylesheet cannot pin it to 0)",
-    "Post song cards: always show title + artist (accepts title/name/trackName and artist/channel/channelTitle/artistName/uploader/author variants, falls back to 'Unknown artist'); the seek bar on a post song is inert until that song is already playing, only tapping the song card starts playback",
-    "Posting media no longer fails with 'Media upload failed': shorter upload timeouts + fewer retries, and if the cloud media worker still fails a photo is compressed to a safe local JPEG and posted immediately, videos within the cap post locally; only oversized videos ask to trim",
-    "Camera: studio open joins the already-warmed camera stream so it opens instantly; requests high-resolution 1080p/720p constraints; capture and shutter preview use the full-resolution frame instead of a 540px thumbnail, with the preview following the camera's own aspect ratio",
-    "Smoother low-end Android: Social route/menu switches have no page animation, chat rows and feed rows use content-visibility containment, light opacity-only transitions kept"
+    "Chat scrolling/typing fixed: removed content-visibility skipping from message rows and chat list rows (it tore down painted photos/GIFs and re-decoded them while scrolling, which was the picture/text refresh + lag), kept cheap layout containment and disabled per-bubble pop/enter animations",
+    "Chat message rows never rebuild for receipt ticks: base DOM signature vs tick signature split so seen/delivered ticks patch in place, vaulted photo resolution no longer changes the row signature, and changed/expired message windows are handled without flicker",
+    "Posting actually fixed at the source: the Cloudflare media worker rejected every upload from native Google/password sessions because they have no Firebase ID token (401). Worker redeployed with X-Moetify-Key app-key auth (Firebase token still accepted) and verified: upload 200, returned /f/ url fetches back, no-auth still 401. App sends the key header, shrinks oversized photos before upload, 40s watchdog, local compression fallback retained",
+    "Playback never stops by itself: corrected inverted _wantPause/_userPause state machine (system pause on screen-off/background was not being kicked back, user pause/play/next could leave playing state wrong), native 2s watchdog now rolls to the next song when the audio element has ended even if JS timers are frozen, resumes after 12s stuck loads and on network return, and dispatches resume/nudge on app foreground",
+    "Android keep-alive: when the task is swiped/destroyed while music plays the kept WebView + AudioProxy are now adopted by the next launch instead of building a second WebView (which killed playback and cold-reloaded); foreground service, wake/WiFi locks and START_STICKY retained",
+    "Faster feel: no per-bubble animations on send, chat/feed row containment, no content-visibility teardown on low-end GPUs, Social route animations removed"
   ],
   "published": "2026-12-30",
   "size": 49178351,
-  "sha256": "2ca0f10fb0f55bada5ac194ace3cf7f6e98ebc0959f7c12b5fef759633fc5053",
+  "sha256": "566491fbff97ac9d1ffa32d5ef7b9de7e6881188acf8466eb970d2db739e6b74",
   "min_version": "1.0.0"
 }
