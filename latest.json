@@ -1,23 +1,26 @@
 {
   "app": "moetify",
-  "version": "4.0.10",
-  "versionCode": 41100,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.10.apk",
+  "version": "4.0.11",
+  "versionCode": 41110,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.11.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.10.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.10.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.10.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.11.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.11.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.11.apk"
   ],
   "notes": [
-    "No update popup for new users: a fresh install or cleared-data first launch never shows the update popup or any admin popup (rate/report/poll/update); the built-in update check waits for a later launch and a signed-in account",
-    "Update notifications are version-gated: an admin update alert now needs a target version and only reaches users on an OLDER installed version. Legacy update blasts with no target version are ignored, so nobody on the latest build sees 'New MOETIFY update is ready' again",
-    "Social stops doing per-frame DOM work: the player time event used to run mini-player, dock, thread-seek and post-seek DOM updates every frame while Social was open; now throttled to ~5/sec, skipped while hidden, the chat route skips mini/dock, and post-seek rows are cached instead of querying the whole root every frame",
-    "User decoration is cached: Admin.decorate (called for every user on every social row paint) burned ~1.6s of main-thread time per 3s idle on a real phone; merged results are memoized per user fields + admin override epoch, email keys are memoized, and the admin poll no longer bumps the override epoch when nothing changed",
-    "Admin polling stays quiet: the 20s light poll compares the returned tree and skips re-applying overrides and re-emitting to featured/nav/admin UI when nothing changed, removing the periodic refresh and cache flush",
-    "Keeps every v4.0.9 fix: instant chat typing, zero-refresh social, keyboard-safe note/song sheets, aligned seek dot, robust official videos, persistent sync base"
+    "Light themes fixed end to end: Paper White, Snow Silver, Cream Latte and Light Rainbow now recolour every surface with readable contrast. Active chips/segments, switches, primary buttons, the tab bar, the mini player, Now Playing (stage, mode pill, seek rail, controls, Up Next panel), Social (feed, likes, comments, chat bubbles, composer, bottom nav) and Settings all use a deep accent twin computed per palette",
+    "Toasts no longer pile up over a sheet header: same-kind notices (theme picks) replace each other, at most two show while a sheet is open and they rise from the bottom above the safe area",
+    "Bigger touch targets without changing the look: the Home More / See all links, brand word, Now Playing artist pill and mute button now have 36-44px invisible hit areas",
+    "Theme rail: opening Settings scrolls the active theme tile into view, picking a theme centres it, the rail snaps with a soft fade edge; switching themes adds a one-shot accent bloom and tab pop",
+    "Note sheet keeps your words: after picking a song the thought textarea is refilled from state and auto-grown (it used to come back empty while the counter still showed text)",
+    "New users skip the username wizard: a handle and display name are generated from the account email (unique, claimed in the cloud when attached) and marked onboarded, so a fresh Gmail lands straight in the app; the wizard remains only as a fallback",
+    "Micro-motion that costs nothing on a 2020 phone: theme bloom, slow breathing halo on the mini-player play button while music runs, heart pop on like, bookmark tick on save, grabber glow on sheet drag - all transform/opacity only and all disabled by Motion & shine = off or Extreme mode",
+    "Keeps every v4.0.10 fix: no update popup for fresh installs or up-to-date users, version-gated update alerts, quiet admin polling, capped toasts, note sheet text retention",
+    "Audit verified headless against the live engine: 36 themes, all sheets, playback, video mode, search, Social feed/thread/comment/reply/note/composer, zero console errors"
   ],
   "published": "2026-12-30",
-  "size": 49186543,
-  "sha256": "699f8f2ba8e06102518e0ce3c8bdd28d9e8248e49da0416900d648b2b8519c61",
+  "size": 49190639,
+  "sha256": "6765bbba1f5de448462f91bd703d1257b03357a261efb951f18eb697c3cd88b4",
   "min_version": "1.0.0"
 }
