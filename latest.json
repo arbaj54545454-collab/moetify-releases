@@ -1,27 +1,25 @@
 {
   "app": "moetify",
-  "version": "4.0.12",
-  "versionCode": 41120,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.12.apk",
+  "version": "4.0.13",
+  "versionCode": 41130,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.13.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.12.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.12.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.12.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.13.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.13.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.13.apk"
   ],
   "notes": [
-    "Chat messages are now permanent: the 30-minute expiry is gone from the app, and a live message always wins over an old {exp:1} tombstone during cloud merge. Old installs that still send tombstones can no longer wipe your text on a new build",
-    "A cloud chat vault keeps a copy of every live message and restores any message that an old client tombstones or a stale snapshot deletes, within a minute of a check",
-    "Earlier lost messages restored to the live database: all 77 tombstoned rows from the old builds plus 326 expired rows in the main thread recovered from backups into the vault and threads",
-    "Instant track switching: the next track's stream URL and loudness are pre-resolved and reused, so next/previous and song taps skip the /api/stream round-trip (stale URLs still self-heal with a fresh resolve)",
-    "Faster video warm-up: next-track video metadata is pre-warmed 300 ms after a track starts instead of 900 ms",
-    "Firebase download diet: the every-2-minute client poll no longer pulls admin/stats or stories (those load only while the Admin panel is open), cut from ~1.5 MB+ per tick to the tiny control nodes",
-    "Admin panel live watch relaxed: live poll every 30 s and full snapshot every 5 minutes instead of full snapshots every 24 s; play-log ticker is capped at 60 entries; heartbeats throttled to 20 s",
-    "Cleared live database bloat: 511 stale listening rows, 594 stale presence rows, 1834 old play-log ticker entries and the dead 29 KB legacy update popup removed (root tree 3.4 MB to ~2.9 MB)",
-    "Release popup on every version: each published release announces itself once to every user of every installed version (same-version users see \"What's new\" with Got it; older builds get Update now). Later/Got it still never nags twice for the same version",
-    "Keeps everything from v4.0.11: light-theme contrast, grouped bottom toasts, bigger tap targets, theme rail centring and bloom, note text kept after song pick, auto onboarding without the username wizard, tasteful micro-motion"
+    "Chats: the Share thoughts tray is tighter — 80px tiles with a 4px gap instead of 100px + 14px, so avatars sit close together with no dead space; snap scrolling and no lag on swipe",
+    "Last seen now shows for offline friends under their note in the tray (\"last seen 5m ago\"), updates live when someone goes offline without a full redraw, and falls back to the listening-status timestamp when a presence row is missing",
+    "Presence and last-seen rows that were swept from the live database were restored (85 presence rows + 411 heartbeat rows) so every account has its last seen again; a listener who hides last seen stays hidden",
+    "Chat messages are permanent: the 30-minute expiry is gone from the app, a live message always beats an old {exp:1} tombstone during merge, and the cloud chat vault restores any message an old install tombstones or a stale snapshot deletes within a minute",
+    "Instant track switching: the next track's stream URL and loudness are pre-resolved and reused (stale URLs still self-heal with a fresh resolve); video warm-up moved from 900 ms to 300 ms",
+    "Firebase download diet: the every-2-minute poll no longer pulls admin/stats or stories, the admin live watch is 30 s live + 5 min full (was full every 24 s), the play ticker is capped at 60 and heartbeats are throttled to 20 s — the tens of GB per day burn is gone",
+    "Every published release pops once for every user on every version: older builds get Update now / Later, same-version builds see What's new with Got it",
+    "Keeps v4.0.11 polish: light-theme contrast, grouped bottom toasts, bigger tap targets, theme rail centring and bloom, note text kept after song pick, auto onboarding without the username wizard, tasteful micro-motion"
   ],
   "published": "2026-12-30",
   "size": 49194735,
-  "sha256": "e622390dd1bc035c6e0c6ae40936120384e1bcd6386bb3530886e9e7e7cb729f",
+  "sha256": "b6ad736d45ec768e3277c523844da174189ca322479601a5be3af3d33c5f1d60",
   "min_version": "1.0.0"
 }
