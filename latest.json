@@ -1,28 +1,20 @@
 {
   "app": "moetify",
-  "version": "4.0.0",
-  "versionCode": 40990,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.0.apk",
+  "version": "4.0.1",
+  "versionCode": 41010,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.1.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.0.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.0.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.0.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.1.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.1.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.1.apk"
   ],
   "notes": [
-    "Background audio fixed: songs no longer pause or stop when the screen turns off, the app is backgrounded, the camera opens or the phone is under heavy load; crackle under load reduced and the media notification controls stay alive in the background",
-    "Presence: active and listening users now show Active / listening / In chat instead of a stale 'last seen 15h ago'",
-    "Themes: switching theme now recolors every surface - + icons, liked songs, mini player play/pause and seek bar, player seek bar, chat borders, explore chips, home shelves, story rings, notification options, MOETIFY Social banner and the profile header",
-    "Stories: tapping your own profile picture opens your own story instead of the camera; the + ring still opens the creator; own stories are viewable without opening the camera",
-    "Story camera: zoom control is now a compact ring just above the shutter with a slider, + and - buttons, pinch and mouse-wheel zoom; zoom goes freely from 0.5x to 5x, and zooming out shows the full sensor frame with black around it (photo and recorded video match the preview)",
-    "Posts: media upload timeout raised to 45s with a longer watchdog so large photos and videos finish on slow mobile data instead of saying Media upload failed",
-    "Playlists: deleting a playlist removes it from the cloud shelf immediately so it no longer reappears on the profile",
-    "Admin: follower boosts, badges and profile overrides now stay applied for every user even when the admin panel is closed",
-    "Artists: profile photos load faster with more parallel batches and shorter retry timeouts",
-    "Spotify import and manual search: results only show real full songs over one minute, Shorts/reels/status clips and slowed/remix edits are excluded, and the exact song + artist + length ranks first",
-    "Thought bubbles are snug around short text; whole-window menu transition restored for every main tab (not only Library)"
+    "Mini player: the perimeter ring, arrow marker and border-drawing animation are removed. The mini player now has one clean line at the bottom that shows the song length / position and lets you drag to change it",
+    "Smoother app: tab switches use a faster compositor-only window transition (no blur filter), instant tap response and contained scrolling",
+    "All v4.0.0 fixes retained and re-verified: background audio survival, honest active/listening presence, full theme recoloring, own story opens own viewer, free 0.5x-5x camera zoom ring above the shutter, longer upload timeout, playlist removal from cloud, admin overrides always applied, faster artist photos, real full-song Spotify filter, snug thought bubbles"
   ],
   "published": "2026-12-30",
   "size": 49157871,
-  "sha256": "9e80dbb84d23c22f2fc8d382c9e2a952d4c8de73549ff39f356c920682b3d29a",
+  "sha256": "aeee6332e4a23680c5e90cec1c235d7fb70081b4a1ce20718ce47add4d639537",
   "min_version": "1.0.0"
 }
