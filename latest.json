@@ -1,25 +1,23 @@
 {
   "app": "moetify",
-  "version": "4.0.9",
-  "versionCode": 41090,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.9.apk",
+  "version": "4.0.10",
+  "versionCode": 41100,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.10.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.9.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.9.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.9.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.10.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.10.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.10.apk"
   ],
   "notes": [
-    "Chat typing is instant: the per-key input handler no longer runs Firebase drafting/presence work synchronously (trailing 80ms debounce, draft writes throttled 24ms -> 320ms), long-line autosize skips layout reads for short single-line text, and the textarea's will-change:height layer is removed so typed glyphs paint on the keypress frame",
-    "Social stops refreshing on its own: removed every :has() selector from hot chat/feed rules (old WebViews re-evaluate them on every DOM mutation), removed the per-child fade animation that re-ran on every post/sheet/body patch, removed non-light live events (notifications, playlists) from repainting an open chat transcript",
-    "Note composer keyboard stays open: repaints never rebuild the note sheet while #s2-note-inp is focused (live value, caret and scroll preserved), the textarea text is filled from state instead of baked into markup, and textarea grows with the text",
-    "Add-song keyboard stays open: note -> song picker -> note and composer -> song picker -> composer switches mark keepFocus, skip the old blur and put the cursor back into the search field / thought box",
-    "Share thoughts/notes aligned: the note bubble column was widened to 100px so the full thought and its placeholder sit inside their own column in one aligned row without touching the next friend; sheet textarea now has its own bottom padding for the counter so text never runs under it",
-    "Mini-player seek dot centered on the fill line: v340/v350 left a translateY(-50%) that lifted the knob 8px above the track; transform is reset to none while inline left/opacity still track the drag (measured knob center 752 = fill center 752)",
-    "Official music videos play for far more songs: label uploads not tagged OMV by YouTube Music are accepted when the title says official/full/video song, the channel is an artist/label channel, the title matches cleanly and there are no lyric/cover/remix markers; added a third 'video song' search pass (regional/label uploads), parallel producer verification of the top two candidates and a higher title recall gate",
-    "Deleted accounts stay deleted, profile edits persist, follows stop reverting: the 3-way sync base and known-remote id set are now persisted per account across app restarts/updates, a local-only user row that is not in the cloud or the last synced base is never pushed back, cloud deletions of previously synced users win over stale local copies, and follow tombstones survive the base reload"
+    "No update popup for new users: a fresh install or cleared-data first launch never shows the update popup or any admin popup (rate/report/poll/update); the built-in update check waits for a later launch and a signed-in account",
+    "Update notifications are version-gated: an admin update alert now needs a target version and only reaches users on an OLDER installed version. Legacy update blasts with no target version are ignored, so nobody on the latest build sees 'New MOETIFY update is ready' again",
+    "Social stops doing per-frame DOM work: the player time event used to run mini-player, dock, thread-seek and post-seek DOM updates every frame while Social was open; now throttled to ~5/sec, skipped while hidden, the chat route skips mini/dock, and post-seek rows are cached instead of querying the whole root every frame",
+    "User decoration is cached: Admin.decorate (called for every user on every social row paint) burned ~1.6s of main-thread time per 3s idle on a real phone; merged results are memoized per user fields + admin override epoch, email keys are memoized, and the admin poll no longer bumps the override epoch when nothing changed",
+    "Admin polling stays quiet: the 20s light poll compares the returned tree and skips re-applying overrides and re-emitting to featured/nav/admin UI when nothing changed, removing the periodic refresh and cache flush",
+    "Keeps every v4.0.9 fix: instant chat typing, zero-refresh social, keyboard-safe note/song sheets, aligned seek dot, robust official videos, persistent sync base"
   ],
   "published": "2026-12-30",
-  "size": 49182447,
-  "sha256": "98921ac92c0f5385f69066e9ecdac03de3019be8588312f1ee97a3bc92128e45",
+  "size": 49186543,
+  "sha256": "699f8f2ba8e06102518e0ce3c8bdd28d9e8248e49da0416900d648b2b8519c61",
   "min_version": "1.0.0"
 }
