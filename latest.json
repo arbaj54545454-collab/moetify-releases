@@ -1,25 +1,25 @@
 {
   "app": "moetify",
-  "version": "4.0.5",
-  "versionCode": 41050,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.5.apk",
+  "version": "4.0.6",
+  "versionCode": 41060,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.6.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.5.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.5.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.5.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.6.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.6.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.6.apk"
   ],
   "notes": [
-    "Notification dot: opening Social's notifications now marks everything seen across the bell, activity and alert ledgers (with clock-skew margin) so the dot never stays stuck after you have viewed notifications; message alerts are no longer double-counted by the bell dot",
-    "Chat rewrite fixes: old messages are no longer re-sent automatically, bridged notification copies are never uploaded to threads, stale optimistic rows older than 90s are not re-pushed, chat history no longer expires after being seen (kept instead of vanishing), and sync echoes no longer repaint the open thread or yank the scroll position",
-    "Mini player: removed the thick white bar above the song title (the eyebrow label was inheriting a theme background) and kept the thicker 6px seek bar with bigger knob and touch zone",
-    "Lag and smoothness: blur-free chrome retained, off-screen feed posts/inbox rows/notifications skip layout+paint via content-visibility, chat thread rows are paint-contained, transition fades remain opacity-only and light for low-end phones",
-    "Screen-off playback: foreground media service stays sticky while playing or paused-with-queue, holds its partial wake lock + high-perf Wi-Fi lock only while playing, and the activity no longer tears down the WebView/audio pipeline while the service is alive; cold-launch session restore is now always paused so opening the app never silently auto-plays a restored or long track",
-    "Admin: new Live chat preview toggle under Controls -> Feature flags to turn the live typing/listening preview on or off for users",
-    "Notifications when app is closed: native background alert poller now uses Doze-safe one-shot alarms re-armed after each poll (~15 min) and after reboot/update, refreshes the Firebase token, and posts OS notifications only for new alerts; JS bridge syncs the signed-in account/tokens on launch and resume",
-    "Retained from 4.0.4: full theme token coverage, light app-wide fades, own-story avatar vs separate + button, live 0.5x-5x camera zoom, admin override pending ledger, playlist tombstones, full-track search ranking over Shorts, upload retries, queue dedupe"
+    "Notification dot, real fix: likes without a likeAt timestamp no longer fall back to the post's createdAt (so old likes on a new post stopped looking unread forever); activity rows dedupe by liker/post/type identity instead of timestamp so DB rows and live notifications no longer double-count; Activity re-stamps seen after paint and 1.1s later so the dot cannot survive a visit",
+    "Screen-off music stop, real fix: the foreground media service now runs a 2s audio watchdog that calls into the page (window.moetifyAudioNudge) to resume the AudioContext and re-kick the audio element even when Android throttles WebView timers on screen-off; full wake lock + high-perf Wi-Fi lock while playing; sticky service keeps the WebView/audio proxy alive",
+    "No more screen refresh: switching Social menus no longer rebuilds the cached page body 420ms later; it diffs top-level children and swaps only the elements that actually changed, keeping scroll and focus untouched",
+    "Mini player: verified the 'Now playing' eyebrow has fully transparent background and no filled block above the title (probe: suspects=[], emBg rgba(0,0,0,0), title clean); 6px seek bar kept",
+    "Cold launch: restored session is always paused, so opening the app cannot silently auto-play a restored/10+ minute track",
+    "Chat: old messages are not re-sent (bridge rows never uploaded, stale optimistic rows dropped after 90s), history no longer expires after being seen, open thread repaints only when visible rows change and only autoscrolls near bottom",
+    "Admin: Live chat preview toggle under Controls -> Feature flags turns the live typing preview on/off for users",
+    "Kept from 4.0.5: reliable Doze-safe background alert poller, theme coverage, light opacity-only transitions, own-story avatar vs + button, live camera zoom, admin override ledger, playlist tombstones, full-track search ranking"
   ],
   "published": "2026-12-30",
   "size": 49174255,
-  "sha256": "0b834a441f6c260abddcd052cb871fbc8760ad60548ad6328000a9247d109275",
+  "sha256": "3c32773cbcba4734d8db0b48feae7b9431f98cde5aceeb438610caad8d49918c",
   "min_version": "1.0.0"
 }
