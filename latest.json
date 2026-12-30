@@ -1,20 +1,21 @@
 {
   "app": "moetify",
-  "version": "4.0.1",
-  "versionCode": 41010,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.1.apk",
+  "version": "4.0.2",
+  "versionCode": 41020,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.2.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.1.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.1.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.1.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.2.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.2.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.2.apk"
   ],
   "notes": [
-    "Mini player: the perimeter ring, arrow marker and border-drawing animation are removed. The mini player now has one clean line at the bottom that shows the song length / position and lets you drag to change it",
-    "Smoother app: tab switches use a faster compositor-only window transition (no blur filter), instant tap response and contained scrolling",
-    "All v4.0.0 fixes retained and re-verified: background audio survival, honest active/listening presence, full theme recoloring, own story opens own viewer, free 0.5x-5x camera zoom ring above the shutter, longer upload timeout, playlist removal from cloud, admin overrides always applied, faster artist photos, real full-song Spotify filter, snug thought bubbles"
+    "Fixed lag: removed the heavy whole-page transform/blur animation and the per-block stagger from v4.0.1. Tab switches are now a single light 0.15s opacity fade with no lingering GPU layers, no filter and no transform on the page",
+    "Fixed the MOETIFY banner: the home topbar (profile picture next to the MOETIFY word above Good morning / Good afternoon) and the Social brand pill keep their exact original spacing, border and glow. The extra ring, background box and glow v4.0.0 had added around the brand avatar are removed",
+    "Mini player stays clean: no perimeter ring, no arrow, one bottom line that shows and changes song position",
+    "All earlier fixes retained: background audio, presence, theme recoloring, own story, camera zoom ring, uploads, playlist cloud delete, admin overrides, artists, Spotify real-song filter"
   ],
   "published": "2026-12-30",
   "size": 49157871,
-  "sha256": "aeee6332e4a23680c5e90cec1c235d7fb70081b4a1ce20718ce47add4d639537",
+  "sha256": "fd77476ccbf3bcd84d7bd19e9d4dacd25a4b74c16cd8a4d1c91d32b1b4cb69d7",
   "min_version": "1.0.0"
 }
