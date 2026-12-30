@@ -1,21 +1,26 @@
 {
   "app": "moetify",
-  "version": "4.0.2",
-  "versionCode": 41020,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.2.apk",
+  "version": "4.0.3",
+  "versionCode": 41030,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.3.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.2.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.2.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.2.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.3.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.3.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.3.apk"
   ],
   "notes": [
-    "Fixed lag: removed the heavy whole-page transform/blur animation and the per-block stagger from v4.0.1. Tab switches are now a single light 0.15s opacity fade with no lingering GPU layers, no filter and no transform on the page",
-    "Fixed the MOETIFY banner: the home topbar (profile picture next to the MOETIFY word above Good morning / Good afternoon) and the Social brand pill keep their exact original spacing, border and glow. The extra ring, background box and glow v4.0.0 had added around the brand avatar are removed",
-    "Mini player stays clean: no perimeter ring, no arrow, one bottom line that shows and changes song position",
-    "All earlier fixes retained: background audio, presence, theme recoloring, own story, camera zoom ring, uploads, playlist cloud delete, admin overrides, artists, Spotify real-song filter"
+    "Mini player: removed the white top border/highlight completely and dropped the heavy backdrop blur. The seek line is now a thicker 6px bar with a bigger thumb that appears while dragging and instant response so scrubbing feels accurate",
+    "Profile playlists: local Library playlists, cached rows and cloud rows are now merged and normalized together, so every playlist shows its real name, track titles and durations instead of an empty shell. Clock-style durations like 3:05 are parsed correctly",
+    "Post songs: tapping a song in a post now starts it reliably, toggles pause/resume when tapped again, and keeps the post progress bar in sync. Song metadata and durations are normalized across posts, playlists and the player",
+    "Queue: songs that have already played or been skipped are remembered for the session and blocked from radio refills, smart-mix appends and manual queue additions; duplicates are pruned so skipped songs do not come back",
+    "Media upload: longer 70s per-attempt timeout with 3 attempts and a refreshed sign-in token, keeping total wait inside the post watchdog so slow mobile connections stop failing as Media upload failed",
+    "Deleted posts: deleting a post now writes a local + remote tombstone and removes the RTDB row, so the post cannot be resurrected by cache/cloud merge after a refresh or update",
+    "Camera: preview, photo capture and video recording now use the phone's own screen aspect ratio instead of a hardcoded 9:16 strip, with a clean edge frame around the view. The zoom bar is horizontally centered directly above the shutter button",
+    "Performance: removed expensive backdrop blur from app chrome, froze decorative infinite animations (premium particles, cover sheen, orb drift, avatar ring spin), kept functional spinners/skeletons/EQs, and used content-visibility for long feeds/grids to cut lag",
+    "All earlier fixes retained: background audio, presence, themes, own story, camera zoom range, playlists cloud delete, admin overrides, artists and Spotify real-song filter"
   ],
   "published": "2026-12-30",
-  "size": 49157871,
-  "sha256": "fd77476ccbf3bcd84d7bd19e9d4dacd25a4b74c16cd8a4d1c91d32b1b4cb69d7",
+  "size": 49161967,
+  "sha256": "d289052695c6c67bd7da8d8632c0a8261e8bc5d78b80d3f15744dcbfb6828045",
   "min_version": "1.0.0"
 }
