@@ -1,24 +1,23 @@
 {
   "app": "moetify",
-  "version": "4.0.14",
-  "versionCode": 41140,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.14.apk",
+  "version": "4.0.15",
+  "versionCode": 41150,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.15.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.14.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.14.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.14.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.15.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.15.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.15.apk"
   ],
   "notes": [
-    "Menu switching is instant again: the dock no longer force-lays-out the whole tab inside the tap. World/Search/Home return in ~20-40 ms instead of 300-700 ms under load, and cached pages are restored on the next frame",
-    "Social switches are instant too: no forced reflow on root changes, scroll position is restored on the next frame, opening a chat scrolls once instead of laying the thread out twice, and the tab is rebuilt in a single pass",
-    "Fixed the ghost notification dots: Chats now lists every real conversation — a message from someone you don't follow yet shows up as a chat row instead of hiding while still counting as unread. The badge, the dock dot and the Chats header count only rows you can actually see, and reading the chat clears it",
-    "Share thoughts tray stays tight: 80px tiles with a 4px gap and no scroll-snap fighting your finger while swiping",
-    "Last seen stays working: offline friends show \\\"last seen 5m ago\\\" under their note, updates live in place, hidden last seen stays hidden",
-    "All chat messages stay permanent (no 30-minute expiry, cloud vault restores any tombstoned row), and the Firebase download diet keeps data use low",
-    "Every published release still pops once for every user on every version; v4.0.11 polish (light themes, grouped bottom toasts, big tap targets, auto onboarding, micro-motion) stays"
+    "Songs play with the laptop off: the on-device resolver now uses YouTube's VISIONOS player with a real visitor id, the lane that still returns audio for popular tracks where the old guest clients were getting \"confirm you're not a bot\". Everything resolves on the phone itself over mobile data or any Wi-Fi - no PC, no tunnel",
+    "Faster stream fallback: VISIONOS races alongside the three existing clients, stale player responses are dropped on a fresh retry, and next/previous still start from cache",
+    "Mini player is glassy again: frosted translucent glass with a soft top gloss and accent glow instead of the flat grey slab",
+    "Main menu is glassy again: the bottom tab bar is a frosted pill with a glossy highlight and a soft halo",
+    "Social is glassy again: the top bar, footer and bottom menu use frosted glass with the same shine, and light themes get a frosted white version",
+    "Layout, sizes, radii, buttons and behaviour are unchanged; Extreme battery mode still skips blur. All v4.0.12-4.0.14 fixes stay (instant menu switches, ghost chat dots, chats show every conversation, permanent messages, data diet, last seen, update popup on every version)"
   ],
-  "published": "2026-12-30",
-  "size": 49194735,
-  "sha256": "e977380df801ba15af0bcccc2fd94e562a1465fd25412a31526ee1a255aaf7fc",
+  "published": "2026-12-31",
+  "size": 49198831,
+  "sha256": "21d3b1c31d3870605b67d358d87b4ca456dbb6caaee99ba5e3d00dcd4e73a97b",
   "min_version": "1.0.0"
 }
