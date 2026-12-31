@@ -1,23 +1,22 @@
 {
   "app": "moetify",
-  "version": "4.0.15",
-  "versionCode": 41150,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.15.apk",
+  "version": "4.0.16",
+  "versionCode": 41160,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.16.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.15.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.15.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.15.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.16.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.16.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.16.apk"
   ],
   "notes": [
-    "Songs play with the laptop off: the on-device resolver now uses YouTube's VISIONOS player with a real visitor id, the lane that still returns audio for popular tracks where the old guest clients were getting \"confirm you're not a bot\". Everything resolves on the phone itself over mobile data or any Wi-Fi - no PC, no tunnel",
-    "Faster stream fallback: VISIONOS races alongside the three existing clients, stale player responses are dropped on a fresh retry, and next/previous still start from cache",
-    "Mini player is glassy again: frosted translucent glass with a soft top gloss and accent glow instead of the flat grey slab",
-    "Main menu is glassy again: the bottom tab bar is a frosted pill with a glossy highlight and a soft halo",
-    "Social is glassy again: the top bar, footer and bottom menu use frosted glass with the same shine, and light themes get a frosted white version",
-    "Layout, sizes, radii, buttons and behaviour are unchanged; Extreme battery mode still skips blur. All v4.0.12-4.0.14 fixes stay (instant menu switches, ghost chat dots, chats show every conversation, permanent messages, data diet, last seen, update popup on every version)"
+    "Glass is monochrome now: mini player, main menu and Social bars use neutral frosted graphite glass with a white gloss edge and soft halo - no purple tint, and the theme behind shows through",
+    "Fixed the purple glass from 4.0.15: the mini player and menus are dark frosted grey/black again, still shiny with blur, gloss highlight and a subtle glow",
+    "Cold start after reset is fast: Home shelves are capped at 12 s so the app paints whatever answered instead of sitting on the skeleton for minutes on a slow network",
+    "Better on mobile data (Airtel etc.): the VISIONOS stream lane now accepts YouTube consent cookies and, if the cached visitor id is rejected after a Wi-Fi to mobile-data switch, drops it and retries once with a fresh one before other lanes take over",
+    "Songs still resolve fully on the phone with the laptop off - VISIONOS player lane, cached streams, instant next/previous. All v4.0.12-4.0.15 fixes stay (instant menu switches, ghost chat dots, chats show every conversation, permanent messages, data diet, last seen, update popup on every version)"
   ],
   "published": "2026-12-31",
   "size": 49198831,
-  "sha256": "21d3b1c31d3870605b67d358d87b4ca456dbb6caaee99ba5e3d00dcd4e73a97b",
+  "sha256": "b995851cbc81df2aa985cefe71bbd90439f6ee4030bb861c53f180bb56de69b7",
   "min_version": "1.0.0"
 }
