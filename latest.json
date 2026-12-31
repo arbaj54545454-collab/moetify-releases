@@ -1,22 +1,21 @@
 {
   "app": "moetify",
-  "version": "4.0.16",
-  "versionCode": 41160,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.16.apk",
+  "version": "4.0.17",
+  "versionCode": 41170,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.17.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.16.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.16.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.16.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.17.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.17.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.17.apk"
   ],
   "notes": [
-    "Glass is monochrome now: mini player, main menu and Social bars use neutral frosted graphite glass with a white gloss edge and soft halo - no purple tint, and the theme behind shows through",
-    "Fixed the purple glass from 4.0.15: the mini player and menus are dark frosted grey/black again, still shiny with blur, gloss highlight and a subtle glow",
-    "Cold start after reset is fast: Home shelves are capped at 12 s so the app paints whatever answered instead of sitting on the skeleton for minutes on a slow network",
-    "Better on mobile data (Airtel etc.): the VISIONOS stream lane now accepts YouTube consent cookies and, if the cached visitor id is rejected after a Wi-Fi to mobile-data switch, drops it and retries once with a fresh one before other lanes take over",
-    "Songs still resolve fully on the phone with the laptop off - VISIONOS player lane, cached streams, instant next/previous. All v4.0.12-4.0.15 fixes stay (instant menu switches, ghost chat dots, chats show every conversation, permanent messages, data diet, last seen, update popup on every version)"
+    "Playback on mobile data fixed for real: the visitor id is now sent inside the player context as well as the header, with consent cookies and gl=US - tested from Cloudflare's gated IPs, the old header-only shape got LOGIN_REQUIRED, the new one returns audio for Despacito, Gangnam Style, Shape of You, Uptown Funk, Bohemian Rhapsody",
+    "If you opened Moetify from a browser or a home-screen shortcut, the app now says so: a red banner at the top and a notice in Settings explain that the browser copy is served by the PC and links to the APK. The real APK never shows the banner",
+    "Settings footer now shows whether you are on 'APK - on-device engine' or 'browser copy - served by your PC'",
+    "All 4.0.15/4.0.16 fixes stay: monochrome glass mini player, main menu and Social bars, fast cold start, on-device VISIONOS resolver, instant menu switches, chats and data diet"
   ],
   "published": "2026-12-31",
   "size": 49198831,
-  "sha256": "b995851cbc81df2aa985cefe71bbd90439f6ee4030bb861c53f180bb56de69b7",
+  "sha256": "d5c18a8249b0e6ef12842ba63c4105b09cd0728af6cd2a77eb4ac2b87299879d",
   "min_version": "1.0.0"
 }
