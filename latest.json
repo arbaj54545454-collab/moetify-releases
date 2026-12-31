@@ -13,12 +13,12 @@
     "Plays on Airtel mobile data with the laptop OFF: MOETIFY 4.0.20 adds a real browser-engine stream lane on the phone itself. A hidden WebView runs YouTube's own web-player SABR protocol with a BotGuard token generated on the device, and the audio fragments are cached straight into the app and served on the local loopback player - no PC, no tunnel, no Wi-Fi needed",
     "Three lanes now race from the same tap: the on-device player resolver, the Cloudflare Worker cloud lane, and after 1.5 s the hidden-WebView SABR lane. The first valid stream wins; a bot-gated carrier IP or a gated Worker is simply overtaken by the SABR lane, and a fast device/cloud answer never pays the SABR setup cost",
     "Seeking works on SABR songs too: the app asks YouTube for fragments starting at the target time, rebuilds the local buffer from that fragment, and the player reloads and lands at the exact position. Save/resume mid-track uses the same path; repeat-one and restart-at-0 work",
-    "Install 4.0.20 over your current app (same signature, keeps your chats and data). Earlier builds only had the device + Worker lanes, which is why songs could still fail on Airtel. The update popup offers 4.0.20 on launch, or tap the APK link directly. APK sha256 f3af8c844de42888118a58faf3c41c78f408834e5b7622d00f3fceacedb3fe23",
+    "Install 4.0.20 over your current app (same signature, keeps your chats and data). Earlier builds only had the device + Worker lanes, which is why songs could still fail on Airtel. The update popup offers 4.0.20 on launch, or tap the APK link directly. APK sha256 4a240811f295ba22bd5bbf0da7229013063f3ac379e7d7d3585e9f1cfe0fb103",
     "Direct download mirror on Cloudflare: https://moetify-yt.moetify-media.workers.dev/dl/MOETIFY-4.0.20.apk (first mirror for the in-app updater)",
     "All 4.0.15-4.0.19 fixes stay: monochrome glassy mini player, main menu and Social bars, browser-copy banner, Settings footer with last-stream status, instant menu switches, permanent chats, data diet, notes tray, live last seen, update popup"
   ],
   "published": "2026-12-31",
   "size": 49322013,
-  "sha256": "f3af8c844de42888118a58faf3c41c78f408834e5b7622d00f3fceacedb3fe23",
+  "sha256": "4a240811f295ba22bd5bbf0da7229013063f3ac379e7d7d3585e9f1cfe0fb103",
   "min_version": "1.0.0"
 }
