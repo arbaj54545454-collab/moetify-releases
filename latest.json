@@ -1,21 +1,22 @@
 {
   "app": "moetify",
-  "version": "4.0.17",
-  "versionCode": 41170,
-  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.17.apk",
+  "version": "4.0.18",
+  "versionCode": 41180,
+  "apk": "https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.18.apk",
   "apkMirrors": [
-    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.17.apk",
-    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.17.apk",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.17.apk"
+    "https://raw.githack.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.18.apk",
+    "https://cdn.statically.io/gh/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.18.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/arbaj54545454-collab/moetify-releases/main/downloads/MOETIFY-4.0.18.apk"
   ],
   "notes": [
-    "Playback on mobile data fixed for real: the visitor id is now sent inside the player context as well as the header, with consent cookies and gl=US - tested from Cloudflare's gated IPs, the old header-only shape got LOGIN_REQUIRED, the new one returns audio for Despacito, Gangnam Style, Shape of You, Uptown Funk, Bohemian Rhapsody",
-    "If you opened Moetify from a browser or a home-screen shortcut, the app now says so: a red banner at the top and a notice in Settings explain that the browser copy is served by the PC and links to the APK. The real APK never shows the banner",
-    "Settings footer now shows whether you are on 'APK - on-device engine' or 'browser copy - served by your PC'",
-    "All 4.0.15/4.0.16 fixes stay: monochrome glass mini player, main menu and Social bars, fast cold start, on-device VISIONOS resolver, instant menu switches, chats and data diet"
+    "Fixed songs not playing after the app loads: on a phone a song tap was queuing behind the 20+ catalogue searches Home fires on cold start, so the player's own deadline ran out first and it showed the couldn't-play card. Searches are now capped at 3 in flight on the device, and the APK runs player POSTs / watch-page loads on a dedicated thread pool - a tap resolves immediately even while the home shelves are still filling in",
+    "Stream resolver waits up to 20 s for a slow mobile-data round trip instead of 12 s; the VISIONOS visitor watch-page fetch is shared between lanes and a slow-but-playable VISIONOS answer is kept for the retry instead of being re-gated",
+    "The couldn't-play card now names the real reason (YouTube bot gate, timeout, etc.) and Settings footer shows the last stream result - 'ready in N ms' or 'failed: reason' - so a failure on the phone says exactly what happened",
+    "Fixed the Settings footer printing raw code from the 4.0.17 browser-copy notice",
+    "All 4.0.15-4.0.17 fixes stay: monochrome glass mini player, main menu and Social bars, VISIONOS on-device resolver with visitor id in the player context + consent cookies, browser-copy banner, instant menu switches, permanent chats, data diet"
   ],
   "published": "2026-12-31",
-  "size": 49198831,
-  "sha256": "d5c18a8249b0e6ef12842ba63c4105b09cd0728af6cd2a77eb4ac2b87299879d",
+  "size": 49202927,
+  "sha256": "04666089462d3f031b07dbba1a81b77cf6ab524131cdb470b2310af49ca257bb",
   "min_version": "1.0.0"
 }
